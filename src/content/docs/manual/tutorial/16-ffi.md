@@ -107,6 +107,7 @@ settings live in `coil.toml` under `[ffi]` and in `coil.lock`; see
 |------|---|
 | `int` | `int64_t` |
 | `float` | `double` |
+| `float32` | `float` (a Coil `float` rounded to 32 bits on the way in, widened exactly on the way out) |
 | `bool` | `bool` |
 | `string` | `const char *` (NUL-terminated UTF-8; C must not keep the pointer) |
 | `int8` … `uint64` | the fixed-size integer types (an `int` in Coil: an argument is cut to the C type, a result widened back) |
@@ -119,8 +120,8 @@ settings live in `coil.toml` under `[ffi]` and in `coil.lock`; see
 A function without `->` returns nothing (`void`). A C function that takes a
 variable number of arguments is declared with a trailing `...`:
 `fn sum_n(int n, ...) -> int;`. Each argument after the declared ones is
-passed with C's default promotions: an `int` as `int64_t`, a `float` as
-`double`, a `bool` as `int`, a `string` as `const char *` (a struct cannot be
+passed with C's default promotions: an `int` as `int64_t`, a `float` (or
+`float32`) as `double`, a `bool` as `int`, a `string` as `const char *` (a struct cannot be
 one), so the C side reads them with `va_arg(args, int64_t)`,
 `va_arg(args, double)`, `va_arg(args, int)` and `va_arg(args, const char *)`.
 Strings returned from C are copied into a
