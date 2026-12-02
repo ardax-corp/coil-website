@@ -1,60 +1,98 @@
 ---
-title: Host embedder API
-description: "Advanced: register Rust closures callable from Coil without a .so file."
+title: Embedding Coil
+description: "A host application written in C, C++ or Rust runs Coil: it calls the program's `extern fn`s, and Coil calls the host through `extern` blocks."
 ---
 
-# Host embedder API
+# Embedding Coil
 
-Advanced: register Rust closures callable from Coil without a `.so` file.
+A host application (a game engine, a tool) can own `main` and run Coil
+inside it. The program declares `extern fn`s for the host to call, and calls
+the host back through [`extern` blocks](/docs/reference/ffi).
 
-These calls sit behind the `compiler` crate's `vm-wire` feature, and the
-compiler's own tests are what use them. A `coil` build has no step that hands a
-registered closure to a run, so a program cannot call one yet.
+## `extern fn`
 
-### Rust API
+An `extern fn` is a Coil function with a C symbol of its name:
 
-```rust
-use compiler::pipeline::Pipeline;
-use machine::ffi::{FfiSignature, FfiSignatureBuilder};
-use machine::memory::{FfiType, Heap};
-use common::Value;
+```coil
+static let total: int = 0;
 
-let mut pipeline = Pipeline::default();
+extern fn update(float dt, int frame) -> int {
+    total = total + frame;
+    return total;
+}
 
-let sig = FfiSignatureBuilder::new("my_add")
-    .arg(FfiType::Int)
-    .arg(FfiType::Int)
-    .ret(FfiType::Int)
-    .build()
-    .unwrap();
-
-pipeline.register_host_native(sig, |heap: &mut Heap, args: &[Value]| {
-    let sum = args[0].as_int() + args[1].as_int();
-    Ok(Some(Value::from(sum)))
-});
+extern fn greet(string name) {
+    // ...
+}
 ```
 
-### Workflow
+It takes up to five `int`, `float`, `bool`, `ptr` or `string` parameters and
+returns an `int`, `float`, `bool`, `ptr` or nothing, the same as a
+[C callback](/docs/manual/tutorial/16-ffi#callbacks). It cannot be generic or
+a generator, and it is declared in the program's entry file. In Coil it is an
+ordinary function too.
 
-| Step | API |
-|------|-----|
-| Register type + closure | `Pipeline::register_host_native(sig, closure)` |
-| Typecheck user calls | Signatures forwarded to HM checker via `Compiler::register` |
+## Building and linking
 
-### Metadata-only registration
+Package a program without `main` as a static library. `coil package` writes
+a header beside it and prints the `cc` line:
 
-`Pipeline::register_native_function(name, namespace, sig)` registers types without a closure — for tooling or deferred wiring.
+```sh
+coil package game.coil --emit lib -o libgame.a     # also writes game.h
+cc host.c libgame.a -o host -Wl,--gc-sections -ldl -lgcc_s -lutil -lrt -lpthread -lm -lc
+```
 
-### When to use
+```c
+#include <stdio.h>
+#include "game.h"
 
-| Approach | Use when |
-|----------|----------|
-| Host natives | Embedding coil in a Rust app; hot callbacks without a shared library |
-| `extern` / `dload` | Calling existing C libraries; plugins as `.so` files (subject to the [`dload` gate](/docs/language/project-config#ffi)) |
+int main(void) {
+    coil_runtime *rt = coil_runtime_new();   /* runs the program's startup */
+    if (!rt) {
+        printf("%s\n", coil_last_error());
+        return 1;
+    }
+    for (int frame = 0; frame < 4; frame++) {
+        update(0.016, frame);
+    }
+    greet("host");
+    coil_runtime_free(rt);
+    return 0;
+}
+```
+
+The host's own functions that Coil calls go in an `extern` block, linked with
+`--link-static` (they stay undefined symbols in the library, and the host's
+link provides them). Host code that Coil calls may call an `extern fn` back.
+
+## The runtime
+
+| Function | What it does |
+|----------|--------------|
+| `coil_runtime_new()` | Starts the program: its statics are set up, and the runtime is attached to the calling thread. Returns `NULL` if it cannot start, or if a runtime already started in this process. |
+| `coil_runtime_free(rt)` | Runs what is left to drop, waits for threads the program started, and frees the runtime. |
+| `coil_thread_attach(rt)` / `coil_thread_detach()` | Moves the runtime to another thread. Only one thread may call into it at a time. |
+| `coil_runtime_panicked(rt)` | `1` if a call panicked. A panicked runtime runs no more Coil, and its calls return `0`. |
+| `coil_runtime_clear_panic(rt)` | Lets calls run again after a panic. |
+| `coil_last_error()` | What went wrong last on this thread, or `NULL`. |
+
+A panic in an `extern fn` prints its message and backtrace, as any panic does,
+and the call returns `0`; it never unwinds into the host. An `extern fn`
+called on a thread with no runtime attached returns `0`, and
+`coil_last_error()` says why.
+
+## Not yet
+
+- More than one runtime in a process, and loading or reloading a `.ccoil`
+  while the host runs.
+- Passing Coil objects, slices or structs to the host, and calling an
+  `extern fn` by name.
+- Running the program's threads on the host's job system.
 
 ---
 
 ## Related
 
-- [ffi](/docs/reference/ffi)
-- [Project config — `[ffi]`](/docs/language/project-config#ffi) — `dload` gate (`HostInvoke` is not that gate)
+- [FFI](/docs/reference/ffi)
+- [Native code: linking it yourself](/docs/language/native-code#linking-it-yourself)
+- [FFI tutorial](/docs/manual/tutorial/16-ffi)
