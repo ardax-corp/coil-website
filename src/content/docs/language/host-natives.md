@@ -36,6 +36,7 @@ It takes up to 16 parameters and returns one value or nothing. Each is one of:
 | `ptr` | `void *` | |
 | `string` | `const char *` | A parameter is copied for the call. A result stays valid until the next `extern fn` on the thread returns a string; copy it to keep it. |
 | a class | `coil_handle` | The host holds the object until it releases the handle. |
+| an `extern struct` `T` | `const T *` | Copied into a record for the call. A `T` result is written through a last parameter `T *out`, and the C function returns `void`. |
 
 It cannot be generic or a generator, and it is declared in the program's
 entry file. In Coil it is an ordinary function too.
@@ -123,6 +124,33 @@ A released handle names nothing, even after a new object takes its place: an
 `extern fn` given one returns `0` and `coil_last_error()` says why. Any thread
 may release a handle. `coil_runtime_free` releases those still held.
 
+## Structs
+
+`--emit` declares each `extern struct` in the header, laid out as the runtime
+lays it out:
+
+```coil
+extern struct Vec2 {
+    x: float,
+    y: float,
+};
+
+extern fn grow(Vec2 v, float k) -> Vec2 {
+    return { x: v.x * k, y: v.y * k };
+}
+```
+
+```c
+typedef struct Vec2 { double x; double y; } Vec2;   /* in the header */
+void grow(const Vec2 *, double, Vec2 *out);          /* in the header */
+
+Vec2 v = {1.0, 2.0}, w;
+grow(&v, 2.0, &w);   /* w is {2.0, 4.0} */
+```
+
+A null struct pointer makes the call return without running Coil, and
+`coil_last_error()` says why.
+
 ## Finding an `extern fn` by name
 
 `coil_export_lookup("hit")` returns the function, or `NULL`. Cast it to its
@@ -136,7 +164,7 @@ int64_t (*hit_fn)(coil_handle, int64_t) = (int64_t (*)(coil_handle, int64_t))coi
 
 - More than one runtime in a process, and loading or reloading a `.ccoil`
   while the host runs.
-- Passing extern structs and slices to the host.
+- Passing slices to the host.
 - Running the program's threads on the host's job system.
 
 ---
