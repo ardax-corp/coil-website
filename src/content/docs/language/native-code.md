@@ -71,8 +71,12 @@ cc libapp.a -o app -Wl,--gc-sections -ldl -lgcc_s -lutil -lrt -lpthread -lm -lc
 ```
 
 An `extern` block named with `--link-static` becomes an undefined symbol for
-that link, so C code linked beside the program provides it. The result is
-still a Coil program, with Coil's `main`: C code can't call Coil functions yet.
+that link, so C code linked beside the program provides it. A program with a
+`main` links into a Coil program, with Coil's `main`. A program without one is
+a library for a C, C++ or Rust application whose own `main` calls the
+program's `extern fn`s ([Embedding Coil](/docs/language/host-natives)).
+`--emit` also writes a C header beside its output (`libapp.a` and `app.o` get
+`app.h`) declaring the runtime's API and each `extern fn`.
 `--no-aot` and `--link-arg` don't apply, because `--emit` needs native code
 and leaves the link to you.
 
