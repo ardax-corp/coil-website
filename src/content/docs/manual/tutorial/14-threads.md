@@ -7,8 +7,9 @@ description: "Running CPU-heavy work in parallel on OS threads with spawn and jo
 
 Tasks (chapter 13) take turns on one thread, which is ideal for waiting but
 does nothing for heavy computation. Threads run truly in parallel on
-several CPU cores. Each thread has its own memory, and values are copied
-when they move between threads, so two threads can never change the same
+several CPU cores. Each thread has its own memory. A value that moves
+between threads is not copied, but it behaves as a copy: a thread that
+changes it changes its own copy, so two threads can never change the same
 object at the same time.
 
 Everything here comes from the built-in [`thread`](/docs/reference/thread)
@@ -79,10 +80,11 @@ The two counts run at the same time. `both` returns its own
 `Result<…, ThreadError>`, because, as chapter 6 explained, one function
 uses `?` with one error type; `main` only prints.
 
-The argument, and anything a lambda captures with `use (…)`, is copied to
-the new thread. Objects are copied too, so changes a thread makes to its
-copy are not seen by the caller. Return results instead, or use a channel or
-a mutex.
+The argument, and anything a lambda captures with `use (…)`, goes to the
+new thread without being copied. It still behaves as a copy: whichever side
+changes it first gets a copy of its own to change, so changes a thread
+makes are not seen by the caller. Return results instead, or use a channel
+or a mutex.
 
 ## What may cross threads: `Send` and `Sync`
 
@@ -123,10 +125,11 @@ put it in a `Mutex`, or make every field `readonly`.
 
 ## Sharing one value: `Shared`
 
-Each `spawn` copies its argument into the new thread. That is cheap for a
-number and slow for a table of a million rows read by eight threads. Wrap
-such a value in `Shared::new` once: every thread then reads the same copy in
-place, and passing the handle copies nothing.
+A `spawn` hands its argument over without copying it, but every thread that
+holds it keeps count of its uses, and a change on either side copies it. For
+a table of a million rows that eight threads only read, wrap it in
+`Shared::new` once: it is frozen, every thread reads the same value in place
+with no counting at all, and nobody can change it.
 
 ```coil
 use io::sync::{println};
@@ -302,8 +305,9 @@ The compiler can also parallelise some pure recursive functions on its own;
 ## Henry's challenges
 
 > [!henry]
-> One nautilus, one shell: each thread keeps its own memory, and values
-> are copied on the way in. Use `spawn`, `join`, channels and mutexes.
+> One nautilus, one shell: each thread keeps its own memory, and a value
+> that crosses acts as the receiver's own copy. Use `spawn`, `join`,
+> channels and mutexes.
 
 1. Count the primes below 200000 with four threads that each count a
    quarter of the range, and add up their results. Check the total against
