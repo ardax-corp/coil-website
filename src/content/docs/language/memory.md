@@ -38,8 +38,12 @@ that do outlive that are *objects*: they live on the heap and a value is a
 pointer to them.
 
 Each thread has its own heap. [`thread::spawn`](/docs/reference/thread/spawn)
-starts a thread with a fresh one, and values cross between threads by copy,
-so no thread ever waits on another to free memory.
+starts a thread with a fresh one. A value that crosses to another thread is
+passed by pointer and marked shared: both threads may read it, a change on
+either side copies it first, and an object goes back to the heap that made
+it when its last owner lets go. So no thread ever changes an object another
+thread can see, and no thread waits on another to free memory. Automatic
+parallelism (`--auto-par`) runs its workers the same way.
 
 ## Copy-on-write
 
@@ -288,8 +292,10 @@ slower than a normal one.
 
 ### Threads and tasks
 
-Values that cross to a thread or a task were always copied, and still
-are. A value sent on a channel arrives as the receiver's own copy.
+A value that crosses to a thread is no longer copied on the way: it is
+copied on the first change on either side, like any shared value. A value
+sent on a channel still behaves as the receiver's own copy. Values that
+cross to a task are copied, as before.
 
 ## When memory comes back
 
