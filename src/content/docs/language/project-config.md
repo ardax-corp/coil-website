@@ -191,7 +191,7 @@ crypto = { git = "https://github.com/ardax-corp/coil-crypto.git", trusted = true
 
 **`c` stays deny.** Libc aliases (`c`, `libc`, `libc.so.6`, `libsystem`, `ucrtbase`, `msvcrt`, …) cannot be loaded, even if listed in `allow` or marked `trusted`. Putting them in `allow` is a parse error; a lock pin for those names is ignored.
 
-An absolute or relative path is **not** a bypass. The gate uses the filename stem (`/abs/libfoo.so` → `foo`). Host-registered Rust closures (`HostInvoke`) are an embedder API, not this gate.
+An absolute or relative path is **not** a bypass. The gate uses the filename stem (`/abs/libfoo.so` → `foo`).
 
 See [FFI](/docs/reference/ffi) for `dload` errors and consume.
 
