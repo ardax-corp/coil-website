@@ -116,6 +116,7 @@ settings live in `coil.toml` under `[ffi]` and in `coil.lock`; see
 | `ConstBytes` (from a `string` or `Vec<byte>`) | read-only `const uint8_t *`, no NUL |
 | `fn(int x) -> int` | a C function pointer that calls back into Coil (see below) |
 | `extern struct Point { x: int32, y: int32 };` | a C struct passed by value |
+| `extern struct Mat4 { m: [float32; 16] };` | a C struct with an array field (`float m[16]`) |
 
 A function without `->` returns nothing (`void`). A C function that takes a
 variable number of arguments is declared with a trailing `...`:
@@ -197,6 +198,28 @@ fn main() {
 The struct travels the way the platform's C calling convention says, in
 registers or in memory, so the C side needs nothing special. A struct
 returned from C is a new record that Coil owns.
+
+A field that is a fixed-size C array is written `[T; N]`, where `T` is a
+number type or `bool` and `N` is from 1 to 2047. In Coil the field holds an
+array of `N` elements:
+
+```c
+typedef struct { float m[16]; } Mat4;
+float mat4_trace(Mat4 a);
+```
+
+```coil ignore
+extern struct Mat4 {
+    m: [float32; 16],
+};
+
+extern "geom" {
+    fn mat4_trace(Mat4 a) -> float32;
+}
+```
+
+Pass `{ m: [1.0, 0.0, …] }` with all 16 elements, and read `a.m[5]` on a
+returned one. An array of structs is not supported yet.
 
 ## Loading at run time
 
