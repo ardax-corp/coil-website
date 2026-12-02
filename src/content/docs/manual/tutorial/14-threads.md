@@ -84,6 +84,43 @@ the new thread. Objects are copied too, so changes a thread makes to its
 copy are not seen by the caller. Return results instead, or use a channel or
 a mutex.
 
+## What may cross threads: `Send` and `Sync`
+
+Two marker traits say which values may cross threads. Nobody implements
+them: the compiler works them out from what a type is made of.
+
+- `Send`: a value of the type may be handed to another thread. A spawned
+  function's argument and result, a lambda's `use` captures, a value sent on
+  a channel and a value put in a `Mutex` or `RwLock` must be `Send`.
+- `Sync`: several threads may read one value of the type at the same time.
+  Automatic parallelism (`--auto-par`) shares only `Sync` values between its
+  workers, and it reads them in place without copying.
+
+Numbers, strings, enums without payloads, and tuples, records, arrays,
+`Vec`s, `HashMap`s, enums and value classes made of such values are both.
+`Mutex<T>`, `RwLock<T>`, `Sender<T>` and `Receiver<T>` are both when `T` is
+`Send`. A `shared`, `view` or `drop` class is one object with one identity,
+so it is `Send` and `Sync` only when every field is `readonly` (or the class
+is `shared readonly class`). Streams, coroutines, thread handles, libraries,
+weak and root handles, FFI pointers and function values are neither.
+
+A generic function that hands its `T` to another thread needs `T` to be
+`Send`. The compiler infers that, and checks it wherever the function is
+called. You can also say it with a bound:
+
+```coil no_run
+use thread::{spawn, join, ThreadError};
+
+fn on_thread<T: Send>(T x) -> Result<T, ThreadError> {
+    let t = spawn(fn (T v) => v, x)?;
+    return join(t);
+}
+```
+
+Passing a value that is not `Send` is error `E0119`. The message names the
+part of the type that may not cross and why. To share state that changes,
+put it in a `Mutex`, or make every field `readonly`.
+
 ## Channels
 
 `channel()` makes a pair: index `0` is the sending end and `1` the receiving
@@ -138,8 +175,8 @@ Ok(14)
 Handles carry the type of value they hold: `Sender<int>` and
 `Receiver<int>` move `int`s, `Thread<T>` joins as the `T` its function
 returned, and `Mutex<T>` guards a `T`. A bare `Sender` or `Thread` lets the
-compiler infer `T` from how the handle is used. Channels carry any value that
-can be copied between threads.
+compiler infer `T` from how the handle is used. Channels carry any `Send`
+value.
 
 `sum_of_squares` returns a `Result<…, ChannelError>`, because, as chapter 6
 explained, one function uses `?` with one error type. Its channel calls take
