@@ -26,11 +26,19 @@ extern fn greet(string name) {
 }
 ```
 
-It takes up to five `int`, `float`, `bool`, `ptr` or `string` parameters and
-returns an `int`, `float`, `bool`, `ptr` or nothing, the same as a
-[C callback](/docs/manual/tutorial/16-ffi#callbacks). It cannot be generic or
-a generator, and it is declared in the program's entry file. In Coil it is an
-ordinary function too.
+It takes up to 16 parameters and returns one value or nothing. Each is one of:
+
+| Coil type | C type | |
+|-----------|--------|---|
+| `int` | `int64_t` | |
+| `float` | `double` | |
+| `bool` | `bool` | |
+| `ptr` | `void *` | |
+| `string` | `const char *` | A parameter is copied for the call. A result stays valid until the next `extern fn` on the thread returns a string; copy it to keep it. |
+| a class | `coil_handle` | The host holds the object until it releases the handle. |
+
+It cannot be generic or a generator, and it is declared in the program's
+entry file. In Coil it is an ordinary function too.
 
 ## Building and linking
 
@@ -75,18 +83,60 @@ link provides them). Host code that Coil calls may call an `extern fn` back.
 | `coil_runtime_panicked(rt)` | `1` if a call panicked. A panicked runtime runs no more Coil, and its calls return `0`. |
 | `coil_runtime_clear_panic(rt)` | Lets calls run again after a panic. |
 | `coil_last_error()` | What went wrong last on this thread, or `NULL`. |
+| `coil_handle_release(h)` | Releases a handle; `0` if it was not a live one. |
+| `coil_export_lookup(name)` | The `extern fn` of that name, or `NULL`. |
 
 A panic in an `extern fn` prints its message and backtrace, as any panic does,
 and the call returns `0`; it never unwinds into the host. An `extern fn`
 called on a thread with no runtime attached returns `0`, and
 `coil_last_error()` says why.
 
+## Objects as handles
+
+A class instance an `extern fn` returns reaches the host as a `coil_handle`.
+The host passes it back to other `extern fn`s, and releases it when it is
+done:
+
+```coil
+class Player {
+    pub name: string,
+    pub hp: int,
+}
+
+extern fn spawn(string name, int hp) -> Player {
+    return new Player(name, hp);
+}
+
+extern fn hit(Player p, int damage) -> int {
+    p.hp = p.hp - damage;
+    return p.hp;
+}
+```
+
+```c
+coil_handle p = spawn("ana", 10);
+hit(p, 3);
+coil_handle_release(p);   /* the Player's drop runs once nothing else holds it */
+```
+
+A released handle names nothing, even after a new object takes its place: an
+`extern fn` given one returns `0` and `coil_last_error()` says why. Any thread
+may release a handle. `coil_runtime_free` releases those still held.
+
+## Finding an `extern fn` by name
+
+`coil_export_lookup("hit")` returns the function, or `NULL`. Cast it to its
+type from the header:
+
+```c
+int64_t (*hit_fn)(coil_handle, int64_t) = (int64_t (*)(coil_handle, int64_t))coil_export_lookup("hit");
+```
+
 ## Not yet
 
 - More than one runtime in a process, and loading or reloading a `.ccoil`
   while the host runs.
-- Passing Coil objects, slices or structs to the host, and calling an
-  `extern fn` by name.
+- Passing extern structs and slices to the host.
 - Running the program's threads on the host's job system.
 
 ---
