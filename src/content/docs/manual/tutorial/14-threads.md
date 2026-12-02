@@ -121,6 +121,55 @@ Passing a value that is not `Send` is error `E0119`. The message names the
 part of the type that may not cross and why. To share state that changes,
 put it in a `Mutex`, or make every field `readonly`.
 
+## Sharing one value: `Shared`
+
+Each `spawn` copies its argument into the new thread. That is cheap for a
+number and slow for a table of a million rows read by eight threads. Wrap
+such a value in `Shared::new` once: every thread then reads the same copy in
+place, and passing the handle copies nothing.
+
+```coil
+use io::sync::{println};
+use string::{format};
+use thread::{spawn, join, Shared, Thread, ThreadError};
+
+fn longest(readonly Vec<string> words, int from, int to) -> int {
+    let best = 0;
+    for i in from..to {
+        if words[i].len() > best {
+            best = words[i].len();
+        }
+    }
+    return best;
+}
+
+fn search(Shared<Vec<string>> words) -> Result<int, ThreadError> {
+    let n = words.get().len();
+    let half = n / 2;
+    let a = spawn(fn (int from) use (words, half) => longest(words.get(), from, half), 0)?;
+    let b = spawn(fn (int from) use (words, n) => longest(words.get(), from, n), half)?;
+    let left = join(a)?;
+    let right = join(b)?;
+    return Ok(if left > right { left } else { right });
+}
+
+fn main() {
+    let words: Vec<string> = ["ant", "giraffe", "bee", "hippopotamus", "owl", "zebra"];
+    let shared = Shared::new(words);
+    println(format("%v", search(shared)))?;
+}
+```
+
+Output:
+
+```text
+Ok(12)
+```
+
+The value must be `Sync`, and from then on nobody changes it: `get` gives
+it as `readonly`. A shared value lives until the program ends, so make it
+once and read it many times.
+
 ## Channels
 
 `channel()` makes a pair: index `0` is the sending end and `1` the receiving
