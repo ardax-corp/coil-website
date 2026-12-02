@@ -24,7 +24,7 @@ Still not a compiler builtin (and not coil-stdlib either):
 | Crypto | hashes, AEAD, keys | [coil-crypto](https://github.com/ardax-corp/coil-crypto) ([crypto](/packages/crypto)) |
 | Time | calendar, monotonic Instant | [coil-time](https://github.com/ardax-corp/coil-time) ([time](/packages/time)) |
 
-Use **`io`** for streams, **FFI** for C libraries, or **host natives** when embedding Coil in Rust.
+Use **`io`** for streams and **FFI** for C libraries, including a host application that runs Coil ([embedding](/docs/language/host-natives)).
 
 ---
 
@@ -35,4 +35,4 @@ Use **`io`** for streams, **FFI** for C libraries, or **host natives** when embe
 - [tls](/packages/tls)
 - [time](/packages/time)
 - [ffi](/docs/reference/ffi)
-- [host-natives](/docs/language/host-natives)
+- [Embedding Coil](/docs/language/host-natives)
