@@ -113,7 +113,7 @@ export const groups: NavGroup[] = [
       { id: "language/test-harness", label: "Tests", hint: "`test(\"…\") { … }` cases run by `coil test`." },
       { id: "language/project-config", label: "coil.toml", hint: "Project manifest: roots, entry, package metadata." },
       { id: "language/error-codes", label: "Error codes", hint: "Stable `E####` diagnostics." },
-      { id: "language/host-natives", label: "Embedding Coil", hint: "A host application and Coil calling each other." },
+      { id: "language/host-natives", label: "Embedding Coil", hint: "`extern fn`: a C, C++ or Rust host calls Coil." },
       { id: "language/not-builtins", label: "What is not built in", hint: "Where the compiler stops and userland starts." },
     ],
   },
