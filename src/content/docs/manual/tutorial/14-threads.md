@@ -101,7 +101,7 @@ them: the compiler works them out from what a type is made of.
 Numbers, strings, enums without payloads, and tuples, records, arrays,
 `Vec`s, `HashMap`s, enums and value classes made of such values are both.
 `Mutex<T>`, `RwLock<T>`, `Sender<T>` and `Receiver<T>` are both when `T` is
-`Send`. A `shared`, `view` or `drop` class is one object with one identity,
+`Send`, and `Atomic` and `SharedBuffer<T>` are both. A `shared`, `view` or `drop` class is one object with one identity,
 so it is `Send` and `Sync` only when every field is `readonly` (or the class
 is `shared readonly class`). Streams, coroutines, thread handles, libraries,
 weak and root handles, FFI pointers and function values are neither.
@@ -289,6 +289,94 @@ The lock is held only while `f` runs, so no update is lost and no lock is
 ever left held. Lock calls report a `LockError`, so `count` keeps them and
 `run_both` keeps the thread calls, each with its own `?`. For data that is read often and written rarely,
 `rwlock` with `with_read` and `with_write` lets many readers in at once.
+
+## Counters and number buffers: `Atomic` and `SharedBuffer`
+
+A `Mutex` takes a lock for every update. For an `int` that several threads
+count with, or numbers they each fill in, two lighter types change the
+value in place with no lock:
+
+- `Atomic` is one `int` every thread sees: `load`, `store`, `add` (which
+  returns the value before), `swap` and `compare_exchange`. Each update is
+  one indivisible step, so no count is lost.
+- `SharedBuffer<T>` is a fixed number of `int`, `float` or `byte` elements:
+  `get`, `set`, `fill`, `to_vec` and `copy_from`. Each read and write of an
+  element is whole, but threads writing the same element race: give each
+  thread its own elements, and read the results after `join`.
+
+Both handles cross `spawn` and channels as one word, and every thread works
+on the same cells. Together they make a small job system: workers take the
+next job number from an `Atomic` until none is left, and write each result
+into its own element of a `SharedBuffer`:
+
+```coil
+use io::sync::{println};
+use string::{format};
+use thread::{spawn, join, Atomic, SharedBuffer, Thread};
+
+// The cost of job `j`: how many steps the Collatz sequence from `j + 1`
+// takes to reach 1.
+fn steps(int j) -> int {
+    let n = j + 1;
+    let count = 0;
+    while n != 1 {
+        n = if n % 2 == 0 { n / 2 } else { 3 * n + 1 };
+        count = count + 1;
+    }
+    return count;
+}
+
+// Take the next job until none is left, and write its result in place.
+fn work(Atomic next, SharedBuffer<int> results) -> int {
+    let done = 0;
+    let j = next.add(1);
+    while j < results.len() {
+        results.set(j, steps(j));
+        done = done + 1;
+        j = next.add(1);
+    }
+    return done;
+}
+
+fn main() {
+    let jobs = 10000;
+    let next = Atomic::new(0);
+    let results: SharedBuffer<int> = SharedBuffer::new(jobs);
+    let workers: Vec<Thread<int>> = [];
+    for w in 0..4 {
+        match spawn(fn (int _) use (next, results) => work(next, results), w) {
+            Ok(t) => workers.push(t),
+            Err(e) => panic "spawn failed: " + e.show(),
+        }
+    }
+    let done = 0;
+    for t in workers {
+        match join(t) {
+            Ok(n) => done = done + n,
+            Err(e) => panic "a worker failed: " + e.show(),
+        }
+    }
+    let longest = 0;
+    let at = 0;
+    for j in 0..jobs {
+        if results.get(j) > longest {
+            longest = results.get(j);
+            at = j + 1;
+        }
+    }
+    println(format("%i jobs, longest: %i steps from %i", done, longest, at))?;
+}
+```
+
+Output:
+
+```text
+10000 jobs, longest: 261 steps from 6171
+```
+
+A fast worker simply takes more jobs, so the work spreads out evenly
+however long each job takes. An index outside the buffer panics, naming
+the index and the length.
 
 ## Tasks or threads?
 
