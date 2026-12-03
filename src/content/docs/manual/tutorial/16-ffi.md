@@ -129,6 +129,28 @@ Strings returned from C are copied into a
 Coil string straight away, so C must return memory that is still valid at
 that moment (not a pointer to a local array).
 
+Some C functions return a string the caller must free, one made with
+`malloc` for example. Mark such a declaration `#[owned]`: the string is
+copied into a Coil string and then freed with C's `free`. When the library
+has its own function for freeing its strings, name it with
+`#[owned(free = "...")]` and declare it in the same block, taking a `ptr`:
+
+```c
+char *describe(int64_t n);  /* the caller frees the result with geom_free */
+void geom_free(void *p);
+```
+
+```coil ignore
+extern "geom" {
+    #[owned(free = "geom_free")]
+    fn describe(int n) -> string;
+    fn geom_free(ptr p);
+}
+```
+
+Use the library's own function whenever it has one: on Windows, a library
+may allocate with a different C runtime from the one `free` belongs to.
+
 ## Buffers
 
 C reads and writes a buffer through a pointer and a length. A `Vec<byte>`
