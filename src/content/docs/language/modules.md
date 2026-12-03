@@ -123,9 +123,12 @@ Help: `shapes` imports `Triangle` from `shapes::triangle` without re-exporting i
 ```
 
 `pub use` belongs at the top level of a module; inside a function it is a
-parse error. Only `use` follows a re-export for now: a qualified path such
-as `shapes::Circle` (after `mod shapes;`) does not, so write the declaring
-module's path there.
+parse error. A qualified path follows a re-export the same way `use` does:
+after `mod shapes;`, `shapes::Circle` names the class `shapes::circle`
+declares, whether you call through it, construct it (`new shapes::Circle(1)`),
+write it as a type, or name an enum's variant through it in an expression or
+a pattern. A re-export's alias works there too: `shapes::square_area(2)`
+calls `shapes::square::area`.
 
 ## How a path is resolved
 
