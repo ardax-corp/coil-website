@@ -1342,7 +1342,7 @@ fn main() {
 }
 ```
 
-Builtin `Show` instances cover `int`, `float`, `string`, `bool`, and `unit`, plus the structural ones: tuples, fixed arrays and anonymous records of shown types, and `Option` / `Result` over shown types (`Some(1)`, `None`, `Ok(2)`, `Err(bad)`, the payload as `%v` shows it). `x.show()`, `Show::show(x)` and `format("%v", x)` agree for all of them. User types can `impl Show for MyType`. See `examples/generic_print.coil`.
+Builtin `Show` instances cover `int`, `float`, `string`, `bool`, and `unit`, plus the structural ones: tuples, fixed arrays and anonymous records of shown types, and `Option` / `Result` over shown types (`Some(1)`, `None`, `Ok(2)`, `Err(bad)`, the payload as `%v` shows it). `x.show()`, `Show::show(x)` and `format("%v", x)` agree for all of them. User types can `impl Show for MyType`. `show` declares its value `readonly` (`fn show(readonly T value) -> string`): it works on a tuple element and on a `readonly` value of any type, and an impl whose body changes the value is an error (E0107). See `examples/generic_print.coil`.
 
 ---
 
