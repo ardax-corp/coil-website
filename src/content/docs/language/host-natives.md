@@ -78,8 +78,9 @@ link provides them). Host code that Coil calls may call an `extern fn` back.
 
 | Function | What it does |
 |----------|--------------|
-| `coil_runtime_new()` | Starts the program: its statics are set up, and the runtime is attached to the calling thread. Returns `NULL` if it cannot start, or if a runtime already started in this process. |
-| `coil_runtime_free(rt)` | Runs what is left to drop, waits for threads the program started, and frees the runtime. |
+| `coil_runtime_new()` | Starts the program: its statics are set up, and the runtime is attached to the calling thread. Returns `NULL` if it cannot start. |
+| `coil_runtime_free(rt)` | Releases the runtime's handles, runs what is left to drop, waits for threads the program started, and frees the runtime. |
+| `coil_runtime_set_heap_limit(rt, bytes)` | Caps the runtime's heap (`0`: no cap). A call that outgrows it panics with "heap limit exceeded". |
 | `coil_thread_attach(rt)` / `coil_thread_detach()` | Moves the runtime to another thread. Only one thread may call into it at a time. |
 | `coil_runtime_panicked(rt)` | `1` if a call panicked. A panicked runtime runs no more Coil, and its calls return `0`. |
 | `coil_runtime_clear_panic(rt)` | Lets calls run again after a panic. |
@@ -91,6 +92,29 @@ A panic in an `extern fn` prints its message and backtrace, as any panic does,
 and the call returns `0`; it never unwinds into the host. An `extern fn`
 called on a thread with no runtime attached returns `0`, and
 `coil_last_error()` says why.
+
+### Several runtimes
+
+A process may start several runtimes. Each has its own statics, heap and
+handles; an `extern fn` runs on the runtime attached to the calling thread:
+
+```c
+coil_runtime *a = coil_runtime_new();
+coil_runtime *b = coil_runtime_new();   /* now b is attached */
+coil_runtime_set_heap_limit(b, 64 << 20);
+
+coil_thread_attach(a);
+add(5);                                 /* a's statics */
+coil_thread_attach(b);
+add(1);                                 /* b's own */
+```
+
+A handle belongs to the runtime that made it: passed to another runtime's
+call, it names nothing, and the call returns `0`.
+
+When a call outgrows the heap limit, the runtime first collects; if the heap
+is still over, the call panics and returns `0`. `coil_runtime_clear_panic`
+lets calls run again, with the same limit.
 
 ## Objects as handles
 
@@ -151,6 +175,42 @@ grow(&v, 2.0, &w);   /* w is {2.0, 4.0} */
 A null struct pointer makes the call return without running Coil, and
 `coil_last_error()` says why.
 
+## Loading a program
+
+A host can also load a compiled program at run time and reload it after a
+rebuild, without relinking. Build the program with `coil compile`, and link
+the host with `libcoil_load.a` instead of a packaged library:
+
+```sh
+coil compile game.coil -o game.ccoil
+cc host.c libcoil_load.a -o host -ldl -lpthread -lm   # Linux
+```
+
+```c
+coil_runtime *rt = coil_runtime_load("game.ccoil");   /* compiles it and runs its startup */
+int64_t (*add)(int64_t) = (int64_t (*)(int64_t))coil_runtime_lookup(rt, "add");
+add(1);
+
+if (coil_runtime_reload(rt, "game.ccoil")) {           /* after a rebuild */
+    add = (int64_t (*)(int64_t))coil_runtime_lookup(rt, "add");
+}
+```
+
+| Function | What it does |
+|----------|--------------|
+| `coil_runtime_load(path)` | Loads a `.ccoil`, compiles it and starts it, attached to the calling thread. `NULL` if it cannot, and `coil_last_error()` says why. |
+| `coil_runtime_reload(rt, path)` | Starts the new build in `rt`'s place, then frees the old one. `rt` keeps its address and heap limit. Returns `0` and keeps the old one running if the new build cannot start. |
+| `coil_runtime_lookup(rt, name)` | The `extern fn` of that name in `rt`, or `NULL`. |
+
+After a reload, look the functions up again: the old ones, and the old
+program's handles, name nothing. The new program starts with fresh statics;
+to keep state across a reload, have the old program hand it to the host
+through an `extern fn` before it, and the new one take it back after.
+
+The header `coil package --emit lib` writes for the same program declares
+its functions and structs; define `COIL_LOAD` before including it to declare
+the loading functions too.
+
 ## Finding an `extern fn` by name
 
 `coil_export_lookup("hit")` returns the function, or `NULL`. Cast it to its
@@ -162,8 +222,8 @@ int64_t (*hit_fn)(coil_handle, int64_t) = (int64_t (*)(coil_handle, int64_t))coi
 
 ## Not yet
 
-- More than one runtime in a process, and loading or reloading a `.ccoil`
-  while the host runs.
+- Calling C libraries from a loaded program, and running one without a JIT.
+- A step budget per call.
 - Passing slices to the host.
 - Running the program's threads on the host's job system.
 
