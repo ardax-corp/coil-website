@@ -221,7 +221,34 @@ or nothing; a C string argument arrives as a Coil string, and a C `float`
 `float` where the C signature says `float32`. C may keep the pointer and call it
 later, during another call into the library. The argument must name a
 function: a closure or a local that holds a function has no C entry of its
-own (E0403). A panic inside a callback ends the program the same way as a
+own (E0403), unless the C function takes a userdata pointer, as below.
+
+Most C APIs that take a callback also take a `void *` userdata, which they
+pass back to the callback on every call. Declare that parameter `userdata`,
+in the function and in the callback. Coil code does not pass it: the
+callback parameter then takes any function, a closure too, and the
+compiler passes the closure as the userdata:
+
+```c
+typedef int64_t (*visit_fn)(int64_t x, void *ud);
+int64_t sum_with(visit_fn cb, void *ud, int64_t n);  /* sums cb(1..n, ud) */
+```
+
+```coil ignore
+extern "sum" {
+    fn sum_with(fn(int x, userdata ud) -> int cb, userdata ud, int n) -> int;
+}
+
+fn main() {
+    let k = 10;
+    let total = sum_with(fn (int x) use (k) => x + k, 3); // 36
+}
+```
+
+If C keeps the callback to call later, keep the closure alive in Coil for
+as long as C may call it, in a variable you still use, a field or a
+`static`. Once Coil no longer holds it, C's pointer to it is no longer
+valid. A panic inside a callback ends the program the same way as a
 panic in the code that called C.
 
 ## Structs by value
