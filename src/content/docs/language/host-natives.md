@@ -74,10 +74,21 @@ In a spool project, `kind = "lib"` under `[package]` makes `spool build` do
 this, into `target/lib<name>.a` and `target/<name>.h`. `kind = "module"`
 builds `target/<name>.ccoil` for [loading](#loading-a-program) instead.
 
-The library carries debug info for the Coil code: a native debugger (gdb
-or lldb) or a profiler in your host shows Coil function names,
-and a breakpoint at `game.coil:12` stops there. An executable that `coil
-package` links keeps it with `--strip-symbols none`.
+The library carries debug info for the Coil code, so a native debugger
+(gdb or lldb) or a profiler in your host can work with it:
+
+- It shows Coil function names, and a breakpoint at `game.coil:12` stops
+  there.
+- A backtrace walks through Coil frames into your host's.
+- `info locals` and `print` show a function's parameters and `let`
+  bindings. An `int`, `float`, `bool` or `byte` shows as a value. A string,
+  class instance or array shows as a pointer to its type; its fields are
+  not described yet.
+
+Where the optimizer kept a value in no register or slot, the debugger says
+`<optimized out>`. A function inlined into another has no frame of its own.
+Build with `-O g` to keep more. An executable that `coil package` links
+keeps the debug info with `--strip-symbols none`.
 
 The host's own functions that Coil calls go in an `extern` block, linked with
 `--link-static` (they stay undefined symbols in the library, and the host's
@@ -215,6 +226,13 @@ After a reload, look the functions up again: the old ones, and the old
 program's handles, name nothing. The new program starts with fresh statics;
 to keep state across a reload, have the old program hand it to the host
 through an `extern fn` before it, and the new one take it back after.
+
+A loaded program's debug info goes to gdb as well, on Linux and other ELF
+platforms, through gdb's JIT interface. A breakpoint set before the load,
+such as `break game.coil:12`, stops in the loaded code. A reload replaces
+the old program's debug info with the new one's. The interface allows one
+JIT per process, so a host that also links LLVM's JIT cannot link
+`coil-load` beside it.
 
 The header `coil package --emit lib` writes for the same program declares
 its functions and structs; define `COIL_LOAD` before including it to declare
