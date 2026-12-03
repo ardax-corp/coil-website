@@ -256,6 +256,9 @@ The struct travels the way the platform's C calling convention says, in
 registers or in memory, so the C side needs nothing special. A struct
 returned from C is a new record that Coil owns.
 
+The struct's name is also the type of its record in Coil code, so a function
+can take or return one: `fn heavier(Body b, int by) -> Body`.
+
 A field that is a fixed-size C array is written `[T; N]`, where `T` is a
 number type or `bool` and `N` is from 1 to 2047. In Coil the field holds an
 array of `N` elements:
