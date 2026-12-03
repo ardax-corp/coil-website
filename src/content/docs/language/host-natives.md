@@ -70,6 +70,15 @@ int main(void) {
 }
 ```
 
+In a spool project, `kind = "lib"` under `[package]` makes `spool build` do
+this, into `target/lib<name>.a` and `target/<name>.h`. `kind = "module"`
+builds `target/<name>.ccoil` for [loading](#loading-a-program) instead.
+
+The library carries debug info for the Coil code: a native debugger (gdb,
+lldb, Visual Studio's) or a profiler in your host shows Coil function names,
+and a breakpoint at `game.coil:12` stops there. An executable that `coil
+package` links keeps it with `--strip-symbols none`.
+
 The host's own functions that Coil calls go in an `extern` block, linked with
 `--link-static` (they stay undefined symbols in the library, and the host's
 link provides them). Host code that Coil calls may call an `extern fn` back.
