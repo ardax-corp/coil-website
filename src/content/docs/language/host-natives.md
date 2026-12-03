@@ -78,8 +78,9 @@ link provides them). Host code that Coil calls may call an `extern fn` back.
 
 | Function | What it does |
 |----------|--------------|
-| `coil_runtime_new()` | Starts the program: its statics are set up, and the runtime is attached to the calling thread. Returns `NULL` if it cannot start, or if a runtime already started in this process. |
-| `coil_runtime_free(rt)` | Runs what is left to drop, waits for threads the program started, and frees the runtime. |
+| `coil_runtime_new()` | Starts the program: its statics are set up, and the runtime is attached to the calling thread. Returns `NULL` if it cannot start. |
+| `coil_runtime_free(rt)` | Releases the runtime's handles, runs what is left to drop, waits for threads the program started, and frees the runtime. |
+| `coil_runtime_set_heap_limit(rt, bytes)` | Caps the runtime's heap (`0`: no cap). A call that outgrows it panics with "heap limit exceeded". |
 | `coil_thread_attach(rt)` / `coil_thread_detach()` | Moves the runtime to another thread. Only one thread may call into it at a time. |
 | `coil_runtime_panicked(rt)` | `1` if a call panicked. A panicked runtime runs no more Coil, and its calls return `0`. |
 | `coil_runtime_clear_panic(rt)` | Lets calls run again after a panic. |
@@ -91,6 +92,29 @@ A panic in an `extern fn` prints its message and backtrace, as any panic does,
 and the call returns `0`; it never unwinds into the host. An `extern fn`
 called on a thread with no runtime attached returns `0`, and
 `coil_last_error()` says why.
+
+### Several runtimes
+
+A process may start several runtimes. Each has its own statics, heap and
+handles; an `extern fn` runs on the runtime attached to the calling thread:
+
+```c
+coil_runtime *a = coil_runtime_new();
+coil_runtime *b = coil_runtime_new();   /* now b is attached */
+coil_runtime_set_heap_limit(b, 64 << 20);
+
+coil_thread_attach(a);
+add(5);                                 /* a's statics */
+coil_thread_attach(b);
+add(1);                                 /* b's own */
+```
+
+A handle belongs to the runtime that made it: passed to another runtime's
+call, it names nothing, and the call returns `0`.
+
+When a call outgrows the heap limit, the runtime first collects; if the heap
+is still over, the call panics and returns `0`. `coil_runtime_clear_panic`
+lets calls run again, with the same limit.
 
 ## Objects as handles
 
@@ -162,8 +186,8 @@ int64_t (*hit_fn)(coil_handle, int64_t) = (int64_t (*)(coil_handle, int64_t))coi
 
 ## Not yet
 
-- More than one runtime in a process, and loading or reloading a `.ccoil`
-  while the host runs.
+- Loading or reloading a `.ccoil` while the host runs.
+- A step budget per call.
 - Passing slices to the host.
 - Running the program's threads on the host's job system.
 
