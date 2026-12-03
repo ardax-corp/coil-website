@@ -251,6 +251,16 @@ as long as C may call it, in a variable you still use, a field or a
 valid. A panic inside a callback ends the program the same way as a
 panic in the code that called C.
 
+C may also call a callback on a thread it started itself, such as a
+library's worker pool or an audio thread. That works for a named function.
+The thread gets a Coil runtime of its own the first time it calls in, and
+keeps it for later calls. It has its own heap, and it starts with copies of
+your `static`s and `const`s as they were when your program first called a
+function that takes a callback. Writes there stay on that thread. A closure
+cannot be called this way, because it lives on the heap of the thread that
+created it, so the program stops with a message instead. A panic in such a
+callback ends the program, since no Coil call is waiting below it.
+
 ## Structs by value
 
 An `extern struct` declares a C struct's layout. In Coil, a value of it is a
