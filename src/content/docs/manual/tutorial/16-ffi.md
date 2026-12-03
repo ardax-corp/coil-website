@@ -197,6 +197,9 @@ The struct travels the way the platform's C calling convention says, in
 registers or in memory, so the C side needs nothing special. A struct
 returned from C is a new record that Coil owns.
 
+The struct's name is also the type of its record in Coil code, so a function
+can take or return one: `fn heavier(Body b, int by) -> Body`.
+
 ## Loading at run time
 
 `extern` fixes the library and functions when the program compiles. To
