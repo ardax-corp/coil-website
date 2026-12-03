@@ -74,8 +74,8 @@ In a spool project, `kind = "lib"` under `[package]` makes `spool build` do
 this, into `target/lib<name>.a` and `target/<name>.h`. `kind = "module"`
 builds `target/<name>.ccoil` for [loading](#loading-a-program) instead.
 
-The library carries debug info for the Coil code: a native debugger (gdb,
-lldb, Visual Studio's) or a profiler in your host shows Coil function names,
+The library carries debug info for the Coil code: a native debugger (gdb
+or lldb) or a profiler in your host shows Coil function names,
 and a breakpoint at `game.coil:12` stops there. An executable that `coil
 package` links keeps it with `--strip-symbols none`.
 
