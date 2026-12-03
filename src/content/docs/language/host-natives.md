@@ -175,6 +175,42 @@ grow(&v, 2.0, &w);   /* w is {2.0, 4.0} */
 A null struct pointer makes the call return without running Coil, and
 `coil_last_error()` says why.
 
+## Loading a program
+
+A host can also load a compiled program at run time and reload it after a
+rebuild, without relinking. Build the program with `coil compile`, and link
+the host with `libcoil_load.a` instead of a packaged library:
+
+```sh
+coil compile game.coil -o game.ccoil
+cc host.c libcoil_load.a -o host -ldl -lpthread -lm   # Linux
+```
+
+```c
+coil_runtime *rt = coil_runtime_load("game.ccoil");   /* compiles it and runs its startup */
+int64_t (*add)(int64_t) = (int64_t (*)(int64_t))coil_runtime_lookup(rt, "add");
+add(1);
+
+if (coil_runtime_reload(rt, "game.ccoil")) {           /* after a rebuild */
+    add = (int64_t (*)(int64_t))coil_runtime_lookup(rt, "add");
+}
+```
+
+| Function | What it does |
+|----------|--------------|
+| `coil_runtime_load(path)` | Loads a `.ccoil`, compiles it and starts it, attached to the calling thread. `NULL` if it cannot, and `coil_last_error()` says why. |
+| `coil_runtime_reload(rt, path)` | Starts the new build in `rt`'s place, then frees the old one. `rt` keeps its address and heap limit. Returns `0` and keeps the old one running if the new build cannot start. |
+| `coil_runtime_lookup(rt, name)` | The `extern fn` of that name in `rt`, or `NULL`. |
+
+After a reload, look the functions up again: the old ones, and the old
+program's handles, name nothing. The new program starts with fresh statics;
+to keep state across a reload, have the old program hand it to the host
+through an `extern fn` before it, and the new one take it back after.
+
+The header `coil package --emit lib` writes for the same program declares
+its functions and structs; define `COIL_LOAD` before including it to declare
+the loading functions too.
+
 ## Finding an `extern fn` by name
 
 `coil_export_lookup("hit")` returns the function, or `NULL`. Cast it to its
@@ -186,7 +222,7 @@ int64_t (*hit_fn)(coil_handle, int64_t) = (int64_t (*)(coil_handle, int64_t))coi
 
 ## Not yet
 
-- Loading or reloading a `.ccoil` while the host runs.
+- Calling C libraries from a loaded program, and running one without a JIT.
 - A step budget per call.
 - Passing slices to the host.
 - Running the program's threads on the host's job system.
