@@ -211,6 +211,38 @@ The header `coil package --emit lib` writes for the same program declares
 its functions and structs; define `COIL_LOAD` before including it to declare
 the loading functions too.
 
+## Frames, memory and threads
+
+A game calls into Coil every frame and wants the pauses, the memory and the
+threads under its own control. All of this is optional.
+
+```c
+/* Before the first runtime: */
+coil_set_chunk_allocator(map, unmap, user);   /* the heap's memory from your allocator */
+coil_set_thread_starter(start, user);         /* Coil's threads from your job system */
+coil_set_worker_threads(0);                   /* or no worker threads at all */
+
+coil_runtime *rt = coil_runtime_new();
+coil_runtime_set_auto_collect(rt, 0);
+
+/* Every frame, after the calls: */
+coil_runtime_collect(rt);
+coil_stats s;
+coil_runtime_stats(rt, &s);
+```
+
+| Function | What it does |
+|----------|--------------|
+| `coil_runtime_set_auto_collect(rt, on)` | `0`: cycles are collected only when you call `coil_runtime_collect`. Objects that are not in a cycle are still freed as soon as nothing uses them. |
+| `coil_runtime_collect(rt)` | Collects cycles now. `0` while a call is running on the runtime or after a panic. |
+| `coil_runtime_stats(rt, &s)` | Fills a `coil_stats`: `heap_bytes`, `heap_limit` (`0`: none), `live_objects`, `collections` and `handles` (the ones you hold). |
+| `coil_set_chunk_allocator(map, unmap, user)` | The heap takes its chunks from `map(len, user)`, which returns `len` zeroed bytes aligned to 4096 (or `NULL`), and gives them back with `unmap(ptr, len, user)`. |
+| `coil_set_thread_starter(start, user)` | Coil starts its threads with `start(entry, arg, name, stack, user)`, which runs `entry(arg)` on a new thread and returns `0` (anything else: it could not). `name` and `stack` are hints. |
+| `coil_set_worker_threads(n)` | Worker threads per runtime, 1 to 512. With `0` none start: a thread the program spawns runs when it is joined, on the joining thread. |
+
+The last three apply to the whole process. Call them before the first runtime
+starts; afterwards they return `0`.
+
 ## Finding an `extern fn` by name
 
 `coil_export_lookup("hit")` returns the function, or `NULL`. Cast it to its
@@ -225,7 +257,7 @@ int64_t (*hit_fn)(coil_handle, int64_t) = (int64_t (*)(coil_handle, int64_t))coi
 - Calling C libraries from a loaded program, and running one without a JIT.
 - A step budget per call.
 - Passing slices to the host.
-- Running the program's threads on the host's job system.
+- A time limit for one cycle collection.
 
 ---
 
