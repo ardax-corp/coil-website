@@ -214,9 +214,11 @@ fn main() {
 }
 ```
 
-A callback takes up to five `int`, `float`, `bool`, `ptr` or `string`
-parameters and returns an `int`, `float`, `bool`, `ptr` or nothing; a C
-string argument arrives as a Coil string. C may keep the pointer and call it
+A callback takes up to eight `int`, `float`, `float32`, `bool`, `ptr` or
+`string` parameters and returns an `int`, `float`, `float32`, `bool`, `ptr`
+or nothing; a C string argument arrives as a Coil string, and a C `float`
+(`float32`) as a `float`. The Coil function itself takes and returns
+`float` where the C signature says `float32`. C may keep the pointer and call it
 later, during another call into the library. The argument must name a
 function: a closure or a local that holds a function has no C entry of its
 own (E0403). A panic inside a callback ends the program the same way as a
