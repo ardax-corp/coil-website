@@ -107,25 +107,84 @@ settings live in `coil.toml` under `[ffi]` and in `coil.lock`; see
 |------|---|
 | `int` | `int64_t` |
 | `float` | `double` |
+| `float32` | `float` (a Coil `float` rounded to 32 bits on the way in, widened exactly on the way out) |
 | `bool` | `bool` |
 | `string` | `const char *` (NUL-terminated UTF-8; C must not keep the pointer) |
 | `int8` … `uint64` | the fixed-size integer types (an `int` in Coil: an argument is cut to the C type, a result widened back) |
-| `ptr` | `void *` |
+| `ptr` | `void *`; a `Vec<int>` or `Vec<float>` given to one is C's `int64_t *` or `double *`, its elements themselves |
 | `Bytes` (from a `Vec<byte>`) | `uint8_t *` that C may write into |
 | `ConstBytes` (from a `string` or `Vec<byte>`) | read-only `const uint8_t *`, no NUL |
 | `fn(int x) -> int` | a C function pointer that calls back into Coil (see below) |
 | `extern struct Point { x: int32, y: int32 };` | a C struct passed by value |
+| `extern struct Mat4 { m: [float32; 16] };` | a C struct with an array field (`float m[16]`) |
 
 A function without `->` returns nothing (`void`). A C function that takes a
 variable number of arguments is declared with a trailing `...`:
 `fn sum_n(int n, ...) -> int;`. Each argument after the declared ones is
-passed with C's default promotions: an `int` as `int64_t`, a `float` as
-`double`, a `bool` as `int`, a `string` as `const char *` (a struct cannot be
+passed with C's default promotions: an `int` as `int64_t`, a `float` (or
+`float32`) as `double`, a `bool` as `int`, a `string` as `const char *` (a struct cannot be
 one), so the C side reads them with `va_arg(args, int64_t)`,
 `va_arg(args, double)`, `va_arg(args, int)` and `va_arg(args, const char *)`.
 Strings returned from C are copied into a
 Coil string straight away, so C must return memory that is still valid at
 that moment (not a pointer to a local array).
+
+Some C functions return a string the caller must free, one made with
+`malloc` for example. Mark such a declaration `#[owned]`: the string is
+copied into a Coil string and then freed with C's `free`. When the library
+has its own function for freeing its strings, name it with
+`#[owned(free = "...")]` and declare it in the same block, taking a `ptr`:
+
+```c
+char *describe(int64_t n);  /* the caller frees the result with geom_free */
+void geom_free(void *p);
+```
+
+```coil ignore
+extern "geom" {
+    #[owned(free = "geom_free")]
+    fn describe(int n) -> string;
+    fn geom_free(ptr p);
+}
+```
+
+Use the library's own function whenever it has one: on Windows, a library
+may allocate with a different C runtime from the one `free` belongs to.
+
+## Buffers
+
+C reads and writes a buffer through a pointer and a length. A `Vec<byte>`
+goes to a `Bytes` (or `ConstBytes`) parameter and a `Vec<int>` or
+`Vec<float>` to a `ptr`. Either way, C gets the vector's own elements, not a
+copy, so what C writes is in the vector when the call returns. C must not
+keep the pointer after the call.
+
+For a C `float *`, such as vertex data or audio samples, use a
+`Float32Buf` from `ffi::types`. Its elements are 32-bit C floats, and each
+one is a `float` in Coil. Pass `buf.bytes()` to a `Bytes` parameter in the
+call itself:
+
+```c
+void scale_floats(float *xs, int64_t n, float k);
+```
+
+```coil ignore
+use ffi::types::{Bytes, Float32Buf};
+
+extern "audio" {
+    fn scale_floats(Bytes xs, int n, float32 k);
+}
+
+fn main() {
+    let buf = Float32Buf::from([1.5, -2.0, 0.25]);
+    scale_floats(buf.bytes(), buf.len(), 4.0);
+    // buf.get(0) is 6.0
+}
+```
+
+`Float32Buf::new(n)` makes `n` zeros. `get(i)` and `set(i, v)` read and
+write one element, and `to_vec()` copies all of them out as a
+`Vec<float>`.
 
 ## Callbacks
 
@@ -199,6 +258,28 @@ returned from C is a new record that Coil owns.
 
 The struct's name is also the type of its record in Coil code, so a function
 can take or return one: `fn heavier(Body b, int by) -> Body`.
+
+A field that is a fixed-size C array is written `[T; N]`, where `T` is a
+number type or `bool` and `N` is from 1 to 2047. In Coil the field holds an
+array of `N` elements:
+
+```c
+typedef struct { float m[16]; } Mat4;
+float mat4_trace(Mat4 a);
+```
+
+```coil ignore
+extern struct Mat4 {
+    m: [float32; 16],
+};
+
+extern "geom" {
+    fn mat4_trace(Mat4 a) -> float32;
+}
+```
+
+Pass `{ m: [1.0, 0.0, …] }` with all 16 elements, and read `a.m[5]` on a
+returned one. An array of structs is not supported yet.
 
 ## Loading at run time
 
