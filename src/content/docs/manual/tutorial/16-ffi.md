@@ -111,7 +111,7 @@ settings live in `coil.toml` under `[ffi]` and in `coil.lock`; see
 | `bool` | `bool` |
 | `string` | `const char *` (NUL-terminated UTF-8; C must not keep the pointer) |
 | `int8` … `uint64` | the fixed-size integer types (an `int` in Coil: an argument is cut to the C type, a result widened back) |
-| `ptr` | `void *` |
+| `ptr` | `void *`; a `Vec<int>` or `Vec<float>` given to one is C's `int64_t *` or `double *`, its elements themselves |
 | `Bytes` (from a `Vec<byte>`) | `uint8_t *` that C may write into |
 | `ConstBytes` (from a `string` or `Vec<byte>`) | read-only `const uint8_t *`, no NUL |
 | `fn(int x) -> int` | a C function pointer that calls back into Coil (see below) |
@@ -128,6 +128,41 @@ one), so the C side reads them with `va_arg(args, int64_t)`,
 Strings returned from C are copied into a
 Coil string straight away, so C must return memory that is still valid at
 that moment (not a pointer to a local array).
+
+## Buffers
+
+C reads and writes a buffer through a pointer and a length. A `Vec<byte>`
+goes to a `Bytes` (or `ConstBytes`) parameter and a `Vec<int>` or
+`Vec<float>` to a `ptr`. Either way, C gets the vector's own elements, not a
+copy, so what C writes is in the vector when the call returns. C must not
+keep the pointer after the call.
+
+For a C `float *`, such as vertex data or audio samples, use a
+`Float32Buf` from `ffi::types`. Its elements are 32-bit C floats, and each
+one is a `float` in Coil. Pass `buf.bytes()` to a `Bytes` parameter in the
+call itself:
+
+```c
+void scale_floats(float *xs, int64_t n, float k);
+```
+
+```coil ignore
+use ffi::types::{Bytes, Float32Buf};
+
+extern "audio" {
+    fn scale_floats(Bytes xs, int n, float32 k);
+}
+
+fn main() {
+    let buf = Float32Buf::from([1.5, -2.0, 0.25]);
+    scale_floats(buf.bytes(), buf.len(), 4.0);
+    // buf.get(0) is 6.0
+}
+```
+
+`Float32Buf::new(n)` makes `n` zeros. `get(i)` and `set(i, v)` read and
+write one element, and `to_vec()` copies all of them out as a
+`Vec<float>`.
 
 ## Callbacks
 
