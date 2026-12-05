@@ -132,7 +132,7 @@ fn main() {
     append_text("todo.txt", "call Ada\n")?;
 
     let body = read_text("todo.txt")?;
-    let todo = body.lines();
+    let todo = body.lines().to_vec();
     println(format("%i things to do, first: %s", todo.len(), todo[0]))?;
 }
 ```
@@ -144,7 +144,10 @@ Output:
 ```
 
 `lines` splits at each line ending. The newline at the end of the file
-finishes the last line; it does not add an empty one.
+finishes the last line; it does not add an empty one. It finds each line
+as you ask for it, so `for line in body.lines()` copies nothing;
+`to_vec()` collects them all into a `Vec<string>` when you want to count
+or index them.
 
 `write_text` replaces the file, `append_text` adds to its end, and both
 create it when it does not exist. `read_bytes` and `write_bytes` do the

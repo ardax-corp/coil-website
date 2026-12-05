@@ -90,9 +90,8 @@ fn main() {
     // needs --comptime-read names.txt
     let count = comptime {
         let text = read_text("names.txt").unwrap_or("");
-        let names: Vec<string> = text.lines();
         let n = 0;
-        for name in names {
+        for name in text.lines() {
             if name != "" {
                 n += 1;
             }
