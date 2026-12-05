@@ -5,7 +5,7 @@ use string::{format};
 
 fn main() {
     let body = read_text("poem.txt")?;
-    let all = body.lines();
+    let all = body.lines().to_vec();
     let words = 0;
     for line in all {
         for w in line.split(" ") {
