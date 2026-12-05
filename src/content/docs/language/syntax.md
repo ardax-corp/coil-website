@@ -426,6 +426,8 @@ task cancel unwinds through it. The defers of one block run in reverse order of
 the `defer` statements that were reached, and an inner block's defers run
 before an outer one's. A `defer` in a loop body runs at the end of every
 iteration. A `defer` in a lambda belongs to the lambda's body.
+A `panic` inside a `defer` body stops the other defers of that function: they
+do not run, on a normal exit or while another panic unwinds.
 Functions that contain a `defer` are not eligible for self tail-call
 optimization (cleanup must run before leaving the frame).
 
