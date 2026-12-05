@@ -10,7 +10,7 @@ parent: "Hasher"
 signature: "pub fn finalize() -> Result<Vec<byte>, CryptoError>"
 import: "use crypto::{Hasher};"
 origin: "package"
-source: "https://github.com/ardax-corp/coil-crypto/blob/0f059437ce1964f08ad14012792b3c7852d57b79/src/crypto.coil#L353"
+source: "https://github.com/ardax-corp/coil-crypto/blob/470d8582f71a083630b81630359f7ced83379593/src/crypto.coil#L286"
 order: 1
 ---
 

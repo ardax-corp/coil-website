@@ -9,7 +9,7 @@ name: "ed25519_generate"
 signature: "fn ed25519_generate() -> Result<(Vec<byte>, Vec<byte>), CryptoError>"
 import: "use crypto::{ed25519_generate};"
 origin: "package"
-source: "https://github.com/ardax-corp/coil-crypto/blob/0f059437ce1964f08ad14012792b3c7852d57b79/src/crypto.coil#L632"
+source: "https://github.com/ardax-corp/coil-crypto/blob/470d8582f71a083630b81630359f7ced83379593/src/crypto.coil#L543"
 order: 17
 ---
 

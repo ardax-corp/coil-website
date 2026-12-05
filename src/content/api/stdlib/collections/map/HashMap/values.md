@@ -10,7 +10,7 @@ parent: "HashMap"
 signature: "pub fn values() -> Vec<V>"
 import: "use collections::map::{HashMap};"
 origin: "stdlib"
-source: "https://github.com/ardax-corp/coil-stdlib/blob/88dc9dc329c75d41081b17f35d2886415a2b7cd1/src/collections/map.coil#L200"
+source: "https://github.com/ardax-corp/coil-stdlib/blob/597d093c9d316048b9e3587e828ef391006555b1/src/collections/map.coil#L218"
 order: 7
 ---
 
@@ -27,7 +27,7 @@ Called on a `HashMap` value as `value.values(…)`.
 Checked according to `--contracts` (see [Contracts](/docs/language/contracts)).
 
 ```coil
-ensures result.len() == self.len()
+ensures result.len() <= self.keys.len()
 ```
 
 ## Examples

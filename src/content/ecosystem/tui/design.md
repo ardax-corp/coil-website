@@ -1,7 +1,7 @@
 ---
 title: "coil-tui design"
 description: "coil-tui is a component framework for terminal user interfaces in Coil: build an application out of reusable components, lay them out in rows and columns, and let the framework…"
-source: "https://github.com/ardax-corp/coil-tui/blob/611cfd9b4c061de7df4a8352a34580911bde46b9/docs/design.md"
+source: "https://github.com/ardax-corp/coil-tui/blob/bdebf40fb8312534ca9bd8121e8617862b22ce5d/docs/design.md"
 ---
 # coil-tui design
 

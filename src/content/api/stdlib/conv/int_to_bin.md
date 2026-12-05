@@ -9,8 +9,8 @@ name: "int_to_bin"
 signature: "fn int_to_bin(int n) -> string"
 import: "use conv::{int_to_bin};"
 origin: "stdlib"
-source: "https://github.com/ardax-corp/coil-stdlib/blob/88dc9dc329c75d41081b17f35d2886415a2b7cd1/src/conv.coil#L107"
-order: 2
+source: "https://github.com/ardax-corp/coil-stdlib/blob/597d093c9d316048b9e3587e828ef391006555b1/src/conv.coil#L107"
+order: 3
 ---
 
 Formats `n` in binary without a prefix; a negative `n` gets a leading `-`.

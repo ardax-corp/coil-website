@@ -8,7 +8,7 @@ name: "Thread"
 signature: "class Thread<T>"
 import: "use thread::{Thread};"
 origin: "builtin"
-source: "https://github.com/ardax-corp/coil-lang/blob/84390e648401f25bdeb09aca3bf5e9e732e54487/compiler/src/builtin_docs/thread.coil#L34"
+source: "https://github.com/ardax-corp/coil-lang/blob/3e90ab2216c25b36da2c1bb000eb67fb4054824d/compiler/src/builtin_docs/thread.coil#L34"
 order: 0
 ---
 
@@ -53,3 +53,4 @@ fn main() {
 - [`thread::Receiver`](/docs/reference/thread/Receiver)
 - [`thread::Mutex`](/docs/reference/thread/Mutex)
 - [`thread::RwLock`](/docs/reference/thread/RwLock)
+- [`Shared`](/docs/reference/thread/Shared): One value that any number of threads read at once, in place, made by `Shared::new`.

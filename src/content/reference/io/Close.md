@@ -8,7 +8,7 @@ name: "Close"
 signature: "trait Close<S>"
 import: "use io::{Close};"
 origin: "builtin"
-source: "https://github.com/ardax-corp/coil-lang/blob/84390e648401f25bdeb09aca3bf5e9e732e54487/compiler/src/builtin_docs/io.coil#L228"
+source: "https://github.com/ardax-corp/coil-lang/blob/3e90ab2216c25b36da2c1bb000eb67fb4054824d/compiler/src/builtin_docs/io.coil#L228"
 order: 4
 ---
 

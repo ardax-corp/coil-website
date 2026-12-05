@@ -9,7 +9,7 @@ name: "Regex"
 signature: "class Regex"
 import: "use regex::{Regex};"
 origin: "package"
-source: "https://github.com/ardax-corp/coil-regex/blob/119a25d1b292c155b98f63b5b83ee577f85439b4/src/regex.coil#L208"
+source: "https://github.com/ardax-corp/coil-regex/blob/097fe21d11e98fb3990dd27258380606d8f51efa/src/regex.coil#L190"
 order: 1
 ---
 

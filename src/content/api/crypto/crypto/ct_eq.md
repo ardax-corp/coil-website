@@ -9,7 +9,7 @@ name: "ct_eq"
 signature: "fn ct_eq(Vec<byte> a, Vec<byte> b) -> bool"
 import: "use crypto::{ct_eq};"
 origin: "package"
-source: "https://github.com/ardax-corp/coil-crypto/blob/0f059437ce1964f08ad14012792b3c7852d57b79/src/crypto.coil#L775"
+source: "https://github.com/ardax-corp/coil-crypto/blob/470d8582f71a083630b81630359f7ced83379593/src/crypto.coil#L689"
 order: 24
 ---
 

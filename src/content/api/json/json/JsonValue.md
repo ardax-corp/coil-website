@@ -9,7 +9,7 @@ name: "JsonValue"
 signature: "class JsonValue"
 import: "use json::{JsonValue};"
 origin: "package"
-source: "https://github.com/ardax-corp/coil-json/blob/7656cabca9b22bca27c2968e9781a6eb6b45132a/src/json.coil#L190"
+source: "https://github.com/ardax-corp/coil-json/blob/08aaef4ced0cbc74105e1ec6a371a670e95cb56c/src/json.coil#L239"
 order: 0
 ---
 
@@ -61,6 +61,7 @@ them.
 | [`object_len`](/packages/json/reference/json/JsonValue/object_len) | Number of members of an object, duplicates included. |
 | [`get`](/packages/json/reference/json/JsonValue/get) | Member `key` of an object (the first one when keys repeat). |
 | [`at`](/packages/json/reference/json/JsonValue/at) | Element `i` (0-based) of an array. |
+| [`items`](/packages/json/reference/json/JsonValue/items) | The elements of an array, or the member values of an object, in document order (pair them with [`keys()`](/packages/json/reference/json/JsonValue/keys) for an object's names). |
 | [`keys`](/packages/json/reference/json/JsonValue/keys) | Member names of an object in document order, duplicates included. |
 | [`as_str`](/packages/json/reference/json/JsonValue/as_str) | The string, or `None` when this is not a string. |
 | [`as_int`](/packages/json/reference/json/JsonValue/as_int) | The integer, or `None` when this is not an int (a float such as `1.0` is not converted). |

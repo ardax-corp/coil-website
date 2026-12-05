@@ -8,7 +8,7 @@ name: "attr_value"
 signature: "fn attr_value(Vec<Attr> attrs, string attr, string key, string fallback) -> string"
 import: "use macro::{attr_value};"
 origin: "embedded"
-source: "https://github.com/ardax-corp/coil-lang/blob/84390e648401f25bdeb09aca3bf5e9e732e54487/compiler/src/prelude/macro.coil#L312"
+source: "https://github.com/ardax-corp/coil-lang/blob/3e90ab2216c25b36da2c1bb000eb67fb4054824d/compiler/src/prelude/macro.coil#L312"
 order: 20
 ---
 

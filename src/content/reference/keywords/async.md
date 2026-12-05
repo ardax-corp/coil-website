@@ -7,8 +7,8 @@ kind: "keyword"
 name: "async"
 origin: "builtin"
 auto: true
-source: "https://github.com/ardax-corp/coil-lang/blob/84390e648401f25bdeb09aca3bf5e9e732e54487/compiler/src/builtin_docs/keywords.md#L902"
-order: 37
+source: "https://github.com/ardax-corp/coil-lang/blob/3e90ab2216c25b36da2c1bb000eb67fb4054824d/compiler/src/builtin_docs/keywords.md#L868"
+order: 36
 ---
 
 Removed. Generator functions are spelled `gen fn`; `async fn` is a parse error that names `gen fn`. Coil has no `async` / `await`; concurrency uses the [`task`](/docs/reference/task) module and threads.

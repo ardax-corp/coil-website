@@ -9,7 +9,7 @@ name: "apply_settings_to_table"
 signature: "fn apply_settings_to_table(HpackTable t, H2Settings s)"
 import: "use http::h2::{apply_settings_to_table};"
 origin: "package"
-source: "https://github.com/ardax-corp/coil-http/blob/ff451cfa7e0dc940487a1ab88a8e84412cc71127/src/http/h2.coil#L645"
+source: "https://github.com/ardax-corp/coil-http/blob/9306ec6ef59b20eb4179b6411494c221830bf517/src/http/h2.coil#L645"
 order: 59
 ---
 

@@ -10,7 +10,7 @@ parent: "Json"
 signature: "pub fn encode(JsonValue value) -> Result<Vec<byte>, JsonError>"
 import: "use json::{Json};"
 origin: "package"
-source: "https://github.com/ardax-corp/coil-json/blob/7656cabca9b22bca27c2968e9781a6eb6b45132a/src/json.coil#L1455"
+source: "https://github.com/ardax-corp/coil-json/blob/08aaef4ced0cbc74105e1ec6a371a670e95cb56c/src/json.coil#L1565"
 order: 2
 ---
 

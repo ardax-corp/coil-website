@@ -10,7 +10,7 @@ parent: "H2Frame"
 signature: "pub static fn new(int typ, int flags, int stream_id, Vec<byte> payload) -> H2Frame"
 import: "use http::h2::{H2Frame};"
 origin: "package"
-source: "https://github.com/ardax-corp/coil-http/blob/ff451cfa7e0dc940487a1ab88a8e84412cc71127/src/http/h2.coil#L59"
+source: "https://github.com/ardax-corp/coil-http/blob/9306ec6ef59b20eb4179b6411494c221830bf517/src/http/h2.coil#L59"
 order: 0
 ---
 

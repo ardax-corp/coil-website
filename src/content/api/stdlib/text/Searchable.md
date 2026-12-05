@@ -9,8 +9,8 @@ name: "Searchable"
 signature: "trait Searchable<T: Show>"
 import: "use text::{Searchable};"
 origin: "stdlib"
-source: "https://github.com/ardax-corp/coil-stdlib/blob/88dc9dc329c75d41081b17f35d2886415a2b7cd1/src/text.coil#L621"
-order: 2
+source: "https://github.com/ardax-corp/coil-stdlib/blob/597d093c9d316048b9e3587e828ef391006555b1/src/text.coil#L698"
+order: 3
 ---
 
 Pattern search methods ([`contains`](/packages/stdlib/reference/text/Searchable/contains), [`find`](/packages/stdlib/reference/text/Searchable/find), [`split`](/packages/stdlib/reference/text/Searchable/split), [`replace_all`](/packages/stdlib/reference/text/Searchable/replace_all), …) on any [[`Show`](/docs/reference/prelude/ops/Show)] type, which search its display form. [`string`](/docs/reference/types/string) has them built in, so `"foobar".contains("oba")` works with a [`string`](/docs/reference/types/string) or any other [[`Pattern`](/packages/stdlib/reference/text/Pattern)] (such as a compiled `Regex`).

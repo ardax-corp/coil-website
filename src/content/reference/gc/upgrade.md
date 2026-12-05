@@ -8,7 +8,7 @@ name: "upgrade"
 signature: "fn upgrade<T>(Weak<T> handle) -> Option<T>"
 import: "use gc::{upgrade};"
 origin: "builtin"
-source: "https://github.com/ardax-corp/coil-lang/blob/c4231aba4e3db4e3f3f9ece8f3d5de6d8aa0ec4a/compiler/src/builtin_docs/gc.coil#L144"
+source: "https://github.com/ardax-corp/coil-lang/blob/3e90ab2216c25b36da2c1bb000eb67fb4054824d/compiler/src/builtin_docs/gc.coil#L144"
 order: 6
 ---
 

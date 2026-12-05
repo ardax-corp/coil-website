@@ -7,7 +7,7 @@ kind: "module"
 name: "thread"
 origin: "builtin"
 auto: false
-order: 10
+order: 11
 ---
 
 [`spawn`](/docs/reference/thread/spawn) runs a function on a new OS thread with its own runtime and heap. Values
@@ -35,6 +35,9 @@ use thread::{Thread, Sender};
 | [`Receiver`](/docs/reference/thread/Receiver) | The receiving half of a channel made by [`channel`](/docs/reference/thread/channel). |
 | [`Mutex`](/docs/reference/thread/Mutex) | A mutual-exclusion lock that owns a value, made by [`mutex`](/docs/reference/thread/fn.mutex). |
 | [`RwLock`](/docs/reference/thread/RwLock) | A readers-writer lock that owns a value, made by [`rwlock`](/docs/reference/thread/fn.rwlock). |
+| [`Shared`](/docs/reference/thread/Shared) | One value that any number of threads read at once, in place, made by [`Shared::new`](/docs/reference/thread/Shared/new). |
+| [`Atomic`](/docs/reference/thread/Atomic) | An [`int`](/docs/reference/types/int) that any number of threads read and write in place, made by [`Atomic::new`](/docs/reference/thread/Atomic/new). |
+| [`SharedBuffer`](/docs/reference/thread/SharedBuffer) | A fixed number of [`int`](/docs/reference/types/int), [`float`](/docs/reference/types/float) or [`byte`](/docs/reference/types/byte) elements that any number of threads read and write in place, made by [`SharedBuffer::new`](/docs/reference/thread/SharedBuffer/new) or [`SharedBuffer::from`](/docs/reference/thread/SharedBuffer/from). |
 | [`ThreadError`](/docs/reference/thread/ThreadError) | Why starting, joining or detaching a thread failed. |
 | [`ChannelError`](/docs/reference/thread/ChannelError) | Why a channel operation failed. |
 | [`LockError`](/docs/reference/thread/LockError) | Why a [`Mutex`](/docs/reference/thread/Mutex) or [`RwLock`](/docs/reference/thread/RwLock) operation failed. |

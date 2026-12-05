@@ -7,8 +7,8 @@ kind: "keyword"
 name: "attr"
 origin: "builtin"
 auto: true
-source: "https://github.com/ardax-corp/coil-lang/blob/84390e648401f25bdeb09aca3bf5e9e732e54487/compiler/src/builtin_docs/keywords.md#L1226"
-order: 53
+source: "https://github.com/ardax-corp/coil-lang/blob/3e90ab2216c25b36da2c1bb000eb67fb4054824d/compiler/src/builtin_docs/keywords.md#L1192"
+order: 52
 ---
 
 Declares an attribute macro: `attr name(FnDecl f, …) -> Code { … }`.

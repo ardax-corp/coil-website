@@ -8,8 +8,8 @@ name: "detach"
 signature: "fn detach<T>(Thread<T> t) -> Result<unit, ThreadError>"
 import: "use thread::{detach};"
 origin: "builtin"
-source: "https://github.com/ardax-corp/coil-lang/blob/84390e648401f25bdeb09aca3bf5e9e732e54487/compiler/src/builtin_docs/thread.coil#L338"
-order: 10
+source: "https://github.com/ardax-corp/coil-lang/blob/3e90ab2216c25b36da2c1bb000eb67fb4054824d/compiler/src/builtin_docs/thread.coil#L476"
+order: 13
 ---
 
 Lets the thread run to completion without being joined.

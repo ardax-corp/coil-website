@@ -8,8 +8,8 @@ name: "unlock"
 signature: "fn unlock<T>(Mutex<T> m) -> Result<unit, LockError>"
 import: "use thread::{unlock};"
 origin: "builtin"
-source: "https://github.com/ardax-corp/coil-lang/blob/84390e648401f25bdeb09aca3bf5e9e732e54487/compiler/src/builtin_docs/thread.coil#L616"
-order: 21
+source: "https://github.com/ardax-corp/coil-lang/blob/3e90ab2216c25b36da2c1bb000eb67fb4054824d/compiler/src/builtin_docs/thread.coil#L754"
+order: 24
 ---
 
 Releases a mutex this thread locked with [`lock`](/docs/reference/thread/lock) or [`try_lock`](/docs/reference/thread/try_lock).
