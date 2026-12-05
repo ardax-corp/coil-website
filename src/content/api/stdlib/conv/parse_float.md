@@ -9,13 +9,17 @@ name: "parse_float"
 signature: "fn parse_float(string s) -> Result<float, string>"
 import: "use conv::{parse_float};"
 origin: "stdlib"
-source: "https://github.com/ardax-corp/coil-stdlib/blob/88dc9dc329c75d41081b17f35d2886415a2b7cd1/src/conv.coil#L233"
-order: 5
+source: "https://github.com/ardax-corp/coil-stdlib/blob/597d093c9d316048b9e3587e828ef391006555b1/src/conv.coil#L591"
+order: 6
 ---
 
 Parses a decimal float such as `"3.5"`, `"-0.25"`, `"1e3"` or `"42"`.
 
 Surrounding ASCII whitespace, a sign and an exponent (`e` or `E`) are accepted.
+
+The result is the double nearest the text, halfway cases to even, so the
+shortest text `format("%f", x)` prints parses back to `x`. Text past the
+largest double gives infinity, and text below the smallest gives zero.
 
 ## Parameters
 

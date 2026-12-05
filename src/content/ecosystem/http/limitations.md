@@ -1,7 +1,7 @@
 ---
 title: "Limitations (v1)"
 description: "Client: verified TLS only (new ClientOpts(true, ...)). Server: PEM cert/key via Server::tls (new ServerOpts(...)). Requires the coil-tls package (use tls::{client,…"
-source: "https://github.com/ardax-corp/coil-http/blob/d2b81eaeb6f5b4e7d794874f593cb4e9406afd27/docs/limitations.md"
+source: "https://github.com/ardax-corp/coil-http/blob/9306ec6ef59b20eb4179b6411494c221830bf517/docs/limitations.md"
 ---
 # Limitations (v1)
 

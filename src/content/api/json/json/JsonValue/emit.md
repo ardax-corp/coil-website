@@ -10,8 +10,8 @@ parent: "JsonValue"
 signature: "pub fn emit(Vec<byte> out) -> Result<(), JsonError>"
 import: "use json::{JsonValue};"
 origin: "package"
-source: "https://github.com/ardax-corp/coil-json/blob/7656cabca9b22bca27c2968e9781a6eb6b45132a/src/json.coil#L726"
-order: 21
+source: "https://github.com/ardax-corp/coil-json/blob/08aaef4ced0cbc74105e1ec6a371a670e95cb56c/src/json.coil#L831"
+order: 22
 ---
 
 Appends the compact encoding of this value to `out`.

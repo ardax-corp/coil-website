@@ -9,8 +9,8 @@ name: "ord"
 signature: "fn ord(string s) -> Result<byte, string>"
 import: "use text::{ord};"
 origin: "stdlib"
-source: "https://github.com/ardax-corp/coil-stdlib/blob/88dc9dc329c75d41081b17f35d2886415a2b7cd1/src/text.coil#L1057"
-order: 6
+source: "https://github.com/ardax-corp/coil-stdlib/blob/597d093c9d316048b9e3587e828ef391006555b1/src/text.coil#L1123"
+order: 7
 ---
 
 Returns the code of the single character in `s` as a [`byte`](/docs/reference/types/byte).

@@ -9,7 +9,7 @@ name: "ws_accept_key"
 signature: "fn ws_accept_key(string key) -> string"
 import: "use http::ws::{ws_accept_key};"
 origin: "package"
-source: "https://github.com/ardax-corp/coil-http/blob/ff451cfa7e0dc940487a1ab88a8e84412cc71127/src/http/ws.coil#L433"
+source: "https://github.com/ardax-corp/coil-http/blob/9306ec6ef59b20eb4179b6411494c221830bf517/src/http/ws.coil#L433"
 order: 11
 ---
 

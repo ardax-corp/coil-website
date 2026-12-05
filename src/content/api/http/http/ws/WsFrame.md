@@ -9,7 +9,7 @@ name: "WsFrame"
 signature: "class WsFrame"
 import: "use http::ws::{WsFrame};"
 origin: "package"
-source: "https://github.com/ardax-corp/coil-http/blob/ff451cfa7e0dc940487a1ab88a8e84412cc71127/src/http/ws.coil#L52"
+source: "https://github.com/ardax-corp/coil-http/blob/9306ec6ef59b20eb4179b6411494c221830bf517/src/http/ws.coil#L52"
 order: 0
 ---
 

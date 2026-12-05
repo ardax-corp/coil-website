@@ -9,7 +9,7 @@ name: "is_infinite"
 signature: "fn is_infinite(float x) -> bool"
 import: "use num::{is_infinite};"
 origin: "stdlib"
-source: "https://github.com/ardax-corp/coil-stdlib/blob/88dc9dc329c75d41081b17f35d2886415a2b7cd1/src/num.coil#L211"
+source: "https://github.com/ardax-corp/coil-stdlib/blob/597d093c9d316048b9e3587e828ef391006555b1/src/num.coil#L211"
 order: 14
 ---
 

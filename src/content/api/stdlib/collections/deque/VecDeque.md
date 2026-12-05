@@ -9,7 +9,7 @@ name: "VecDeque"
 signature: "class VecDeque<T>"
 import: "use collections::deque::{VecDeque};"
 origin: "stdlib"
-source: "https://github.com/ardax-corp/coil-stdlib/blob/88dc9dc329c75d41081b17f35d2886415a2b7cd1/src/collections/deque.coil#L21"
+source: "https://github.com/ardax-corp/coil-stdlib/blob/597d093c9d316048b9e3587e828ef391006555b1/src/collections/deque.coil#L21"
 order: 0
 ---
 

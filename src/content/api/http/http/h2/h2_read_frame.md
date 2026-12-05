@@ -9,7 +9,7 @@ name: "h2_read_frame"
 signature: "fn h2_read_frame(Conn s) -> Result<H2Frame, HttpError>"
 import: "use http::h2::{h2_read_frame};"
 origin: "package"
-source: "https://github.com/ardax-corp/coil-http/blob/ff451cfa7e0dc940487a1ab88a8e84412cc71127/src/http/h2.coil#L835"
+source: "https://github.com/ardax-corp/coil-http/blob/9306ec6ef59b20eb4179b6411494c221830bf517/src/http/h2.coil#L835"
 order: 63
 ---
 

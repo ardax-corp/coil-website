@@ -10,7 +10,7 @@ parent: "IncomingRequest"
 signature: "pub fn headers_val() -> Headers"
 import: "use http::h1::{IncomingRequest};"
 origin: "package"
-source: "https://github.com/ardax-corp/coil-http/blob/ff451cfa7e0dc940487a1ab88a8e84412cc71127/src/http/h1.coil#L64"
+source: "https://github.com/ardax-corp/coil-http/blob/9306ec6ef59b20eb4179b6411494c221830bf517/src/http/h1.coil#L64"
 order: 2
 ---
 

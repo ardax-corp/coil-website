@@ -1,7 +1,7 @@
 ---
 title: "coil-stdlib docs"
 description: "Userland .coil library for Coil. Language builtins and virtual modules stay in the Coil API reference."
-source: "https://github.com/ardax-corp/coil-stdlib/blob/72363df1f418f029700c2e574fbc0479390432f0/docs/README.md"
+source: "https://github.com/ardax-corp/coil-stdlib/blob/597d093c9d316048b9e3587e828ef391006555b1/docs/README.md"
 ---
 # coil-stdlib docs
 

@@ -9,7 +9,7 @@ name: "HashMap"
 signature: "class HashMap<K, V>"
 import: "use collections::map::{HashMap};"
 origin: "stdlib"
-source: "https://github.com/ardax-corp/coil-stdlib/blob/88dc9dc329c75d41081b17f35d2886415a2b7cd1/src/collections/map.coil#L48"
+source: "https://github.com/ardax-corp/coil-stdlib/blob/597d093c9d316048b9e3587e828ef391006555b1/src/collections/map.coil#L49"
 order: 1
 ---
 
@@ -33,8 +33,9 @@ one-call forms [`or_insert`](/packages/stdlib/reference/collections/map/HashMap/
 
 | Field | Type | Description |
 |-------|------|-------------|
-| `idx` | `KeyIndex<K>` | Keys to slots, in insertion order. Prefer the map's methods. |
-| `vals` | `Vec<V>` | Each slot's value, removed slots included until the index compacts. Prefer [`values()`](/packages/stdlib/reference/collections/map/HashMap/values). |
+| `ix` | `Vec<int>` | The map table: keys' hashes to slots, then each slot's cell (the [`key_index`](/docs/reference/key_index) `map_*` layout). Prefer the map's methods. |
+| `keys` | `Vec<K>` | Each slot's key, in insertion order, removed slots included until the map compacts. Prefer [`keys()`](/packages/stdlib/reference/collections/map/HashMap/keys). |
+| `vals` | `Vec<V>` | Each slot's value, removed slots included until the map compacts. Prefer [`values()`](/packages/stdlib/reference/collections/map/HashMap/values). |
 
 ## Associated functions
 
@@ -99,4 +100,6 @@ assert!(total == 78);
 - [`HashMap::and_modify`](/packages/stdlib/reference/collections/map/HashMap/and_modify)
 - [`HashMap::or_insert_with`](/packages/stdlib/reference/collections/map/HashMap/or_insert_with)
 - [`HashMap::and_update`](/packages/stdlib/reference/collections/map/HashMap/and_update)
+- [`key_index`](/docs/reference/key_index)
+- [`HashMap::keys`](/packages/stdlib/reference/collections/map/HashMap/keys)
 - [`HashMap::values`](/packages/stdlib/reference/collections/map/HashMap/values)

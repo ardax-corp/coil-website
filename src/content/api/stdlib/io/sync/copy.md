@@ -9,7 +9,7 @@ name: "copy"
 signature: "fn copy(string dst, string src) -> Result<int, IoError>"
 import: "use io::sync::{copy};"
 origin: "stdlib"
-source: "https://github.com/ardax-corp/coil-stdlib/blob/88dc9dc329c75d41081b17f35d2886415a2b7cd1/src/io/sync.coil#L209"
+source: "https://github.com/ardax-corp/coil-stdlib/blob/597d093c9d316048b9e3587e828ef391006555b1/src/io/sync.coil#L209"
 order: 6
 ---
 

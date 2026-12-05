@@ -8,8 +8,8 @@ name: "mutex"
 signature: "fn mutex<T>(T initial) -> Result<Mutex<T>, LockError>"
 import: "use thread::{mutex};"
 origin: "builtin"
-source: "https://github.com/ardax-corp/coil-lang/blob/84390e648401f25bdeb09aca3bf5e9e732e54487/compiler/src/builtin_docs/thread.coil#L520"
-order: 17
+source: "https://github.com/ardax-corp/coil-lang/blob/3e90ab2216c25b36da2c1bb000eb67fb4054824d/compiler/src/builtin_docs/thread.coil#L658"
+order: 20
 ---
 
 Creates a mutex holding a copy of `initial`.

@@ -9,7 +9,7 @@ name: "ws_send_text"
 signature: "fn ws_send_text(WsConn c, string s) -> Result<(), HttpError>"
 import: "use http::ws::{ws_send_text};"
 origin: "package"
-source: "https://github.com/ardax-corp/coil-http/blob/ff451cfa7e0dc940487a1ab88a8e84412cc71127/src/http/ws.coil#L543"
+source: "https://github.com/ardax-corp/coil-http/blob/9306ec6ef59b20eb4179b6411494c221830bf517/src/http/ws.coil#L543"
 order: 14
 ---
 

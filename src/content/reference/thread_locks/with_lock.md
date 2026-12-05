@@ -8,8 +8,8 @@ name: "with_lock"
 signature: "fn with_lock<T, R>(Mutex<T> m, T -> (T, R) f) -> Result<R, LockError>"
 import: "use thread_locks::{with_lock};"
 origin: "embedded"
-source: "https://github.com/ardax-corp/coil-lang/blob/84390e648401f25bdeb09aca3bf5e9e732e54487/compiler/src/prelude/thread_locks.coil#L14"
-order: 0
+source: "https://github.com/ardax-corp/coil-lang/blob/3e90ab2216c25b36da2c1bb000eb67fb4054824d/compiler/src/prelude/thread_locks.coil#L200"
+order: 5
 ---
 
 Lock `m`, call `f` with its value, keep the first value `f` returns and return the second.
@@ -27,6 +27,7 @@ Lock `m`, call `f` with its value, keep the first value `f` returns and return t
 
 ## See also
 
+- [`out_of_range`](/docs/reference/thread_locks/out_of_range): The panic of a `SharedBuffer` index out of range, out of line.
 - [`with_read`](/docs/reference/thread_locks/with_read): Call `f` with a copy of `lock`'s value, read under a shared hold that ends before `f` runs.
 - [`try_read`](/docs/reference/thread_locks/try_read): `with_read`, or `Err(LockError::WouldBlock)` when a writer holds `lock`.
 - [`with_write`](/docs/reference/thread_locks/with_write): Hold `lock` exclusive, call `f` with its value, keep the first value `f` returns and return the second.

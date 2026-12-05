@@ -1,7 +1,7 @@
 ---
 title: "Client API"
 description: "let c = Client::new(); c.get(\"http://example.com/\")?; c.post(\"http://example.com/\", bodybytes)?; c.nopool(); // Connection: close, no reuse c.close(); // drain the pool (close…"
-source: "https://github.com/ardax-corp/coil-http/blob/d2b81eaeb6f5b4e7d794874f593cb4e9406afd27/docs/client.md"
+source: "https://github.com/ardax-corp/coil-http/blob/9306ec6ef59b20eb4179b6411494c221830bf517/docs/client.md"
 ---
 # Client API
 

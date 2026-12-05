@@ -8,8 +8,8 @@ name: "try_read"
 signature: "fn try_read<T, R>(RwLock<T> lock, T -> R f) -> Result<R, LockError>"
 import: "use thread_locks::{try_read};"
 origin: "embedded"
-source: "https://github.com/ardax-corp/coil-lang/blob/84390e648401f25bdeb09aca3bf5e9e732e54487/compiler/src/prelude/thread_locks.coil#L34"
-order: 2
+source: "https://github.com/ardax-corp/coil-lang/blob/3e90ab2216c25b36da2c1bb000eb67fb4054824d/compiler/src/prelude/thread_locks.coil#L220"
+order: 7
 ---
 
 [`with_read`](/docs/reference/thread_locks/with_read), or `Err(LockError::WouldBlock)` when a writer holds `lock`.
@@ -28,6 +28,7 @@ order: 2
 ## See also
 
 - [`thread_locks::with_read`](/docs/reference/thread_locks/with_read)
+- [`out_of_range`](/docs/reference/thread_locks/out_of_range): The panic of a `SharedBuffer` index out of range, out of line.
 - [`with_lock`](/docs/reference/thread_locks/with_lock): Lock `m`, call `f` with its value, keep the first value `f` returns and return the second.
 - [`with_write`](/docs/reference/thread_locks/with_write): Hold `lock` exclusive, call `f` with its value, keep the first value `f` returns and return the second.
 - [`try_write`](/docs/reference/thread_locks/try_write): `with_write`, or `Err(LockError::WouldBlock)` when any holds `lock`.

@@ -9,7 +9,7 @@ name: "headers_frame"
 signature: "fn headers_frame(int stream_id, Headers h, int end_stream) -> H2Frame"
 import: "use http::h2::{headers_frame};"
 origin: "package"
-source: "https://github.com/ardax-corp/coil-http/blob/ff451cfa7e0dc940487a1ab88a8e84412cc71127/src/http/h2.coil#L470"
+source: "https://github.com/ardax-corp/coil-http/blob/9306ec6ef59b20eb4179b6411494c221830bf517/src/http/h2.coil#L470"
 order: 48
 ---
 

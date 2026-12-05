@@ -9,7 +9,7 @@ name: "run_app"
 signature: "fn run_app(App a) -> Result<(), TtyError>"
 import: "use tui::run::{run_app};"
 origin: "package"
-source: "https://github.com/ardax-corp/coil-tui/blob/611cfd9b4c061de7df4a8352a34580911bde46b9/src/tui/run.coil#L63"
+source: "https://github.com/ardax-corp/coil-tui/blob/bdebf40fb8312534ca9bd8121e8617862b22ce5d/src/tui/run.coil#L63"
 order: 1
 ---
 

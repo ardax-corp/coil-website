@@ -1,7 +1,7 @@
 ---
 title: "Server API"
 description: "class MyHandler {}"
-source: "https://github.com/ardax-corp/coil-http/blob/d2b81eaeb6f5b4e7d794874f593cb4e9406afd27/docs/server.md"
+source: "https://github.com/ardax-corp/coil-http/blob/9306ec6ef59b20eb4179b6411494c221830bf517/docs/server.md"
 ---
 # Server API
 

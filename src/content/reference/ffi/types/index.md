@@ -7,7 +7,7 @@ kind: "module"
 name: "ffi::types"
 origin: "builtin"
 auto: false
-order: 18
+order: 19
 ---
 
 Each tag stands for one C type. In an `extern` block, [`Bytes`](/docs/reference/ffi/types/Bytes) and
@@ -43,3 +43,4 @@ use ffi::types::{Int, Float};
 | [`Struct`](/docs/reference/ffi/types/Struct) | FFI tag for a C struct passed or returned by value. |
 | [`Bytes`](/docs/reference/ffi/types/Bytes) | FFI tag for a writable byte buffer (`uint8_t *`) made from a [`Vec<byte>`](/docs/reference/prelude/Vec). |
 | [`ConstBytes`](/docs/reference/ffi/types/ConstBytes) | FFI tag for a read-only byte view (`const uint8_t *`) of a [`string`](/docs/reference/types/string) or [`Vec<byte>`](/docs/reference/prelude/Vec). |
+| [`Float32`](/docs/reference/ffi/types/Float32) | FFI tag for a 32-bit float (C [`float`](/docs/reference/types/float)), passed from and returned as [`float`](/docs/reference/types/float). |

@@ -18,8 +18,14 @@ Part of [coil-stdlib](/packages/stdlib), not the compiler. spool projects declar
 Import what you use (`use path::*` is not allowed):
 
 ```coil
-use conv::{int_to_dec, int_to_hex};
+use conv::{DecimalDigits, int_to_dec};
 ```
+
+## Types
+
+| Name | Description |
+|------|-------------|
+| [`DecimalDigits`](/packages/stdlib/reference/conv/DecimalDigits) | A nonnegative decimal `0.d[0] d[1] ... * 10^dp` that shifts by powers of two exactly: the slow path of [`parse_float`](/packages/stdlib/reference/conv/parse_float) (the simple decimal conversion of Go's `strconv`). |
 
 ## Functions
 

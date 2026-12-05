@@ -1,7 +1,7 @@
 ---
 title: "coil-http documentation"
 description: "Userland HTTP/1.1 and HTTP/2 client and server, plus WebSocket, for Coil programs. Every public item also has /// docs with examples in src/."
-source: "https://github.com/ardax-corp/coil-http/blob/d2b81eaeb6f5b4e7d794874f593cb4e9406afd27/docs/README.md"
+source: "https://github.com/ardax-corp/coil-http/blob/9306ec6ef59b20eb4179b6411494c221830bf517/docs/README.md"
 ---
 # coil-http documentation
 

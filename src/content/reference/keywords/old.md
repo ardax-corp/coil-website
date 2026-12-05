@@ -7,8 +7,8 @@ kind: "keyword"
 name: "old"
 origin: "builtin"
 auto: true
-source: "https://github.com/ardax-corp/coil-lang/blob/84390e648401f25bdeb09aca3bf5e9e732e54487/compiler/src/builtin_docs/keywords.md#L1399"
-order: 61
+source: "https://github.com/ardax-corp/coil-lang/blob/3e90ab2216c25b36da2c1bb000eb67fb4054824d/compiler/src/builtin_docs/keywords.md#L1365"
+order: 60
 ---
 
 The value an expression had when the function was entered, inside an `ensures` clause: `old(e)`.

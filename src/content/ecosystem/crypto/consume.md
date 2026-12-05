@@ -1,7 +1,7 @@
 ---
 title: "Consuming coil-crypto"
 description: "This package is crypto. use crypto::{sha256} resolves from this repo's src/. RustCrypto lives in libcrypto.so / .dylib / crypto.dll. extern \"crypto\" in src/crypto.coil already…"
-source: "https://github.com/ardax-corp/coil-crypto/blob/0f059437ce1964f08ad14012792b3c7852d57b79/docs/consume.md"
+source: "https://github.com/ardax-corp/coil-crypto/blob/470d8582f71a083630b81630359f7ced83379593/docs/consume.md"
 ---
 # Consuming coil-crypto
 

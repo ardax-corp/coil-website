@@ -1,7 +1,7 @@
 ---
 title: "Consume coil-http"
 description: "Add this package's src/ directory as a module root (--root). conv / ascii / io::sync come from coil-stdlib. HTTPS needs coil-tls as a root and libtls on the FFI search path.…"
-source: "https://github.com/ardax-corp/coil-http/blob/d2b81eaeb6f5b4e7d794874f593cb4e9406afd27/docs/consume.md"
+source: "https://github.com/ardax-corp/coil-http/blob/9306ec6ef59b20eb4179b6411494c221830bf517/docs/consume.md"
 ---
 # Consume coil-http
 
@@ -14,10 +14,10 @@ Build `libtls` in a coil-tls checkout (`make -C ../coil-tls/native artifact`), t
 ```bash
 coil --root ../coil-http/src --root ../coil-tls/src --root ../coil-stdlib/src \
   --ffi-search-path ../coil-tls/native --allow-dload tls --dload-trusted tls \
-  --allow-attach --allow-net main.coil
+  --allow-net main.coil
 ```
 
-`--dload-pin tls=SHA256` instead of `--dload-trusted tls` pins the `libtls` build. `--allow-attach` is for TLS (`Stream.attach`); plain `http://` needs only `--allow-net`. `coil package` also needs `--ffi-native name=tls,version=0.1.0,path=../coil-tls/native` for the `tls` stem.
+`--dload-pin tls=SHA256` instead of `--dload-trusted tls` pins the `libtls` build. HTTP and HTTPS both need only `--allow-net` beyond the FFI grants; plain `http://` needs no FFI. `coil package` also needs `--ffi-native name=tls,version=0.1.0,path=../coil-tls/native` for the `tls` stem.
 
 ## With spool
 
@@ -35,7 +35,6 @@ roots = ["./src"]
 
 [permissions]
 net = true
-attach = true
 
 [ffi]
 allow = ["tls"]

@@ -9,7 +9,7 @@ name: "encode_push_promise_frames"
 signature: "fn encode_push_promise_frames(int stream_id, int promised_id, Headers h, int max_payload) -> Vec<byte>"
 import: "use http::h2::{encode_push_promise_frames};"
 origin: "package"
-source: "https://github.com/ardax-corp/coil-http/blob/ff451cfa7e0dc940487a1ab88a8e84412cc71127/src/http/h2.coil#L614"
+source: "https://github.com/ardax-corp/coil-http/blob/9306ec6ef59b20eb4179b6411494c221830bf517/src/http/h2.coil#L614"
 order: 58
 ---
 

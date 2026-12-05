@@ -1,0 +1,44 @@
+---
+slug: "prelude/thread/freeze"
+title: "freeze"
+description: "value, moved to the process-wide frozen arena so every thread can read it without a copy. Low-level: use thread::Shared::new."
+module: "prelude::thread"
+kind: "fn"
+name: "freeze"
+signature: "fn freeze<T>(T value) -> T"
+origin: "builtin"
+auto: true
+source: "https://github.com/ardax-corp/coil-lang/blob/3e90ab2216c25b36da2c1bb000eb67fb4054824d/compiler/src/builtin_docs/prelude/thread.coil#L164"
+order: 12
+---
+
+`value`, moved to the process-wide frozen arena so every thread can read it without a copy. Low-level: use [`thread::Shared::new`](/docs/reference/thread/Shared/new).
+
+## Parameters
+
+| Name | Type |
+|------|------|
+| `value` | `T` |
+
+## Returns
+
+`T`
+
+## Examples
+
+```text
+use thread::Shared;
+
+let s = Shared::new("config");
+```
+
+## See also
+
+- [`Shared::new`](/docs/reference/thread/Shared/new)
+- [`lock_acquire`](/docs/reference/prelude/thread/lock_acquire): Locks `m`, parking the running task while another holds it.
+- [`lock_release`](/docs/reference/prelude/thread/lock_release): Unlocks `m`; a no-op when it is not locked.
+- [`lock_load`](/docs/reference/prelude/thread/lock_load): A copy of the value `m` guards, read while the caller holds `m`.
+- [`lock_store`](/docs/reference/prelude/thread/lock_store): Makes `value` the value `m` guards, while the caller holds `m`.
+- [`rw_acquire_read`](/docs/reference/prelude/thread/rw_acquire_read): A shared hold on `lock`, parking the task while a writer holds it.
+- [`rw_acquire_write`](/docs/reference/prelude/thread/rw_acquire_write): The exclusive hold on `lock`, parking the task while any holds it.
+- [`rw_try_read`](/docs/reference/prelude/thread/rw_try_read): A shared hold on `lock` if one is free now, without waiting.

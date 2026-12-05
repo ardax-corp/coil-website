@@ -6,10 +6,10 @@ module: "io"
 kind: "method"
 name: "write_from"
 parent: "Write"
-signature: "fn write_from(S s, Vec<byte> buf, int offset) -> Result<int, IoError>"
+signature: "fn write_from(S s, readonly Vec<byte> buf, int offset) -> Result<int, IoError>"
 import: "use io::{Write};"
 origin: "builtin"
-source: "https://github.com/ardax-corp/coil-lang/blob/84390e648401f25bdeb09aca3bf5e9e732e54487/compiler/src/builtin_docs/io.coil#L197"
+source: "https://github.com/ardax-corp/coil-lang/blob/3e90ab2216c25b36da2c1bb000eb67fb4054824d/compiler/src/builtin_docs/io.coil#L197"
 order: 2
 ---
 
@@ -20,7 +20,7 @@ Writes from `buf[offset]` on; see [`io::write_from`](/docs/reference/io/write_fr
 | Name | Type |
 |------|------|
 | `s` | `S` |
-| `buf` | `Vec<byte>` |
+| `buf` | `readonly Vec<byte>` |
 | `offset` | `int` |
 
 ## Returns

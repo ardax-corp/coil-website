@@ -9,7 +9,7 @@ name: "race"
 signature: "fn race<T>(Vec<unit -> T> bodies) -> Result<T, TaskError>"
 import: "use future::{race};"
 origin: "stdlib"
-source: "https://github.com/ardax-corp/coil-stdlib/blob/88dc9dc329c75d41081b17f35d2886415a2b7cd1/src/future.coil#L438"
+source: "https://github.com/ardax-corp/coil-stdlib/blob/597d093c9d316048b9e3587e828ef391006555b1/src/future.coil#L438"
 order: 5
 ---
 

@@ -10,7 +10,7 @@ parent: "Url"
 signature: "pub fn path_val() -> string"
 import: "use http::url::{Url};"
 origin: "package"
-source: "https://github.com/ardax-corp/coil-http/blob/ff451cfa7e0dc940487a1ab88a8e84412cc71127/src/http/url.coil#L147"
+source: "https://github.com/ardax-corp/coil-http/blob/9306ec6ef59b20eb4179b6411494c221830bf517/src/http/url.coil#L147"
 order: 3
 ---
 

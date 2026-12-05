@@ -9,7 +9,7 @@ name: "rst_stream_frame"
 signature: "fn rst_stream_frame(int stream_id, int error_code) -> H2Frame"
 import: "use http::h2::{rst_stream_frame};"
 origin: "package"
-source: "https://github.com/ardax-corp/coil-http/blob/ff451cfa7e0dc940487a1ab88a8e84412cc71127/src/http/h2.coil#L455"
+source: "https://github.com/ardax-corp/coil-http/blob/9306ec6ef59b20eb4179b6411494c221830bf517/src/http/h2.coil#L455"
 order: 46
 ---
 
