@@ -1,6 +1,6 @@
 ---
 title: Chapter 16 — Calling C
-description: "Calling functions in C shared libraries with extern blocks, loading libraries at run time with dload, the types that cross the boundary, and the flags that allow a library to load."
+description: "Calling functions in C shared libraries with extern blocks, loading libraries at run time with coil-ffi, the types that cross the boundary, and the flags that allow a library to load."
 ---
 
 # Chapter 16 — Calling C
@@ -107,42 +107,242 @@ settings live in `coil.toml` under `[ffi]` and in `coil.lock`; see
 |------|---|
 | `int` | `int64_t` |
 | `float` | `double` |
+| `float32` | `float` (a Coil `float` rounded to 32 bits on the way in, widened exactly on the way out) |
 | `bool` | `bool` |
 | `string` | `const char *` (NUL-terminated UTF-8; C must not keep the pointer) |
-| `int8` … `uint64` | the fixed-size integer types |
-| `ptr` | `void *` |
+| `int8` … `uint64` | the fixed-size integer types (an `int` in Coil: an argument is cut to the C type, a result widened back) |
+| `ptr` | `void *`; a `Vec<int>` or `Vec<float>` given to one is C's `int64_t *` or `double *`, its elements themselves |
 | `Bytes` (from a `Vec<byte>`) | `uint8_t *` that C may write into |
 | `ConstBytes` (from a `string` or `Vec<byte>`) | read-only `const uint8_t *`, no NUL |
-| `Callback` | a C function pointer that calls back into Coil |
+| `fn(int x) -> int` | a C function pointer that calls back into Coil (see below) |
 | `extern struct Point { x: int32, y: int32 };` | a C struct passed by value |
+| `extern struct Mat4 { m: [float32; 16] };` | a C struct with an array field (`float m[16]`) |
 
 A function without `->` returns nothing (`void`). A C function that takes a
 variable number of arguments is declared with a trailing `...`:
-`fn sum_n(int n, ...) -> int;`. Strings returned from C are copied into a
+`fn sum_n(int n, ...) -> int;`. Each argument after the declared ones is
+passed with C's default promotions: an `int` as `int64_t`, a `float` (or
+`float32`) as `double`, a `bool` as `int`, a `string` as `const char *` (a struct cannot be
+one), so the C side reads them with `va_arg(args, int64_t)`,
+`va_arg(args, double)`, `va_arg(args, int)` and `va_arg(args, const char *)`.
+Strings returned from C are copied into a
 Coil string straight away, so C must return memory that is still valid at
 that moment (not a pointer to a local array).
+
+Some C functions return a string the caller must free, one made with
+`malloc` for example. Mark such a declaration `#[owned]`: the string is
+copied into a Coil string and then freed with C's `free`. When the library
+has its own function for freeing its strings, name it with
+`#[owned(free = "...")]` and declare it in the same block, taking a `ptr`:
+
+```c
+char *describe(int64_t n);  /* the caller frees the result with geom_free */
+void geom_free(void *p);
+```
+
+```coil ignore
+extern "geom" {
+    #[owned(free = "geom_free")]
+    fn describe(int n) -> string;
+    fn geom_free(ptr p);
+}
+```
+
+Use the library's own function whenever it has one: on Windows, a library
+may allocate with a different C runtime from the one `free` belongs to.
+
+## Buffers
+
+C reads and writes a buffer through a pointer and a length. A `Vec<byte>`
+goes to a `Bytes` (or `ConstBytes`) parameter and a `Vec<int>` or
+`Vec<float>` to a `ptr`. Either way, C gets the vector's own elements, not a
+copy, so what C writes is in the vector when the call returns. C must not
+keep the pointer after the call.
+
+For a C `float *`, such as vertex data or audio samples, use a
+`Float32Buf` from `ffi::types`. Its elements are 32-bit C floats, and each
+one is a `float` in Coil. Pass `buf.bytes()` to a `Bytes` parameter in the
+call itself:
+
+```c
+void scale_floats(float *xs, int64_t n, float k);
+```
+
+```coil ignore
+use ffi::types::{Bytes, Float32Buf};
+
+extern "audio" {
+    fn scale_floats(Bytes xs, int n, float32 k);
+}
+
+fn main() {
+    let buf = Float32Buf::from([1.5, -2.0, 0.25]);
+    scale_floats(buf.bytes(), buf.len(), 4.0);
+    // buf.get(0) is 6.0
+}
+```
+
+`Float32Buf::new(n)` makes `n` zeros. `get(i)` and `set(i, v)` read and
+write one element, and `to_vec()` copies all of them out as a
+`Vec<float>`.
+
+## Callbacks
+
+A C function that takes a function pointer gets a parameter of function
+type. Pass it the name of a top-level Coil function, and C calls it like
+any other function pointer:
+
+```c
+typedef int64_t (*int64_fn_int64)(int64_t);
+int64_t apply_cb(int64_fn_int64 cb, int64_t x) { return cb(x); }
+```
+
+```coil ignore
+use io::sync::{println};
+use string::{format};
+
+extern "sum" {
+    fn apply_cb(fn(int x) -> int cb, int x) -> int;
+}
+
+fn doubler(int x) -> int {
+    return x * 2;
+}
+
+fn main() {
+    let _ = println(format("%i", apply_cb(doubler, 21))); // 42
+}
+```
+
+A callback takes up to eight `int`, `float`, `float32`, `bool`, `ptr` or
+`string` parameters and returns an `int`, `float`, `float32`, `bool`, `ptr`
+or nothing; a C string argument arrives as a Coil string, and a C `float`
+(`float32`) as a `float`. The Coil function itself takes and returns
+`float` where the C signature says `float32`. C may keep the pointer and call it
+later, during another call into the library. The argument must name a
+function: a closure or a local that holds a function has no C entry of its
+own (E0403), unless the C function takes a userdata pointer, as below.
+
+Most C APIs that take a callback also take a `void *` userdata, which they
+pass back to the callback on every call. Declare that parameter `userdata`,
+in the function and in the callback. Coil code does not pass it: the
+callback parameter then takes any function, a closure too, and the
+compiler passes the closure as the userdata:
+
+```c
+typedef int64_t (*visit_fn)(int64_t x, void *ud);
+int64_t sum_with(visit_fn cb, void *ud, int64_t n);  /* sums cb(1..n, ud) */
+```
+
+```coil ignore
+extern "sum" {
+    fn sum_with(fn(int x, userdata ud) -> int cb, userdata ud, int n) -> int;
+}
+
+fn main() {
+    let k = 10;
+    let total = sum_with(fn (int x) use (k) => x + k, 3); // 36
+}
+```
+
+If C keeps the callback to call later, keep the closure alive in Coil for
+as long as C may call it, in a variable you still use, a field or a
+`static`. Once Coil no longer holds it, C's pointer to it is no longer
+valid. A panic inside a callback ends the program the same way as a
+panic in the code that called C.
+
+C may also call a callback on a thread it started itself, such as a
+library's worker pool or an audio thread. That works for a named function.
+The thread gets a Coil runtime of its own the first time it calls in, and
+keeps it for later calls. It has its own heap, and it starts with copies of
+your `static`s and `const`s as they were when your program first called a
+function that takes a callback. Writes there stay on that thread. A closure
+cannot be called this way, because it lives on the heap of the thread that
+created it, so the program stops with a message instead. A panic in such a
+callback ends the program, since no Coil call is waiting below it.
+
+## Structs by value
+
+An `extern struct` declares a C struct's layout. In Coil, a value of it is a
+record with the same fields: build one with a record literal and read its
+fields with `.name`. A field that holds another struct is a nested record.
+
+```c
+typedef struct { double x; double y; } Vec2;
+Vec2 vec2_add(Vec2 a, Vec2 b);
+```
+
+```coil ignore
+use io::sync::{println};
+use string::{format};
+
+extern struct Vec2 {
+    x: float,
+    y: float,
+};
+
+extern "geom" {
+    fn vec2_add(Vec2 a, Vec2 b) -> Vec2;
+}
+
+fn main() {
+    let v = vec2_add({ x: 1.5, y: 2.0 }, { x: 0.5, y: 1.0 });
+    let _ = println(format("%f %f", v.x, v.y)); // 2.0 3.0
+}
+```
+
+The struct travels the way the platform's C calling convention says, in
+registers or in memory, so the C side needs nothing special. A struct
+returned from C is a new record that Coil owns.
+
+The struct's name is also the type of its record in Coil code, so a function
+can take or return one: `fn heavier(Body b, int by) -> Body`.
+
+A field that is a fixed-size C array is written `[T; N]`, where `T` is a
+number type or `bool` and `N` is from 1 to 2047. In Coil the field holds an
+array of `N` elements:
+
+```c
+typedef struct { float m[16]; } Mat4;
+float mat4_trace(Mat4 a);
+```
+
+```coil ignore
+extern struct Mat4 {
+    m: [float32; 16],
+};
+
+extern "geom" {
+    fn mat4_trace(Mat4 a) -> float32;
+}
+```
+
+Pass `{ m: [1.0, 0.0, …] }` with all 16 elements, and read `a.m[5]` on a
+returned one. An array of structs is not supported yet.
 
 ## Loading at run time
 
 `extern` fixes the library and functions when the program compiles. To
-choose them while the program runs, for example for plugins, use
-[`ffi::dload`](/docs/reference/ffi/dload), [`declare`](/docs/reference/ffi/declare)
-and [`invoke`](/docs/reference/ffi/invoke). Each step can fail and returns a
-`Result`:
+choose them while the program runs, for example for plugins, use the
+[coil-ffi](https://github.com/ardax-corp/coil-ffi) package. `Library::open`
+takes the library's path and its sha256, `function` looks up a symbol with a
+signature, and `call` takes the arguments as a list. Each step can fail and
+returns a `Result`:
 
 ```coil ignore
 use io::sync::{println};
-use ffi::{dload, declare, invoke, Error};
-use ffi::types::{Int};
+use coil_ffi::{Arg, FfiError, Library, Type};
 
-fn add_via_plugin() -> Result<int, Error> {
-    let lib = dload("geom")?;
-    let add = declare(lib, "add", (Int, Int), Int)?;
-    return invoke(lib, add, (40, 2));
+fn add_via_plugin(string path, string sha256) -> Result<int, FfiError> {
+    let lib = Library::open(path, sha256)?;
+    let add = lib.function("add", Vec::from([Type::Int, Type::Int]), Type::Int)?;
+    let v = add.call(Vec::from([Arg::Int(40), Arg::Int(2)]))?;
+    return v.int();
 }
 
 fn main() {
-    println(show(add_via_plugin() ?? -1))?;
+    let sha = "…"; // sha256sum libgeom.so
+    println((add_via_plugin("./libgeom.so", sha) ?? -1).show())?;
 }
 ```
 
@@ -152,13 +352,20 @@ Output:
 42
 ```
 
-The same permission flags apply.
+Every library coil-ffi opens is pinned by its hash, so a different file
+never loads. A call through coil-ffi checks its arguments against the
+signature you gave and costs more than an `extern` call; prefer `extern`
+whenever the library is known when the program is written.
 
 ## Shipping
 
 `coil package` builds a single executable, but shared libraries are not
-embedded in it. Ship `libgeom.so` next to the executable (or in `./lib`, or
-in the natives cache `~/.coil/natives`); `--check-native` makes
+embedded in it. Ship `libgeom.so` next to the executable or in `./lib`. On
+Linux the executable links it by name, so the system's loader finds it
+there (or on the system's library path) and the program does not start
+without it; elsewhere it opens at start and may also sit in the natives
+cache `~/.coil/natives` (see
+[Native code](/docs/language/native-code#shared-libraries)). `--check-native` makes
 `coil package` verify the libraries it needs are present. spool's
 `[[ffi.native]]` entries and `spool download` automate this for packages
 that use native code.
@@ -187,16 +394,15 @@ that use native code.
    > `count_char` wants the byte as an `int`: `to_bytes(ch)[0] as int`
    > (from `string`, as in chapter 10's streams) gives it to you.
 
-3. Check something: using `declare` and `invoke`, declare `add` with
-   three `Int` parameters and call it with two arguments. Then declare a
-   function `subtract` that the library does not have. Print each `Err`'s
+3. Check something: with coil-ffi, look up `add` with three `Type::Int`
+   parameters and call it with two arguments. Then look up a function
+   `subtract` that the library does not have. Print each `Err`'s
    `message`.
 
    > [!hint]
-   > `ffi::Error` has no `%v`. `match` on the `Result` and read
-   > `e.message`. Notice which mistake can be caught: `declare` cannot
-   > see C's real signature, only whether what you invoke fits what you
-   > declared.
+   > `match` on the `Result` and read the error's `message`. Notice which
+   > mistake can be caught: coil-ffi cannot see C's real signature, only
+   > whether what you call fits the signature you gave.
 
 4. Check something: run the `extern` example without `--allow-dload`,
    then with `--allow-dload geom` and a `--dload-pin` of 64 zeros. What
