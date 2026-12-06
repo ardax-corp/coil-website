@@ -10,7 +10,7 @@ parent: "Table"
 signature: "pub fn on_select(fn(int, Ctx) -> () f) -> Table"
 import: "use tui::widgets::list::{Table};"
 origin: "package"
-source: "https://github.com/ardax-corp/coil-tui/blob/611cfd9b4c061de7df4a8352a34580911bde46b9/src/tui/widgets/list.coil#L389"
+source: "https://github.com/ardax-corp/coil-tui/blob/bdebf40fb8312534ca9bd8121e8617862b22ce5d/src/tui/widgets/list.coil#L389"
 order: 2
 ---
 

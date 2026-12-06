@@ -9,7 +9,7 @@ name: "random_u64"
 signature: "fn random_u64() -> Result<int, CryptoError>"
 import: "use crypto::{random_u64};"
 origin: "package"
-source: "https://github.com/ardax-corp/coil-crypto/blob/0f059437ce1964f08ad14012792b3c7852d57b79/src/crypto.coil#L494"
+source: "https://github.com/ardax-corp/coil-crypto/blob/592f7033824ddbc21957c75d99711f8c75884168/src/crypto.coil#L415"
 order: 12
 ---
 

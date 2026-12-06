@@ -10,7 +10,7 @@ parent: "MsgpackValue"
 signature: "pub fn put(MsgpackValue key, MsgpackValue val) -> Result<(), MsgpackError>"
 import: "use msgpack::{MsgpackValue};"
 origin: "package"
-source: "https://github.com/ardax-corp/coil-msgpack/blob/d4bbea9d2025672c7051197559461ba467a0c8b0/src/msgpack.coil#L643"
+source: "https://github.com/ardax-corp/coil-msgpack/blob/eb31542da0776e7603b555442979f90ecde8e426/src/msgpack.coil#L642"
 order: 30
 ---
 

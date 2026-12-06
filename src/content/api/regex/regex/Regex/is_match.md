@@ -10,7 +10,7 @@ parent: "Regex"
 signature: "pub fn is_match(string subject) -> Result<bool, RegexError>"
 import: "use regex::{Regex};"
 origin: "package"
-source: "https://github.com/ardax-corp/coil-regex/blob/119a25d1b292c155b98f63b5b83ee577f85439b4/src/regex.coil#L566"
+source: "https://github.com/ardax-corp/coil-regex/blob/097fe21d11e98fb3990dd27258380606d8f51efa/src/regex.coil#L544"
 order: 1
 ---
 

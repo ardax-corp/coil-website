@@ -10,7 +10,7 @@ parent: "Reader"
 signature: "pub fn read_until(byte delim) -> Result<Option<Vec<byte>>, IoError>"
 import: "use io::buffered::{Reader};"
 origin: "stdlib"
-source: "https://github.com/ardax-corp/coil-stdlib/blob/88dc9dc329c75d41081b17f35d2886415a2b7cd1/src/io/buffered.coil#L162"
+source: "https://github.com/ardax-corp/coil-stdlib/blob/81bb4710d9eba48fe45842d633ffabc20c96e8e7/src/io/buffered.coil#L162"
 order: 6
 ---
 

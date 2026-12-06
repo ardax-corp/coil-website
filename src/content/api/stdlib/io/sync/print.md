@@ -9,7 +9,7 @@ name: "print"
 signature: "fn print(string s) -> Result<int, IoError>"
 import: "use io::sync::{print};"
 origin: "stdlib"
-source: "https://github.com/ardax-corp/coil-stdlib/blob/88dc9dc329c75d41081b17f35d2886415a2b7cd1/src/io/sync.coil#L232"
+source: "https://github.com/ardax-corp/coil-stdlib/blob/81bb4710d9eba48fe45842d633ffabc20c96e8e7/src/io/sync.coil#L232"
 order: 7
 ---
 

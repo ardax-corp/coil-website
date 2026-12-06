@@ -9,8 +9,8 @@ name: "Pattern"
 signature: "trait Pattern<P>"
 import: "use text::{Pattern};"
 origin: "stdlib"
-source: "https://github.com/ardax-corp/coil-stdlib/blob/88dc9dc329c75d41081b17f35d2886415a2b7cd1/src/text.coil#L474"
-order: 1
+source: "https://github.com/ardax-corp/coil-stdlib/blob/81bb4710d9eba48fe45842d633ffabc20c96e8e7/src/text.coil#L581"
+order: 2
 ---
 
 Something a [[`Searchable`](/packages/stdlib/reference/text/Searchable)] value can be searched for: a plain [`string`](/docs/reference/types/string) (matched literally), or a type such as coil-regex's `Regex`.

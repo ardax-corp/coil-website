@@ -10,7 +10,7 @@ parent: "HttpConn"
 signature: "pub static fn wrap(Conn s) -> HttpConn"
 import: "use http::conn::{HttpConn};"
 origin: "package"
-source: "https://github.com/ardax-corp/coil-http/blob/ff451cfa7e0dc940487a1ab88a8e84412cc71127/src/http/conn.coil#L122"
+source: "https://github.com/ardax-corp/coil-http/blob/f9feca49fe93ad7510120ec631c48017c54e4204/src/http/conn.coil#L122"
 order: 0
 ---
 

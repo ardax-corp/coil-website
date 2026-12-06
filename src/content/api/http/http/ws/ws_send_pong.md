@@ -9,7 +9,7 @@ name: "ws_send_pong"
 signature: "fn ws_send_pong(WsConn c, Vec<byte> b) -> Result<(), HttpError>"
 import: "use http::ws::{ws_send_pong};"
 origin: "package"
-source: "https://github.com/ardax-corp/coil-http/blob/ff451cfa7e0dc940487a1ab88a8e84412cc71127/src/http/ws.coil#L558"
+source: "https://github.com/ardax-corp/coil-http/blob/f9feca49fe93ad7510120ec631c48017c54e4204/src/http/ws.coil#L558"
 order: 17
 ---
 

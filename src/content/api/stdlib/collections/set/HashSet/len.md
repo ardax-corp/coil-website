@@ -10,7 +10,7 @@ parent: "HashSet"
 signature: "pub fn len() -> int"
 import: "use collections::set::{HashSet};"
 origin: "stdlib"
-source: "https://github.com/ardax-corp/coil-stdlib/blob/88dc9dc329c75d41081b17f35d2886415a2b7cd1/src/collections/set.coil#L36"
+source: "https://github.com/ardax-corp/coil-stdlib/blob/81bb4710d9eba48fe45842d633ffabc20c96e8e7/src/collections/set.coil#L36"
 order: 2
 ---
 

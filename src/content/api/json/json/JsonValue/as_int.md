@@ -10,8 +10,8 @@ parent: "JsonValue"
 signature: "pub fn as_int() -> Option<int>"
 import: "use json::{JsonValue};"
 origin: "package"
-source: "https://github.com/ardax-corp/coil-json/blob/7656cabca9b22bca27c2968e9781a6eb6b45132a/src/json.coil#L475"
-order: 18
+source: "https://github.com/ardax-corp/coil-json/blob/08aaef4ced0cbc74105e1ec6a371a670e95cb56c/src/json.coil#L559"
+order: 19
 ---
 
 The integer, or `None` when this is not an int (a float such as `1.0` is not converted).

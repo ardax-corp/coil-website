@@ -9,7 +9,7 @@ name: "ws_frame_wire_len"
 signature: "fn ws_frame_wire_len(Vec<byte> raw) -> int"
 import: "use http::ws::{ws_frame_wire_len};"
 origin: "package"
-source: "https://github.com/ardax-corp/coil-http/blob/ff451cfa7e0dc940487a1ab88a8e84412cc71127/src/http/ws.coil#L328"
+source: "https://github.com/ardax-corp/coil-http/blob/f9feca49fe93ad7510120ec631c48017c54e4204/src/http/ws.coil#L328"
 order: 10
 ---
 

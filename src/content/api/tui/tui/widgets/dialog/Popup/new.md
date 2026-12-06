@@ -10,7 +10,7 @@ parent: "Popup"
 signature: "pub static fn new(Node child) -> Popup"
 import: "use tui::widgets::dialog::{Popup};"
 origin: "package"
-source: "https://github.com/ardax-corp/coil-tui/blob/611cfd9b4c061de7df4a8352a34580911bde46b9/src/tui/widgets/dialog.coil#L47"
+source: "https://github.com/ardax-corp/coil-tui/blob/bdebf40fb8312534ca9bd8121e8617862b22ce5d/src/tui/widgets/dialog.coil#L47"
 order: 0
 ---
 

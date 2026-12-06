@@ -9,7 +9,7 @@ name: "ed25519_sign"
 signature: "fn ed25519_sign(Vec<byte> secret, Vec<byte> msg) -> Result<Vec<byte>, CryptoError>"
 import: "use crypto::{ed25519_sign};"
 origin: "package"
-source: "https://github.com/ardax-corp/coil-crypto/blob/0f059437ce1964f08ad14012792b3c7852d57b79/src/crypto.coil#L645"
+source: "https://github.com/ardax-corp/coil-crypto/blob/592f7033824ddbc21957c75d99711f8c75884168/src/crypto.coil#L558"
 order: 18
 ---
 

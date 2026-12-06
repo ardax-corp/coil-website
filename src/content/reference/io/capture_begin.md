@@ -8,7 +8,7 @@ name: "capture_begin"
 signature: "fn capture_begin()"
 import: "use io::{capture_begin};"
 origin: "builtin"
-source: "https://github.com/ardax-corp/coil-lang/blob/84390e648401f25bdeb09aca3bf5e9e732e54487/compiler/src/builtin_docs/io.coil#L308"
+source: "https://github.com/ardax-corp/coil-lang/blob/f12f64f8e623e065e1534846922c191a5991135f/compiler/src/builtin_docs/io.coil#L308"
 order: 8
 ---
 

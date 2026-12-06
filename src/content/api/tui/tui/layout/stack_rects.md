@@ -9,7 +9,7 @@ name: "stack_rects"
 signature: "fn stack_rects( Rect area, bool horizontal, Vec<int> sizes, int gap, Vec<int> cross, Align align, ) -> Vec<Rect>"
 import: "use tui::layout::{stack_rects};"
 origin: "package"
-source: "https://github.com/ardax-corp/coil-tui/blob/611cfd9b4c061de7df4a8352a34580911bde46b9/src/tui/layout.coil#L195"
+source: "https://github.com/ardax-corp/coil-tui/blob/bdebf40fb8312534ca9bd8121e8617862b22ce5d/src/tui/layout.coil#L195"
 order: 2
 ---
 

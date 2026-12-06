@@ -7,8 +7,8 @@ kind: "keyword"
 name: "self"
 origin: "builtin"
 auto: true
-source: "https://github.com/ardax-corp/coil-lang/blob/84390e648401f25bdeb09aca3bf5e9e732e54487/compiler/src/builtin_docs/keywords.md#L1361"
-order: 59
+source: "https://github.com/ardax-corp/coil-lang/blob/f12f64f8e623e065e1534846922c191a5991135f/compiler/src/builtin_docs/keywords.md#L1327"
+order: 58
 ---
 
 The receiver of a method: the instance the method was called on.

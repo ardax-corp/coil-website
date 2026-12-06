@@ -9,7 +9,7 @@ parent: "Variant"
 signature: "pub fn has_attr(string name) -> bool"
 import: "use macro::{Variant};"
 origin: "embedded"
-source: "https://github.com/ardax-corp/coil-lang/blob/84390e648401f25bdeb09aca3bf5e9e732e54487/compiler/src/prelude/macro.coil#L376"
+source: "https://github.com/ardax-corp/coil-lang/blob/f12f64f8e623e065e1534846922c191a5991135f/compiler/src/prelude/macro.coil#L376"
 order: 4
 ---
 

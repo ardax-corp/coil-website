@@ -9,8 +9,8 @@ name: "Text"
 signature: "trait Text<T>"
 import: "use text::{Text};"
 origin: "stdlib"
-source: "https://github.com/ardax-corp/coil-stdlib/blob/88dc9dc329c75d41081b17f35d2886415a2b7cd1/src/text.coil#L741"
-order: 3
+source: "https://github.com/ardax-corp/coil-stdlib/blob/81bb4710d9eba48fe45842d633ffabc20c96e8e7/src/text.coil#L848"
+order: 4
 ---
 
 String methods on [`string`](/docs/reference/types/string): trimming, case mapping, padding, line splitting, repeating and byte slicing.
@@ -34,7 +34,7 @@ when an offset falls inside a multi-byte character.
 | [`char_at`](/packages/stdlib/reference/text/Text/char_at) | Returns the character at character index `i`, or `None` when `i` is out of range. |
 | [`pad_left`](/packages/stdlib/reference/text/Text/pad_left) | Returns `s` with copies of `fill` in front until it is at least `width` bytes long. |
 | [`pad_right`](/packages/stdlib/reference/text/Text/pad_right) | Returns `s` with copies of `fill` at the end until it is at least `width` bytes long. |
-| [`lines`](/packages/stdlib/reference/text/Text/lines) | Splits `s` into lines at each LF, dropping one CR before it (so CRLF works too). |
+| [`lines`](/packages/stdlib/reference/text/Text/lines) | Steps over the lines of `s`, split at each LF, dropping one CR before it (so CRLF works too). |
 | [`repeat`](/packages/stdlib/reference/text/Text/repeat) | Returns `s` repeated `n` times; empty when `n <= 0`. |
 | [`slice`](/packages/stdlib/reference/text/Text/slice) | Returns the part of `s` from byte offset `start` up to (not including) `end`. |
 | [`split_at`](/packages/stdlib/reference/text/Text/split_at) | Splits `s` at byte offset `at` (clamped to the text) into the part before and the part from `at` on. |
@@ -47,7 +47,7 @@ use text::{Text};
 use tests::assert;
 assert!("\t  Key = Value \r\n".trim().to_lower() == "key = value");
 assert!("7".pad_left(3, "0") == "007");
-assert!("one\ntwo\n".lines().len() == 2);
+assert!("one\ntwo\n".lines().to_vec().len() == 2);
 ```
 
 ## See also

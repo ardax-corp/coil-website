@@ -9,7 +9,7 @@ name: "h2_client_alpn"
 signature: "fn h2_client_alpn() -> string"
 import: "use http::h2::{h2_client_alpn};"
 origin: "package"
-source: "https://github.com/ardax-corp/coil-http/blob/ff451cfa7e0dc940487a1ab88a8e84412cc71127/src/http/h2.coil#L907"
+source: "https://github.com/ardax-corp/coil-http/blob/f9feca49fe93ad7510120ec631c48017c54e4204/src/http/h2.coil#L907"
 order: 65
 ---
 

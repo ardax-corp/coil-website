@@ -10,7 +10,7 @@ parent: "Overflowing"
 signature: "fn overflowing_shl(S a, int n) -> (S, bool)"
 import: "use arith::{Overflowing};"
 origin: "stdlib"
-source: "https://github.com/ardax-corp/coil-stdlib/blob/88dc9dc329c75d41081b17f35d2886415a2b7cd1/src/arith.coil#L159"
+source: "https://github.com/ardax-corp/coil-stdlib/blob/81bb4710d9eba48fe45842d633ffabc20c96e8e7/src/arith.coil#L159"
 order: 5
 ---
 

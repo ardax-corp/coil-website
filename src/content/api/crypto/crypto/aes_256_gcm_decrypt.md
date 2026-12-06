@@ -9,7 +9,7 @@ name: "aes_256_gcm_decrypt"
 signature: "fn aes_256_gcm_decrypt(Vec<byte> key, Vec<byte> nonce, Vec<byte> ciphertext, Vec<byte> aad) -> Result<Vec<byte>, CryptoError>"
 import: "use crypto::{aes_256_gcm_decrypt};"
 origin: "package"
-source: "https://github.com/ardax-corp/coil-crypto/blob/0f059437ce1964f08ad14012792b3c7852d57b79/src/crypto.coil#L594"
+source: "https://github.com/ardax-corp/coil-crypto/blob/592f7033824ddbc21957c75d99711f8c75884168/src/crypto.coil#L512"
 order: 16
 ---
 

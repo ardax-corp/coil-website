@@ -8,7 +8,7 @@ name: "realpath"
 signature: "fn realpath(string path) -> Result<string, IoError>"
 import: "use io::fs::{realpath};"
 origin: "builtin"
-source: "https://github.com/ardax-corp/coil-lang/blob/84390e648401f25bdeb09aca3bf5e9e732e54487/compiler/src/builtin_docs/io/fs.coil#L280"
+source: "https://github.com/ardax-corp/coil-lang/blob/f12f64f8e623e065e1534846922c191a5991135f/compiler/src/builtin_docs/io/fs.coil#L280"
 order: 10
 ---
 

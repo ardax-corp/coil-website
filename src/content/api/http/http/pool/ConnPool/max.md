@@ -10,7 +10,7 @@ parent: "ConnPool"
 signature: "pub fn max(int n)"
 import: "use http::pool::{ConnPool};"
 origin: "package"
-source: "https://github.com/ardax-corp/coil-http/blob/ff451cfa7e0dc940487a1ab88a8e84412cc71127/src/http/pool.coil#L61"
+source: "https://github.com/ardax-corp/coil-http/blob/f9feca49fe93ad7510120ec631c48017c54e4204/src/http/pool.coil#L61"
 order: 1
 ---
 

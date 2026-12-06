@@ -10,7 +10,7 @@ parent: "TlsStream"
 signature: "pub fn disable() -> Result<Stream, TlsError>"
 import: "use tls::stream::{TlsStream};"
 origin: "package"
-source: "https://github.com/ardax-corp/coil-tls/blob/914a8d971d312c9aabf60aa84bc9e6aac15a859b/src/tls/stream.coil#L75"
+source: "https://github.com/ardax-corp/coil-tls/blob/5aa22cf0548dca1788ba824e18eb3bd4cc74b0ab/src/tls/stream.coil#L75"
 order: 1
 ---
 

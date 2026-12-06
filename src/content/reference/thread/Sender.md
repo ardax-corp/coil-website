@@ -8,7 +8,7 @@ name: "Sender"
 signature: "class Sender<T>"
 import: "use thread::{Sender};"
 origin: "builtin"
-source: "https://github.com/ardax-corp/coil-lang/blob/84390e648401f25bdeb09aca3bf5e9e732e54487/compiler/src/builtin_docs/thread.coil#L60"
+source: "https://github.com/ardax-corp/coil-lang/blob/f12f64f8e623e065e1534846922c191a5991135f/compiler/src/builtin_docs/thread.coil#L60"
 order: 1
 ---
 
@@ -46,3 +46,4 @@ assert!(got == "hi");
 - [`Receiver`](/docs/reference/thread/Receiver): The receiving half of a channel made by `channel`.
 - [`Mutex`](/docs/reference/thread/Mutex): A mutual-exclusion lock that owns a value, made by `mutex`.
 - [`RwLock`](/docs/reference/thread/RwLock): A readers-writer lock that owns a value, made by `rwlock`.
+- [`Shared`](/docs/reference/thread/Shared): One value that any number of threads read at once, in place, made by `Shared::new`.

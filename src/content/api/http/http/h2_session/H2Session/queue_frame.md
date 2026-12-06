@@ -10,7 +10,7 @@ parent: "H2Session"
 signature: "pub fn queue_frame(H2Frame f)"
 import: "use http::h2_session::{H2Session};"
 origin: "package"
-source: "https://github.com/ardax-corp/coil-http/blob/ff451cfa7e0dc940487a1ab88a8e84412cc71127/src/http/h2_session.coil#L315"
+source: "https://github.com/ardax-corp/coil-http/blob/f9feca49fe93ad7510120ec631c48017c54e4204/src/http/h2_session.coil#L315"
 order: 4
 ---
 

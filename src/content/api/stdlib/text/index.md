@@ -18,13 +18,14 @@ Part of [coil-stdlib](/packages/stdlib), not the compiler. spool projects declar
 Import what you use (`use path::*` is not allowed):
 
 ```coil
-use text::{Span, Pattern};
+use text::{Lines, Span};
 ```
 
 ## Types
 
 | Name | Description |
 |------|-------------|
+| [`Lines`](/packages/stdlib/reference/text/Lines) | The lines of a text, one at a time, as [[`Text::lines`](/packages/stdlib/reference/text/Text/lines)] gives them. |
 | [`Span`](/packages/stdlib/reference/text/Span) | A match: the byte offsets `start..end` of the matched text. |
 
 ## Traits

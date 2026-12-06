@@ -9,7 +9,7 @@ name: "decode_ws_frame"
 signature: "fn decode_ws_frame(Vec<byte> raw) -> Result<WsFrame, HttpError>"
 import: "use http::ws::{decode_ws_frame};"
 origin: "package"
-source: "https://github.com/ardax-corp/coil-http/blob/ff451cfa7e0dc940487a1ab88a8e84412cc71127/src/http/ws.coil#L261"
+source: "https://github.com/ardax-corp/coil-http/blob/f9feca49fe93ad7510120ec631c48017c54e4204/src/http/ws.coil#L261"
 order: 9
 ---
 

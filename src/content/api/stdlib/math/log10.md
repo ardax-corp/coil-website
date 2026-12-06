@@ -7,23 +7,40 @@ module: "math"
 kind: "fn"
 name: "log10"
 signature: "fn log10(float x) -> float"
+signatures: ["fn log10(float x) -> float","fn log10(float32 x) -> float32"]
 import: "use math::{log10};"
 origin: "stdlib"
-source: "https://github.com/ardax-corp/coil-stdlib/blob/88dc9dc329c75d41081b17f35d2886415a2b7cd1/src/math.coil#L1121"
+source: "https://github.com/ardax-corp/coil-stdlib/blob/81bb4710d9eba48fe45842d633ffabc20c96e8e7/src/math.coil#L1121"
 order: 7
 ---
 
 Returns the base-10 logarithm of `x`.
 
-## Parameters
+### `fn log10(float x) -> float`
+
+#### Parameters
 
 | Name | Type |
 |------|------|
 | `x` | `float` |
 
-## Returns
+#### Returns
 
 `float`
+
+### `fn log10(float32 x) -> float32`
+
+`log10` of a `float32`, rounded to the nearest single.
+
+#### Parameters
+
+| Name | Type |
+|------|------|
+| `x` | `float32` |
+
+#### Returns
+
+`float32`
 
 ## Examples
 

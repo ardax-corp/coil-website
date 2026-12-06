@@ -8,7 +8,7 @@ name: "Weak"
 signature: "class Weak<T>"
 import: "use gc::{Weak};"
 origin: "builtin"
-source: "https://github.com/ardax-corp/coil-lang/blob/c4231aba4e3db4e3f3f9ece8f3d5de6d8aa0ec4a/compiler/src/builtin_docs/gc.coil#L45"
+source: "https://github.com/ardax-corp/coil-lang/blob/f12f64f8e623e065e1534846922c191a5991135f/compiler/src/builtin_docs/gc.coil#L45"
 order: 1
 ---
 

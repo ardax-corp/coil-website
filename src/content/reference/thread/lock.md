@@ -8,8 +8,8 @@ name: "lock"
 signature: "fn lock<T>(Mutex<T> m) -> Result<unit, LockError>"
 import: "use thread::{lock};"
 origin: "builtin"
-source: "https://github.com/ardax-corp/coil-lang/blob/84390e648401f25bdeb09aca3bf5e9e732e54487/compiler/src/builtin_docs/thread.coil#L567"
-order: 19
+source: "https://github.com/ardax-corp/coil-lang/blob/f12f64f8e623e065e1534846922c191a5991135f/compiler/src/builtin_docs/thread.coil#L705"
+order: 22
 ---
 
 Locks `m` until [`unlock`](/docs/reference/thread/unlock), waiting while another thread holds it.
