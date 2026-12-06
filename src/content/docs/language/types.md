@@ -15,6 +15,7 @@ coil infers types (Hindley–Milner), so annotations are optional. Every program
 |------|-------|
 | `int` | 64-bit signed integer at runtime; `+ - * / % **` and unary `-` panic on overflow (and `/ %` on division by zero) in every build — see [Operators](/docs/language/operators#arithmetic) |
 | `float` | IEEE double |
+| `float32` | IEEE single: arithmetic rounds each result to 32 bits, bit for bit as C `float` does — see [float32](#float32) |
 | `byte` | Integer in `0..=255`; same immediate `Value` shape as `int`; `+ - * ** <<` and unary `-` wrap modulo 256 (warning `E0130`) — see [Operators](/docs/language/operators#arithmetic) |
 | `string` | Heap-allocated UTF-8 string; `==` by content, `<` / `<=` / `>` / `>=` by UTF-8 bytes — see [Operators](/docs/language/operators#comparison) |
 | `bool` | `true` / `false` |
@@ -23,6 +24,31 @@ coil infers types (Hindley–Milner), so annotations are optional. Every program
 Primitive names in annotations are matched **case-insensitively** (`Int` ≡ `int`). So a user `class` or `enum` cannot take a primitive name in any spelling: `class String`, `enum Bool` or `class INT` is `E0200` (`Cannot redeclare built-in type`).
 
 Integer literals coerce to `byte` when the expected type is `byte` (returns, annotated `let`s, call args) or `Vec<byte>` / `[byte; N]` array elements, and the value is in `0..=255`. Under an expected `byte`, arithmetic of such literals (e.g. `return 1 + 1;` in a `-> byte` function) also types as `byte`. A literal next to a `byte` operand of a binary operator types as `byte` too, on either side and in compound assignments: `b - 32`, `255 - b`, `b < 128`, `b & 15`, `b += 1`. Unannotated `int` variables still do not coerce (`let x = 42; return x;` needs `let x: byte`).
+
+Float literals type as `float32` the same way: where a `float32` is expected (an annotated `let`, a field, an argument, a return), next to a `float32` operand (`x * 0.5`, `x += 0.5`), and as the elements of a `Vec<float32>` / `[float32; N]` literal. Elsewhere a float literal is a `float`.
+
+### float32
+
+`float32` is an IEEE single beside `float` (a double), for graphics, audio and C APIs that take a C `float`. `float` stays the default.
+
+```coil
+use tests::assert;
+
+test("float32 rounds as C float") {
+    let x: float32 = 0.1;
+    let y = x * 3.0;           // a float32, rounded once to a single
+    assert!(y.show() == "0.3");
+    assert!((x as float) == 0.10000000149011612);
+    let v: Vec<float32> = [1.5, -2.0, 0.25];
+    assert!(v[0] + v[2] == 1.75);
+}
+```
+
+- **No implicit conversions:** `as` converts between `int`, `float` and `float32` both ways. `float32 as float` is exact; `float as float32` rounds to the nearest single.
+- **Arithmetic** (`+ - * / % **`) gives the same bits as C `float` arithmetic on every engine. `Eq`, `Ord`, `Hash`, `Show`, `Default` and `Num` hold; the bitwise traits do not. A `float32` range does not step in `for`.
+- **Printing:** `show()` prints the shortest text that reads back as the same single (`0.1`, not `0.10000000149011612`); `%f` in `format` takes a `float32` and prints its exact value.
+- **Storage:** a `Vec<float32>` keeps 4 bytes per element, and loops over one run on single-precision SIMD lanes in native code. An `extern` parameter typed `Vec<float32>` is a C `float *` (see [FFI](/docs/manual/tutorial/16-ffi#buffers)).
+- **Library:** `math` (`sqrt`, `sin`, `exp`, …) and `num` (`abs`, `round`, `hypot`, …) have `float32` forms, and `conv::parse_float32` reads text to the nearest single, as C `strtof` does.
 
 **Single-byte string literals** also coerce to `byte` in those same expected-type positions and next to a `byte` operand (`b == "/"`, `b >= "A"`, `b - "0"`): the literal’s UTF-8 encoding must be exactly one byte after escapes (`"/"`, `"\n"`, `"\""`). Multi-byte characters (e.g. `"é"`) and non-literal `string` values do not coerce to `byte`.
 

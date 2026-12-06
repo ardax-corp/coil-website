@@ -107,11 +107,12 @@ settings live in `coil.toml` under `[ffi]` and in `coil.lock`; see
 |------|---|
 | `int` | `int64_t` |
 | `float` | `double` |
-| `float32` | `float` (a Coil `float` rounded to 32 bits on the way in, widened exactly on the way out) |
+| `float32` | `float`, as it is: a Coil `float32` holds exactly what C does |
 | `bool` | `bool` |
 | `string` | `const char *` (NUL-terminated UTF-8; C must not keep the pointer) |
 | `int8` … `uint64` | the fixed-size integer types (an `int` in Coil: an argument is cut to the C type, a result widened back) |
 | `ptr` | `void *`; a `Vec<int>` or `Vec<float>` given to one is C's `int64_t *` or `double *`, its elements themselves |
+| `Vec<float32>` | `float *` (its elements themselves, see [Buffers](#buffers)) |
 | `Bytes` (from a `Vec<byte>`) | `uint8_t *` that C may write into |
 | `ConstBytes` (from a `string` or `Vec<byte>`) | read-only `const uint8_t *`, no NUL |
 | `fn(int x) -> int` | a C function pointer that calls back into Coil (see below) |
@@ -159,32 +160,31 @@ goes to a `Bytes` (or `ConstBytes`) parameter and a `Vec<int>` or
 copy, so what C writes is in the vector when the call returns. C must not
 keep the pointer after the call.
 
-For a C `float *`, such as vertex data or audio samples, use a
-`Float32Buf` from `ffi::types`. Its elements are 32-bit C floats, and each
-one is a `float` in Coil. Pass `buf.bytes()` to a `Bytes` parameter in the
-call itself:
+For a C `float *`, such as vertex data or audio samples, declare the
+parameter as `Vec<float32>`. A `Vec<float32>` keeps its elements as 32-bit
+floats already, so C gets them in place, with no conversion, and what C
+writes is in the vector when the call returns:
 
 ```c
 void scale_floats(float *xs, int64_t n, float k);
 ```
 
 ```coil ignore
-use ffi::types::{Bytes, Float32Buf};
-
 extern "audio" {
-    fn scale_floats(Bytes xs, int n, float32 k);
+    fn scale_floats(Vec<float32> xs, int n, float32 k);
 }
 
 fn main() {
-    let buf = Float32Buf::from([1.5, -2.0, 0.25]);
-    scale_floats(buf.bytes(), buf.len(), 4.0);
-    // buf.get(0) is 6.0
+    let v: Vec<float32> = [1.5, -2.0, 0.25];
+    scale_floats(v, v.len(), 4.0);
+    // v[0] is 6.0
 }
 ```
 
+`Float32Buf` from `ffi::types` is the same storage behind a `Bytes`
+parameter (`buf.bytes()`), for a C API that takes the floats as raw bytes.
 `Float32Buf::new(n)` makes `n` zeros. `get(i)` and `set(i, v)` read and
-write one element, and `to_vec()` copies all of them out as a
-`Vec<float>`.
+write one element as a `float32`, and `to_vec()` copies all of them out.
 
 ## Callbacks
 
