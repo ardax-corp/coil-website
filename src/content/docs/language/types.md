@@ -904,6 +904,39 @@ The compiler pre-registers these traits and instances for `int`, `float`, and (w
 | `Length` | Size query | `fn len(T) -> int`; called as `x.len()` on custom types (arrays/`Vec`/tuples/records/strings are structural and meet a `T: Length` bound) |
 | `Into` | Conversion | `into(Self) -> T` via `impl Into<T> for Self` (no builtin instances) |
 
+### Hash values
+
+A `string`'s hash and every combined hash (tuples, records, fixed arrays,
+derived `Hash`, `Option` and `Result`) are seeded: they are mixed with a
+seed drawn once per process, so `hash()` gives a different number on each
+run, and nobody can choose keys that collide in a `HashMap`. An `int` hashes
+to itself; the map mixes it under the seed when it places the key. Do not
+store or send hash values between runs. Set `COIL_HASH_SEED` (decimal or
+`0x` hex) to repeat one run's hashes, for example to compare output that
+prints them.
+
+A hand-written `Hash` impl combines its parts with `prelude::hash::combine`,
+as a derived one does:
+
+```coil
+use prelude::hash::combine;
+
+class Point {
+    pub x: int,
+    pub y: int,
+}
+
+impl Hash for Point {
+    fn hash(Point self) -> int {
+        return combine(self.x.hash(), self.y.hash());
+    }
+}
+```
+
+`combine(acc, h)` mixes the next part's hash `h` into the running hash
+`acc` and returns a value in `0..2^53`, so arithmetic on it, such as
+`h * 31 + x`, does not overflow.
+
 `Into` is multi-parameter: `impl Into<T> for S` stores instance args
 `[S, T]`. Prefer method form with an expected type —
 `let y: T = x.into();` — so the target pins constraint discharge. Open
