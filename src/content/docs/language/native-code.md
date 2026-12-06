@@ -49,8 +49,10 @@ starts faster than the JIT runner, which `--no-aot` builds instead: the
 compiled to machine code, `coil package` stops with an error naming it and
 why, with or without `--no-aot`.
 
-Linking needs a C compiler (`cc`; on Windows, a mingw-w64 toolchain). Where
-it cannot link, `coil package` warns and builds the JIT runner.
+Linking needs a C compiler (`cc`; on Windows, a mingw-w64 toolchain) and the
+Coil runtime library, `libcoil.a`, which every coil release ships beside
+`coil` (`COIL_RT_LIB` points at another). Where it cannot link,
+`coil package` stops with an error; `--no-aot` builds the JIT runner instead.
 
 ### Linking it yourself
 
@@ -63,7 +65,7 @@ coil package --emit lib app.coil -o libapp.a  # the program and the runtime
 ```
 
 Both hold everything the program needs, and `coil package` prints the `cc`
-line to link them. An object links with the runtime library, `libcoil_rt.a`.
+line to link them. An object links with the runtime library, `libcoil.a`.
 A static library has the runtime inside, so it is the only Coil input:
 
 ```sh
