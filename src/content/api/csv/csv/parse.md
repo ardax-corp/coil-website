@@ -9,7 +9,7 @@ name: "parse"
 signature: "fn parse(string s) -> Result<Vec<Vec<string>>, CsvError>"
 import: "use csv::{parse};"
 origin: "package"
-source: "https://github.com/ardax-corp/coil-csv/blob/ca3194324974e188ecdb6a5d3840175387c4bce0/src/csv.coil#L383"
+source: "https://github.com/ardax-corp/coil-csv/blob/09ca37e692df959b012eaa483e3550463cfa2592/src/csv.coil#L388"
 order: 2
 ---
 

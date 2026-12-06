@@ -10,7 +10,7 @@ parent: "Text"
 signature: "fn rfind(T s, string needle) -> Option<Span>"
 import: "use text::{Text};"
 origin: "stdlib"
-source: "https://github.com/ardax-corp/coil-stdlib/blob/88dc9dc329c75d41081b17f35d2886415a2b7cd1/src/text.coil#L822"
+source: "https://github.com/ardax-corp/coil-stdlib/blob/81bb4710d9eba48fe45842d633ffabc20c96e8e7/src/text.coil#L930"
 order: 15
 ---
 

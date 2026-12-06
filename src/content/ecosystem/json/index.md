@@ -1,7 +1,7 @@
 ---
 title: "coil-json"
 description: "Userland JSON for coil. Package name is json, so use json::{Json, JsonValue, JsonError} resolves here."
-source: "https://github.com/ardax-corp/coil-json/blob/7656cabca9b22bca27c2968e9781a6eb6b45132a/README.md"
+source: "https://github.com/ardax-corp/coil-json/blob/08aaef4ced0cbc74105e1ec6a371a670e95cb56c/README.md"
 ---
 # coil-json
 
@@ -54,6 +54,7 @@ Reading a decoded value:
 | `is_null()` … `is_object()` | type checks |
 | `get(key)` | object member (first match) or `None` |
 | `at(i)` | array element or `None` |
+| `items()` | array elements, or object member values, in order |
 | `keys()` | object member names in order |
 | `as_str()` / `as_int()` / `as_float()` / `as_bool()` | the value when it has that type, else `None` |
 | `array_len()` / `object_len()` | child counts |
@@ -89,4 +90,4 @@ This runs `tests/` and the examples in the `///` docs of `src/json.coil`.
 
 ## License
 
-MIT. See [LICENSE](https://github.com/ardax-corp/coil-json/tree/7656cabca9b22bca27c2968e9781a6eb6b45132a/LICENSE).
+MIT. See [LICENSE](https://github.com/ardax-corp/coil-json/tree/08aaef4ced0cbc74105e1ec6a371a670e95cb56c/LICENSE).

@@ -8,8 +8,8 @@ name: "channel"
 signature: "fn channel<T>() -> Result<(Sender<T>, Receiver<T>), ChannelError>"
 import: "use thread::{channel};"
 origin: "builtin"
-source: "https://github.com/ardax-corp/coil-lang/blob/84390e648401f25bdeb09aca3bf5e9e732e54487/compiler/src/builtin_docs/thread.coil#L371"
-order: 11
+source: "https://github.com/ardax-corp/coil-lang/blob/f12f64f8e623e065e1534846922c191a5991135f/compiler/src/builtin_docs/thread.coil#L509"
+order: 14
 ---
 
 Creates an unbounded channel and returns its `(Sender, Receiver)` ends.

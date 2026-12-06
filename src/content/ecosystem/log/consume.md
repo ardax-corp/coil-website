@@ -1,7 +1,7 @@
 ---
 title: "Consuming coil-log"
 description: "This package is log. use log::{Logger, Level} resolves from src/log.coil."
-source: "https://github.com/ardax-corp/coil-log/blob/0eeceb5c7b573acd4f30e445566a5393a75e23cc/docs/consume.md"
+source: "https://github.com/ardax-corp/coil-log/blob/3ef8f765a2526b08d89c2747358a10a22cc2c9a7/docs/consume.md"
 ---
 # Consuming coil-log
 
@@ -39,7 +39,7 @@ coil \
 
 ## Call Logger
 
-Signatures and examples are in the `///` docs of [`src/log.coil`](https://github.com/ardax-corp/coil-log/blob/0eeceb5c7b573acd4f30e445566a5393a75e23cc/src/log.coil). More call patterns are in [`tests/logger.coil`](https://github.com/ardax-corp/coil-log/blob/0eeceb5c7b573acd4f30e445566a5393a75e23cc/tests/logger.coil).
+Signatures and examples are in the `///` docs of [`src/log.coil`](https://github.com/ardax-corp/coil-log/blob/3ef8f765a2526b08d89c2747358a10a22cc2c9a7/src/log.coil). More call patterns are in [`tests/logger.coil`](https://github.com/ardax-corp/coil-log/blob/3ef8f765a2526b08d89c2747358a10a22cc2c9a7/tests/logger.coil).
 
 ```coil
 use log::{Logger, Level};
@@ -52,7 +52,7 @@ fn main() {
 }
 ```
 
-`Logger::new(min)` writes to stderr. `Logger::to(min, stream)` injects any `io` `Stream` (a log file, or a file in tests). `error` / `warn` / `info` / `debug` / `log(Level, string)` are no-ops when `level < min`. Write failures and clock failures do not panic: a failed `timestamp()` omits the secs prefix; a failed write is dropped.
+`Logger::new(min)` writes to stderr. `Logger::to(min, out)` takes any `io::Write` (a log file, a socket, or a type of your own that implements `io::Write`). `error` / `warn` / `info` / `debug` / `log(Level, string)` are no-ops when `level < min`. Write failures and clock failures do not panic: a failed `timestamp()` omits the secs prefix; a failed write is dropped.
 
 Each event is one line: optional `secs` (int from `Timestamp.secs()`), a short tag (`ERROR` / `WARN` / `INFO` / `DEBUG`), the message, then LF. Scalar `Show` on `Level` would print the backing int; the line uses `level_tag` instead. Newlines in the message are replaced with spaces. `format_line(level, msg)` returns that line without writing it.
 

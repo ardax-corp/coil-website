@@ -10,7 +10,7 @@ parent: "HttpHandler"
 signature: "fn handle(H self, IncomingRequest req) -> Response"
 import: "use http::server::{HttpHandler};"
 origin: "package"
-source: "https://github.com/ardax-corp/coil-http/blob/ff451cfa7e0dc940487a1ab88a8e84412cc71127/src/http/server.coil#L67"
+source: "https://github.com/ardax-corp/coil-http/blob/f9feca49fe93ad7510120ec631c48017c54e4204/src/http/server.coil#L67"
 order: 0
 ---
 

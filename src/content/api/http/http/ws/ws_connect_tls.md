@@ -9,7 +9,7 @@ name: "ws_connect_tls"
 signature: "fn ws_connect_tls(string url, bool verify, string ca_pem) -> Result<WsConn, HttpError>"
 import: "use http::ws::{ws_connect_tls};"
 origin: "package"
-source: "https://github.com/ardax-corp/coil-http/blob/ff451cfa7e0dc940487a1ab88a8e84412cc71127/src/http/ws.coil#L817"
+source: "https://github.com/ardax-corp/coil-http/blob/f9feca49fe93ad7510120ec631c48017c54e4204/src/http/ws.coil#L817"
 order: 21
 ---
 

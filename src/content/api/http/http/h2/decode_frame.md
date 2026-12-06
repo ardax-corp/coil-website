@@ -9,7 +9,7 @@ name: "decode_frame"
 signature: "fn decode_frame(Vec<byte> raw) -> Result<H2Frame, HttpError>"
 import: "use http::h2::{decode_frame};"
 origin: "package"
-source: "https://github.com/ardax-corp/coil-http/blob/ff451cfa7e0dc940487a1ab88a8e84412cc71127/src/http/h2.coil#L285"
+source: "https://github.com/ardax-corp/coil-http/blob/f9feca49fe93ad7510120ec631c48017c54e4204/src/http/h2.coil#L285"
 order: 31
 ---
 

@@ -7,23 +7,40 @@ module: "num"
 kind: "fn"
 name: "fract"
 signature: "fn fract(float x) -> float"
+signatures: ["fn fract(float x) -> float","fn fract(float32 x) -> float32"]
 import: "use num::{fract};"
 origin: "stdlib"
-source: "https://github.com/ardax-corp/coil-stdlib/blob/88dc9dc329c75d41081b17f35d2886415a2b7cd1/src/num.coil#L201"
+source: "https://github.com/ardax-corp/coil-stdlib/blob/81bb4710d9eba48fe45842d633ffabc20c96e8e7/src/num.coil#L201"
 order: 12
 ---
 
 Returns the fractional part of `x`, `x - trunc(x)`; it has the sign of `x`.
 
-## Parameters
+### `fn fract(float x) -> float`
+
+#### Parameters
 
 | Name | Type |
 |------|------|
 | `x` | `float` |
 
-## Returns
+#### Returns
 
 `float`
+
+### `fn fract(float32 x) -> float32`
+
+The fraction of `x`: `x - trunc(x)`.
+
+#### Parameters
+
+| Name | Type |
+|------|------|
+| `x` | `float32` |
+
+#### Returns
+
+`float32`
 
 ## See also
 

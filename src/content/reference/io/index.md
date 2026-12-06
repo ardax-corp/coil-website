@@ -7,7 +7,7 @@ kind: "module"
 name: "io"
 origin: "builtin"
 auto: false
-order: 4
+order: 6
 ---
 
 Everything in `io` is a [`Stream`](/docs/reference/io/Stream): a handle to a file, a standard stream or a

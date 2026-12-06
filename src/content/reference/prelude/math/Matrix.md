@@ -8,7 +8,7 @@ name: "Matrix"
 signature: "class Matrix<D>"
 origin: "builtin"
 auto: true
-source: "https://github.com/ardax-corp/coil-lang/blob/84390e648401f25bdeb09aca3bf5e9e732e54487/compiler/src/builtin_docs/prelude/math.coil#L145"
+source: "https://github.com/ardax-corp/coil-lang/blob/f12f64f8e623e065e1534846922c191a5991135f/compiler/src/builtin_docs/prelude/math.coil#L145"
 order: 0
 ---
 

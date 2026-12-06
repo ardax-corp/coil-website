@@ -7,23 +7,40 @@ module: "math"
 kind: "fn"
 name: "acos"
 signature: "fn acos(float x) -> float"
+signatures: ["fn acos(float x) -> float","fn acos(float32 x) -> float32"]
 import: "use math::{acos};"
 origin: "stdlib"
-source: "https://github.com/ardax-corp/coil-stdlib/blob/88dc9dc329c75d41081b17f35d2886415a2b7cd1/src/math.coil#L1803"
+source: "https://github.com/ardax-corp/coil-stdlib/blob/81bb4710d9eba48fe45842d633ffabc20c96e8e7/src/math.coil#L1803"
 order: 14
 ---
 
 Returns the arc cosine of `x`, in radians in `[0, pi]`; NaN outside `[-1, 1]`.
 
-## Parameters
+### `fn acos(float x) -> float`
+
+#### Parameters
 
 | Name | Type |
 |------|------|
 | `x` | `float` |
 
-## Returns
+#### Returns
 
 `float`
+
+### `fn acos(float32 x) -> float32`
+
+`acos` of a `float32`, rounded to the nearest single.
+
+#### Parameters
+
+| Name | Type |
+|------|------|
+| `x` | `float32` |
+
+#### Returns
+
+`float32`
 
 ## Examples
 

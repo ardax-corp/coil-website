@@ -53,3 +53,4 @@ use math::{floor, ceil};
 | [`sinh`](/packages/stdlib/reference/math/sinh) | Returns the hyperbolic sine of `x`. |
 | [`cosh`](/packages/stdlib/reference/math/cosh) | Returns the hyperbolic cosine of `x`. |
 | [`tanh`](/packages/stdlib/reference/math/tanh) | Returns the hyperbolic tangent of `x`, in `[-1, 1]`. |
+| [`expm1`](/packages/stdlib/reference/math/expm1) | [`expm1`](/packages/stdlib/reference/math/expm1) of a `float32`, rounded to the nearest single. |

@@ -9,7 +9,7 @@ name: "flag_ack"
 signature: "fn flag_ack() -> int"
 import: "use http::h2::{flag_ack};"
 origin: "package"
-source: "https://github.com/ardax-corp/coil-http/blob/ff451cfa7e0dc940487a1ab88a8e84412cc71127/src/http/h2.coil#L217"
+source: "https://github.com/ardax-corp/coil-http/blob/f9feca49fe93ad7510120ec631c48017c54e4204/src/http/h2.coil#L217"
 order: 25
 ---
 

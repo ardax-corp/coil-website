@@ -8,7 +8,7 @@ name: "remove"
 signature: "fn remove(Vec<int> table, Vec<int> hashes, Vec<int> live, int slot) -> bool"
 import: "use key_index::{remove};"
 origin: "builtin"
-source: "https://github.com/ardax-corp/coil-lang/blob/84390e648401f25bdeb09aca3bf5e9e732e54487/compiler/src/builtin_docs/key_index.coil#L28"
+source: "https://github.com/ardax-corp/coil-lang/blob/f12f64f8e623e065e1534846922c191a5991135f/compiler/src/builtin_docs/key_index.coil#L28"
 order: 3
 ---
 

@@ -8,7 +8,7 @@ name: "Receiver"
 signature: "class Receiver<T>"
 import: "use thread::{Receiver};"
 origin: "builtin"
-source: "https://github.com/ardax-corp/coil-lang/blob/84390e648401f25bdeb09aca3bf5e9e732e54487/compiler/src/builtin_docs/thread.coil#L85"
+source: "https://github.com/ardax-corp/coil-lang/blob/f12f64f8e623e065e1534846922c191a5991135f/compiler/src/builtin_docs/thread.coil#L85"
 order: 2
 ---
 
@@ -44,3 +44,5 @@ assert!(match try_recv(r) { Result::Ok(v) => v == 1, Result::Err(_) => false });
 - [`Thread`](/docs/reference/thread/Thread): A handle to a function running on another OS thread, from `spawn`.
 - [`Mutex`](/docs/reference/thread/Mutex): A mutual-exclusion lock that owns a value, made by `mutex`.
 - [`RwLock`](/docs/reference/thread/RwLock): A readers-writer lock that owns a value, made by `rwlock`.
+- [`Shared`](/docs/reference/thread/Shared): One value that any number of threads read at once, in place, made by `Shared::new`.
+- [`Atomic`](/docs/reference/thread/Atomic): An `int` that any number of threads read and write in place, made by `Atomic::new`.

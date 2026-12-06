@@ -10,7 +10,7 @@ parent: "Component"
 signature: "fn render(T c, Canvas cv, Ctx ctx)"
 import: "use tui::node::{Component};"
 origin: "package"
-source: "https://github.com/ardax-corp/coil-tui/blob/611cfd9b4c061de7df4a8352a34580911bde46b9/src/tui/node.coil#L58"
+source: "https://github.com/ardax-corp/coil-tui/blob/bdebf40fb8312534ca9bd8121e8617862b22ce5d/src/tui/node.coil#L58"
 order: 0
 ---
 

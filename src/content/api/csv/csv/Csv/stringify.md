@@ -10,7 +10,7 @@ parent: "Csv"
 signature: "pub static fn stringify(Vec<Vec<string>> rows) -> string"
 import: "use csv::{Csv};"
 origin: "package"
-source: "https://github.com/ardax-corp/coil-csv/blob/ca3194324974e188ecdb6a5d3840175387c4bce0/src/csv.coil#L331"
+source: "https://github.com/ardax-corp/coil-csv/blob/09ca37e692df959b012eaa483e3550463cfa2592/src/csv.coil#L336"
 order: 1
 ---
 

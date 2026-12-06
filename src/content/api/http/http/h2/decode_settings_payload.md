@@ -9,7 +9,7 @@ name: "decode_settings_payload"
 signature: "fn decode_settings_payload(Vec<byte> raw) -> Result<H2Settings, HttpError>"
 import: "use http::h2::{decode_settings_payload};"
 origin: "package"
-source: "https://github.com/ardax-corp/coil-http/blob/ff451cfa7e0dc940487a1ab88a8e84412cc71127/src/http/h2.coil#L362"
+source: "https://github.com/ardax-corp/coil-http/blob/f9feca49fe93ad7510120ec631c48017c54e4204/src/http/h2.coil#L362"
 order: 36
 ---
 

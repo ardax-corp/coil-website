@@ -7,8 +7,8 @@ kind: "keyword"
 name: "done"
 origin: "builtin"
 auto: true
-source: "https://github.com/ardax-corp/coil-lang/blob/84390e648401f25bdeb09aca3bf5e9e732e54487/compiler/src/builtin_docs/keywords.md#L1340"
-order: 58
+source: "https://github.com/ardax-corp/coil-lang/blob/f12f64f8e623e065e1534846922c191a5991135f/compiler/src/builtin_docs/keywords.md#L1306"
+order: 57
 ---
 
 Tells whether a coroutine has finished: `done(handle)` returns a [`bool`](/docs/reference/types/bool).

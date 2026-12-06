@@ -9,7 +9,7 @@ name: "write_all"
 signature: "fn write_all<W: Write>(W w, Vec<byte> buf) -> Result<int, IoError>"
 import: "use io::sync::{write_all};"
 origin: "stdlib"
-source: "https://github.com/ardax-corp/coil-stdlib/blob/88dc9dc329c75d41081b17f35d2886415a2b7cd1/src/io/sync.coil#L31"
+source: "https://github.com/ardax-corp/coil-stdlib/blob/81bb4710d9eba48fe45842d633ffabc20c96e8e7/src/io/sync.coil#L31"
 order: 0
 ---
 

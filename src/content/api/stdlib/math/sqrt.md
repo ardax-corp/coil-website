@@ -7,9 +7,10 @@ module: "math"
 kind: "fn"
 name: "sqrt"
 signature: "fn sqrt(float x) -> float"
+signatures: ["fn sqrt(float x) -> float","fn sqrt(float32 x) -> float32"]
 import: "use math::{sqrt};"
 origin: "stdlib"
-source: "https://github.com/ardax-corp/coil-stdlib/blob/88dc9dc329c75d41081b17f35d2886415a2b7cd1/src/math.coil#L710"
+source: "https://github.com/ardax-corp/coil-stdlib/blob/81bb4710d9eba48fe45842d633ffabc20c96e8e7/src/math.coil#L710"
 order: 2
 ---
 
@@ -17,15 +18,31 @@ Returns the square root of `x`, correctly rounded.
 
 Negative `x` gives NaN; `-0.0` gives `-0.0`.
 
-## Parameters
+### `fn sqrt(float x) -> float`
+
+#### Parameters
 
 | Name | Type |
 |------|------|
 | `x` | `float` |
 
-## Returns
+#### Returns
 
 `float`
+
+### `fn sqrt(float32 x) -> float32`
+
+`sqrt` of a `float32`, rounded to the nearest single.
+
+#### Parameters
+
+| Name | Type |
+|------|------|
+| `x` | `float32` |
+
+#### Returns
+
+`float32`
 
 ## Examples
 

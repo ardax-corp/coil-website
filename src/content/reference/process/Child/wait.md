@@ -9,7 +9,7 @@ parent: "Child"
 signature: "pub fn wait() -> Result<int, ProcessError>"
 import: "use process::{Child};"
 origin: "embedded"
-source: "https://github.com/ardax-corp/coil-lang/blob/84390e648401f25bdeb09aca3bf5e9e732e54487/compiler/src/prelude/process.coil#L311"
+source: "https://github.com/ardax-corp/coil-lang/blob/f12f64f8e623e065e1534846922c191a5991135f/compiler/src/prelude/process.coil#L311"
 order: 4
 ---
 

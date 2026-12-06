@@ -7,24 +7,42 @@ module: "num"
 kind: "fn"
 name: "hypot"
 signature: "fn hypot(float a, float b) -> float"
+signatures: ["fn hypot(float a, float b) -> float","fn hypot(float32 a, float32 b) -> float32"]
 import: "use num::{hypot};"
 origin: "stdlib"
-source: "https://github.com/ardax-corp/coil-stdlib/blob/88dc9dc329c75d41081b17f35d2886415a2b7cd1/src/num.coil#L269"
+source: "https://github.com/ardax-corp/coil-stdlib/blob/81bb4710d9eba48fe45842d633ffabc20c96e8e7/src/num.coil#L269"
 order: 18
 ---
 
 Returns `sqrt(a * a + b * b)`, the length of the hypotenuse.
 
-## Parameters
+### `fn hypot(float a, float b) -> float`
+
+#### Parameters
 
 | Name | Type |
 |------|------|
 | `a` | `float` |
 | `b` | `float` |
 
-## Returns
+#### Returns
 
 `float`
+
+### `fn hypot(float32 a, float32 b) -> float32`
+
+`sqrt(a * a + b * b)` without overflow, rounded to the nearest single.
+
+#### Parameters
+
+| Name | Type |
+|------|------|
+| `a` | `float32` |
+| `b` | `float32` |
+
+#### Returns
+
+`float32`
 
 ## Examples
 

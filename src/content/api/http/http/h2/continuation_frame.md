@@ -9,7 +9,7 @@ name: "continuation_frame"
 signature: "fn continuation_frame(int stream_id, Vec<byte> payload, int end_headers) -> H2Frame"
 import: "use http::h2::{continuation_frame};"
 origin: "package"
-source: "https://github.com/ardax-corp/coil-http/blob/ff451cfa7e0dc940487a1ab88a8e84412cc71127/src/http/h2.coil#L517"
+source: "https://github.com/ardax-corp/coil-http/blob/f9feca49fe93ad7510120ec631c48017c54e4204/src/http/h2.coil#L517"
 order: 52
 ---
 

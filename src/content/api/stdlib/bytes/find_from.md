@@ -9,7 +9,7 @@ name: "find_from"
 signature: "fn find_from(Vec<byte> hay, Vec<byte> needle, int start) -> Option<int>"
 import: "use bytes::{find_from};"
 origin: "stdlib"
-source: "https://github.com/ardax-corp/coil-stdlib/blob/88dc9dc329c75d41081b17f35d2886415a2b7cd1/src/bytes.coil#L238"
+source: "https://github.com/ardax-corp/coil-stdlib/blob/81bb4710d9eba48fe45842d633ffabc20c96e8e7/src/bytes.coil#L238"
 order: 7
 ---
 

@@ -10,8 +10,8 @@ parent: "JsonValue"
 signature: "pub fn as_bool() -> Option<bool>"
 import: "use json::{JsonValue};"
 origin: "package"
-source: "https://github.com/ardax-corp/coil-json/blob/7656cabca9b22bca27c2968e9781a6eb6b45132a/src/json.coil#L492"
-order: 20
+source: "https://github.com/ardax-corp/coil-json/blob/08aaef4ced0cbc74105e1ec6a371a670e95cb56c/src/json.coil#L576"
+order: 21
 ---
 
 The boolean, or `None` when this is not a bool.

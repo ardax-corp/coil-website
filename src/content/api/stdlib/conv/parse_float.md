@@ -9,13 +9,19 @@ name: "parse_float"
 signature: "fn parse_float(string s) -> Result<float, string>"
 import: "use conv::{parse_float};"
 origin: "stdlib"
-source: "https://github.com/ardax-corp/coil-stdlib/blob/88dc9dc329c75d41081b17f35d2886415a2b7cd1/src/conv.coil#L233"
-order: 5
+source: "https://github.com/ardax-corp/coil-stdlib/blob/81bb4710d9eba48fe45842d633ffabc20c96e8e7/src/conv.coil#L592"
+order: 6
 ---
 
 Parses a decimal float such as `"3.5"`, `"-0.25"`, `"1e3"` or `"42"`.
 
-Surrounding ASCII whitespace, a sign and an exponent (`e` or `E`) are accepted.
+A sign and an exponent (`e` or `E`) are accepted. Whitespace is not part
+of a number: trim the text first when it may have any. The text is read in
+place, never copied.
+
+The result is the double nearest the text, halfway cases to even, so the
+shortest text `format("%f", x)` prints parses back to `x`. Text past the
+largest double gives infinity, and text below the smallest gives zero.
 
 ## Parameters
 
@@ -47,4 +53,5 @@ assert!(parse_float("abc").is_err());
 - [`int_to_hex`](/packages/stdlib/reference/conv/int_to_hex): Formats `n` in lowercase hexadecimal without a prefix; a negative `n` gets a leading `-`.
 - [`int_to_bin`](/packages/stdlib/reference/conv/int_to_bin): Formats `n` in binary without a prefix; a negative `n` gets a leading `-`.
 - [`parse_int_radix`](/packages/stdlib/reference/conv/parse_int_radix): Parses an integer written in base `radix`, which must be 10 or 16.
-- [`parse_int`](/packages/stdlib/reference/conv/parse_int): Parses a decimal integer, such as `"42"`, `" -7 "` or `"+3"`.
+- [`parse_int`](/packages/stdlib/reference/conv/parse_int): Parses a decimal integer, such as `"42"`, `"-7"` or `"+3"`.
+- [`parse_float32`](/packages/stdlib/reference/conv/parse_float32): Parses a decimal float such as `"3.5"`, `"-0.25"`, `"1e3"` or `"42"` as a `float32`: the single nearest the text, halfway cases to even, rounded once from the decimal (never through a double), so it agrees with C `strtof`.

@@ -8,7 +8,7 @@ name: "Ptr"
 signature: "class Ptr"
 import: "use ffi::types::{Ptr};"
 origin: "builtin"
-source: "https://github.com/ardax-corp/coil-lang/blob/84390e648401f25bdeb09aca3bf5e9e732e54487/compiler/src/builtin_docs/ffi/types.coil#L89"
+source: "https://github.com/ardax-corp/coil-lang/blob/f12f64f8e623e065e1534846922c191a5991135f/compiler/src/builtin_docs/ffi/types.coil#L92"
 order: 12
 ---
 
@@ -16,7 +16,10 @@ FFI tag for a raw pointer (`void *`), returned as an [`int`](/docs/reference/typ
 
 Written `ptr` in an `extern` block. A [`Vec<int>`](/docs/reference/prelude/Vec) parameter is passed as
 a pointer to a temporary `int64_t[]` copy whose changes are copied back
-after the call. Keep a value C retains alive with [`gc::root`](/docs/reference/gc/fn.root).
+after the call. A [`Vec<float32>`](/docs/reference/prelude/Vec) parameter is a C `float *`: its
+elements are stored 4 bytes each, and C reads and writes them in place
+(a copy written back only where a callback could run or the same [`Vec`](/docs/reference/prelude/Vec)
+is another argument). Keep a value C retains alive with [`gc::root`](/docs/reference/gc/fn.root).
 
 ## Examples
 

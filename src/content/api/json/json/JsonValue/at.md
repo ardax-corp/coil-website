@@ -2,7 +2,7 @@
 slug: "json/json/JsonValue/at"
 package: "json"
 title: "JsonValue::at"
-description: "Element i (0-based) of an array."
+description: "Element i (0-based) of an array. Constant time on a decoded array of 32 or more elements; a smaller one is searched from its start. To visit every element, items() is linear."
 module: "json"
 kind: "method"
 name: "at"
@@ -10,11 +10,11 @@ parent: "JsonValue"
 signature: "pub fn at(int i) -> Option<JsonValue>"
 import: "use json::{JsonValue};"
 origin: "package"
-source: "https://github.com/ardax-corp/coil-json/blob/7656cabca9b22bca27c2968e9781a6eb6b45132a/src/json.coil#L414"
+source: "https://github.com/ardax-corp/coil-json/blob/08aaef4ced0cbc74105e1ec6a371a670e95cb56c/src/json.coil#L463"
 order: 15
 ---
 
-Element `i` (0-based) of an array.
+Element `i` (0-based) of an array. Constant time on a decoded array of 32 or more elements; a smaller one is searched from its start. To visit every element, [`items()`](/packages/json/reference/json/JsonValue/items) is linear.
 
 Returns `None` when `i` is out of range or this is not an array.
 
@@ -42,6 +42,7 @@ assert!(v.at(2).is_none());
 
 ## See also
 
+- [`JsonValue::items`](/packages/json/reference/json/JsonValue/items)
 - [`JsonValue`](/packages/json/reference/json/JsonValue): A JSON value: null, bool, int, float, string, array or object.
 - [`JsonValue::null`](/packages/json/reference/json/JsonValue/null): The JSON `null` value.
 - [`JsonValue::from_bool`](/packages/json/reference/json/JsonValue/from_bool): A JSON boolean (`true` or `false`).
@@ -49,4 +50,3 @@ assert!(v.at(2).is_none());
 - [`JsonValue::from_float`](/packages/json/reference/json/JsonValue/from_float): A JSON float.
 - [`JsonValue::from_string`](/packages/json/reference/json/JsonValue/from_string): A JSON string.
 - [`JsonValue::is_null`](/packages/json/reference/json/JsonValue/is_null): Returns `true` for `null`.
-- [`JsonValue::is_bool`](/packages/json/reference/json/JsonValue/is_bool): Returns `true` for `true` or `false`.
