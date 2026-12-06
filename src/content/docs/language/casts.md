@@ -1,13 +1,14 @@
 ---
 title: "Primitive casts (`expr as T`)"
-description: "Narrowing conversions between int, float, byte, and bool (wrapping/truncation for non-literal values). Semantics match Rust for runtime casts:"
+description: "Narrowing conversions between int, float, float32, byte, and bool (wrapping/truncation for non-literal values). Semantics match Rust for runtime casts:"
 ---
 
 # Primitive casts (`expr as T`)
 
-Narrowing conversions between `int`, `float`, `byte`, and `bool` (wrapping/truncation for non-literal values). Semantics match Rust for runtime casts:
+Narrowing conversions between `int`, `float`, `float32`, `byte`, and `bool` (wrapping/truncation for non-literal values). Semantics match Rust for runtime casts:
 
 - `float as int` truncates toward zero (not `round`/`floor`). `NaN` / `±inf` follow Rust `f64 as i64` (e.g. `NaN` → `0`).
+- `float as float32` (and `int as float32`) rounds to the nearest single, halfway cases to even; a value past the largest single becomes an infinity. `float32 as float` is exact. `float32 as int` truncates toward zero like `float as int`.
 - Non-literal `int as byte` keeps the low 8 bits (`let n = 257; n as byte` → `1`; negatives wrap the same way, e.g. `-1 as byte` when the operand is a variable).
 - A **literal** `int as byte` outside `0..=255` is a compile-time type error (same message as a byte literal out of range).
 

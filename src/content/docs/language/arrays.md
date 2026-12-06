@@ -89,6 +89,11 @@ step and empty-decreasing rule as `for`. See [Ranges](/docs/language/syntax#rang
 
 IO buffers (`to_bytes`, `read`/`write`) use `Vec<byte>`.
 
+A `Vec<byte>` keeps one byte per element and a `Vec<float32>` four (a 32-bit
+float), instead of a full word: vertex and sample buffers stay compact, go to C
+as `uint8_t *` / `float *` in place, and native loops over them run on packed
+SIMD lanes.
+
 ## Out-of-range index
 
 Runtime `a[i]` / `v[i]` **panics** on a negative or too-large index, or a
