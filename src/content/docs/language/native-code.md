@@ -134,6 +134,37 @@ coil package app.coil -o app --allow-dload sum --dload-trusted sum --link-static
 - It works only for native executables: with `--no-aot` or `--runner`,
   `coil package` refuses it.
 
+### WebAssembly (wasm32-wasip1) {#webassembly}
+
+`coil package --target wasm32-wasip1` builds one `.wasm` file that runs the
+program under any [WASI](https://wasi.dev) preview 1 host, such as
+[wasmtime](https://wasmtime.dev) or Node:
+
+```sh
+coil package --root ~/coil-stdlib/src --target wasm32-wasip1 app.coil   # writes app.wasm
+wasmtime --dir . app.wasm first-arg second-arg
+```
+
+There is no machine code inside: the module is the
+[MIR interpreter](#the-mir-interpreter) with your program, so it runs much
+slower than a native executable. Output, panics, exit status and permissions
+work as they do natively (grants are fixed when you package, as for any
+packaged program). It needs `coil-embed.wasm`, the WebAssembly runner, in
+`targets/wasm32-wasip1/` beside `coil` (or `~/.coil/targets/wasm32-wasip1/`);
+releases publish it as `coil-embed-wasm32-wasip1.wasm`, and `--runner PATH`
+names another copy.
+
+What a WASI program cannot do:
+
+| Area | On wasm32-wasip1 |
+|------|------------------|
+| Files | Only in directories the host opens for it (`wasmtime --dir .`); no symlinks. |
+| Threads | No OS threads. A `thread::spawn` job runs on the one thread when something waits for it (`join`, a `recv` on an empty channel, the end of `main`); a wait nothing can satisfy fails instead of hanging. Auto-par runs sequentially. Tasks work. |
+| FFI | No native libraries: an FFI call fails. `--ffi-native`, `--link-static`, `--link-arg` and `--emit` are refused for this target. |
+| Sockets | `io::net` calls fail (WASI preview 1 has no sockets). |
+| Processes | Starting a program fails; `process::id` is not available. |
+| Terminal | Nothing is a terminal; raw mode fails. |
+
 ## The MIR interpreter
 
 The interpreter runs MIR directly, with no machine code. It is much slower
@@ -142,7 +173,8 @@ than native code. It runs:
 - compile-time code and macros, while compiling. A `const` computed then is
   stored in the program and restored at start;
 - `coil debug`;
-- WebAssembly builds, such as the [playground](/playground);
+- WebAssembly builds, such as the [playground](/playground) and programs
+  packaged with [`--target wasm32-wasip1`](#webassembly);
 - `coil mutate`, which counts steps to stop a change that makes a test run
   forever;
 - `--cow-report`, on `coil <file.coil>` and `coil run`;
