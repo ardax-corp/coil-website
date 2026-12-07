@@ -105,6 +105,7 @@ export const groups: NavGroup[] = [
       { id: "language/effects", label: "Effects", hint: "`pure fn`, `uses {…}` and inferred effects." },
       { id: "language/contracts", label: "Contracts", hint: "`requires`, `ensures`, invariants and `--contracts` levels." },
       { id: "language/opt-hints", label: "Optimizer hints", hint: "`#[inline]`, `#[cold]`, `#[hot]` and the inline limits per `-O` level." },
+      { id: "language/realtime", label: "Realtime functions", hint: "`#[realtime]`: no collection or auto-par waits in the call; allocations and blocking calls reported." },
       { id: "language/native-code", label: "Native code", hint: "The JIT, compiled archives, native executables from `coil package` and the MIR interpreter." },
       { id: "language/cross-compiling", label: "Cross-compiling", hint: "`--target`: Windows, macOS and static Linux executables from any machine." },
       { id: "language/memory", label: "Memory", hint: "The collector, the nursery, early freeing and `region` blocks." },
