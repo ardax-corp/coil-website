@@ -90,6 +90,25 @@ The executable leaves out the runtime's debug info by default.
 Panic backtraces come from the program's own line table (`-g`), so they
 read the same at every level.
 
+### Which CPUs it runs on
+
+By default the executable runs on any x86-64 CPU with AVX2 (x86-64-v3:
+Intel since Haswell in 2013, AMD since 2015), any 64-bit Arm CPU, and any
+Apple silicon Mac. A program packaged on a new machine still runs on an older
+one of that level. `--target-cpu` chooses otherwise:
+
+```sh
+coil package app.coil --target-cpu native     # this machine's CPU, every feature it has
+coil package app.coil --target-cpu x86-64-v2  # older x86-64 CPUs, Atom-class Celerons and Pentiums
+coil package app.coil --target-cpu x86-64     # every x86-64 CPU
+```
+
+`native` or a newer CPU makes float and vector loops faster where the CPU has
+wider or newer instructions, but the executable may stop with an illegal
+instruction on a CPU without them. Use one when you know which machines run
+it. `coil FILE`, `coil run` and `--no-aot` packages compile on the machine
+that runs the program, so they always use its CPU's features.
+
 ### Shared libraries
 
 On Linux and other ELF systems, a native executable links each shared
@@ -136,6 +155,37 @@ coil package app.coil -o app --allow-dload sum --dload-trusted sum --link-static
 - It works only for native executables: with `--no-aot` or `--runner`,
   `coil package` refuses it.
 
+### WebAssembly (wasm32-wasip1) {#webassembly}
+
+`coil package --target wasm32-wasip1` builds one `.wasm` file that runs the
+program under any [WASI](https://wasi.dev) preview 1 host, such as
+[wasmtime](https://wasmtime.dev) or Node:
+
+```sh
+coil package --root ~/coil-stdlib/src --target wasm32-wasip1 app.coil   # writes app.wasm
+wasmtime --dir . app.wasm first-arg second-arg
+```
+
+There is no machine code inside: the module is the
+[MIR interpreter](#the-mir-interpreter) with your program, so it runs much
+slower than a native executable. Output, panics, exit status and permissions
+work as they do natively (grants are fixed when you package, as for any
+packaged program). It needs `coil-embed.wasm`, the WebAssembly runner, in
+`targets/wasm32-wasip1/` beside `coil` (or `~/.coil/targets/wasm32-wasip1/`);
+releases publish it as `coil-embed-wasm32-wasip1.wasm`, and `--runner PATH`
+names another copy.
+
+What a WASI program cannot do:
+
+| Area | On wasm32-wasip1 |
+|------|------------------|
+| Files | Only in directories the host opens for it (`wasmtime --dir .`); no symlinks. |
+| Threads | No OS threads. A `thread::spawn` job runs on the one thread when something waits for it (`join`, a `recv` on an empty channel, the end of `main`); a wait nothing can satisfy fails instead of hanging. Auto-par runs sequentially. Tasks work. |
+| FFI | No native libraries: an FFI call fails. `--ffi-native`, `--link-static`, `--link-arg` and `--emit` are refused for this target. |
+| Sockets | `io::net` calls fail (WASI preview 1 has no sockets). |
+| Processes | Starting a program fails; `process::id` is not available. |
+| Terminal | Nothing is a terminal; raw mode fails. |
+
 ## The MIR interpreter
 
 The interpreter runs MIR directly, with no machine code. It is much slower
@@ -144,7 +194,8 @@ than native code. It runs:
 - compile-time code and macros, while compiling. A `const` computed then is
   stored in the program and restored at start;
 - `coil debug`;
-- WebAssembly builds, such as the [playground](/playground);
+- WebAssembly builds, such as the [playground](/playground) and programs
+  packaged with [`--target wasm32-wasip1`](#webassembly);
 - `coil mutate`, which counts steps to stop a change that makes a test run
   forever;
 - `--cow-report`, on `coil <file.coil>` and `coil run`;
