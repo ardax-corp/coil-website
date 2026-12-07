@@ -90,19 +90,20 @@ read the same at every level.
 
 ### Which CPUs it runs on
 
-By default the executable runs on every CPU of its target: any x86-64 CPU
-from the last fifteen years (x86-64-v2), any 64-bit Arm CPU, and any Apple
-silicon Mac. A program packaged on a new machine still runs on an older one.
-`--target-cpu` chooses otherwise:
+By default the executable runs on any x86-64 CPU with AVX2 (x86-64-v3:
+Intel since Haswell in 2013, AMD since 2015), any 64-bit Arm CPU, and any
+Apple silicon Mac. A program packaged on a new machine still runs on an older
+one of that level. `--target-cpu` chooses otherwise:
 
 ```sh
 coil package app.coil --target-cpu native     # this machine's CPU, every feature it has
-coil package app.coil --target-cpu x86-64-v3  # Haswell (2013) and later: AVX2, FMA
+coil package app.coil --target-cpu x86-64-v2  # older x86-64 CPUs, Atom-class Celerons and Pentiums
+coil package app.coil --target-cpu x86-64     # every x86-64 CPU
 ```
 
-`native` and a named CPU make float and vector loops faster where the CPU has
+`native` or a newer CPU makes float and vector loops faster where the CPU has
 wider or newer instructions, but the executable may stop with an illegal
-instruction on a CPU without them. Use them when you know which machines run
+instruction on a CPU without them. Use one when you know which machines run
 it. `coil FILE`, `coil run` and `--no-aot` packages compile on the machine
 that runs the program, so they always use its CPU's features.
 
