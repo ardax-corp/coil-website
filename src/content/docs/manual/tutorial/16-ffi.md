@@ -261,6 +261,20 @@ cannot be called this way, because it lives on the heap of the thread that
 created it, so the program stops with a message instead. A panic in such a
 callback ends the program, since no Coil call is waiting below it.
 
+## One C function, two declarations
+
+`#[symbol("C_name")]` binds a declaration to a C function under another Coil
+name. That lets you declare one C function twice with different Coil types,
+for example once taking a raw address and once taking a Coil callback:
+
+```coil ignore
+extern "sum" {
+    fn sum_array(Vec<int> xs, int n) -> int;
+    #[symbol("sum")]
+    fn add(int a, int b) -> int;
+}
+```
+
 ## Structs by value
 
 An `extern struct` declares a C struct's layout. In Coil, a value of it is a
