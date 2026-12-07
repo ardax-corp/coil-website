@@ -129,8 +129,15 @@ Rename-Item coil-x86_64-pc-windows-gnu bin
 git clone --depth 1 https://github.com/ardax-corp/coil-stdlib.git stdlib
 ```
 
-Add `%USERPROFILE%\.coil\bin` to your user `PATH` (Settings → System → About
-→ Advanced system settings → Environment Variables). Without spool, pass the
+Add `%USERPROFILE%\.coil\bin` to your user `PATH`, from PowerShell:
+
+```powershell
+[Environment]::SetEnvironmentVariable('Path', "$HOME\.coil\bin;" + [Environment]::GetEnvironmentVariable('Path', 'User'), 'User')
+```
+
+(or Settings → System → About → Advanced system settings → Environment
+Variables), then open a new terminal. For tab completion of `coil`, see
+[Tab completion](#tab-completion). Without spool, pass the
 stdlib yourself: `coil --root $HOME\.coil\stdlib\src hello.coil`.
 `tar -xf` is Windows' built-in `tar`; use it rather than Explorer's
 "Extract all", since edge archives built before coil-lang#2051 are a tar
@@ -158,20 +165,67 @@ PCRE2 development files (`libffi-dev libpcre2-dev` on Debian and Ubuntu,
 ## PATH
 
 spool finds coil in `~/.coil/bin` even when it is not on your `PATH`, but you
-need `~/.local/bin` there to type `spool`, and `~/.coil/bin` to use `coil`
-directly. Add both to your shell's startup file:
+need that directory (and the one holding `spool`, if you put it elsewhere)
+on `PATH` to type `coil` and `spool`. `spool setup` checks, and tells you
+the line to add for your shell; `spool setup --path` adds it for you, to the
+start-up file of the shell `$SHELL` names (`--shell NAME` picks another):
+
+| Shell | Start-up file | Line |
+|---|---|---|
+| bash | `~/.bashrc` (`~/.bash_profile` on macOS) | `export PATH="$HOME/.coil/bin:$PATH"` |
+| zsh | `~/.zshrc` (`$ZDOTDIR/.zshrc`) | `export PATH="$HOME/.coil/bin:$PATH"` |
+| fish | `~/.config/fish/conf.d/coil.fish` | `fish_add_path -g ~/.coil/bin` |
+| nushell | `~/.config/nushell/config.nu` | `$env.PATH = ($env.PATH \| prepend ($nu.home-path \| path join .coil bin))` |
+| elvish | `~/.config/elvish/rc.elv` | `set paths = [~/.coil/bin $@paths]` |
+| PowerShell | `$PROFILE` | `$env:PATH = "$HOME/.coil/bin" + [IO.Path]::PathSeparator + $env:PATH` |
+| tcsh, csh | `~/.tcshrc` | `set path = (~/.coil/bin $path)` |
+| sh and others | `~/.profile` | `export PATH="$HOME/.coil/bin:$PATH"` |
+
+In fish, `fish_add_path ~/.coil/bin` run once also persists. On Windows, see
+[Windows](#windows). Open a new terminal for the change to take effect;
+`spool doctor` says whether it did (its Shell panel).
+
+## Tab completion
+
+`coil` and `spool` complete their commands, flags and flag values on
+<kbd>Tab</kbd> in bash, zsh, fish, nushell, elvish and PowerShell. The
+simplest way is to let spool set it up:
 
 ```bash
-# bash: ~/.bashrc    zsh: ~/.zshrc
-export PATH="$HOME/.coil/bin:$HOME/.local/bin:$PATH"
+spool setup --completions
+```
+
+That writes the scripts for your shell into `~/.coil/completions` and loads
+them from the start-up file in the table above. `spool self-update` rewrites
+them after an update, so new flags complete too. Without `--completions`,
+`spool setup` prints the lines to add.
+
+To do it by hand, `coil completions SHELL` and `spool completions SHELL`
+print the scripts (`bash`, `zsh`, `fish`, `powershell`, `elvish`, `nushell`,
+`clink`):
+
+```bash
+# bash (~/.bashrc), zsh (~/.zshrc, after compinit)
+source <(coil completions bash)
+source <(spool completions bash)
 ```
 
 ```fish
-# fish
-fish_add_path ~/.coil/bin ~/.local/bin
+# fish: the completions directory loads them on demand
+coil completions fish > ~/.config/fish/completions/coil.fish
+spool completions fish > ~/.config/fish/completions/spool.fish
 ```
 
-Open a new terminal (or `source` the file) for it to take effect.
+```powershell
+# PowerShell ($PROFILE), on Windows too
+coil completions powershell | Out-String | Invoke-Expression
+```
+
+On Windows, `cmd.exe` completes with [Clink](https://chrisant996.github.io/clink/):
+save `coil completions clink` as `coil.lua` in a Clink scripts directory
+(`clink info` lists them). `spool test`, `spool infect`, `spool debug` and
+`spool dissect` complete the flags of your installed coil's `coil test`,
+`coil mutate`, `coil debug` and `coil dissect`.
 
 ## Verify
 
@@ -183,7 +237,9 @@ spool doctor
 
 `spool doctor` reports which coil it found and whether `git`,
 `sh`, `curl` and `tar` are there, plus the features of your coil that spool
-uses (`coil mutate`, `coil test --json`). Every line should say `ok`:
+uses (`coil mutate`, `coil test --json`), and in its Shell panel whether
+coil and spool are on your `PATH` and completions load (with the line that
+fixes each warning, for your shell). Every line should say `ok`:
 
 ```text
   [ok     ] coil /home/you/.coil/bin/coil (coil 0.1.0)
