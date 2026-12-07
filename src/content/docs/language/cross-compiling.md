@@ -1,0 +1,107 @@
+---
+title: "Cross-compiling: `--target`"
+description: "Build a native executable for Windows, macOS or another Linux from any machine, with no C compiler or SDK: coil links it with lld and a link kit for the target, which spool installs."
+---
+
+# Cross-compiling
+
+`coil package` builds a native executable for the machine it runs on. With
+`--target`, it builds one for another operating system or CPU instead, from
+any machine: a Windows `.exe` and a macOS binary from Linux, or a static
+Linux binary from a Mac. You install no C compiler, zig, clang or SDK. Coil
+compiles the program for the target and links it itself with
+[lld](https://lld.llvm.org), using a small *link kit* for that target.
+
+```sh
+spool target add x86_64-pc-windows-gnu
+spool build --target x86_64-pc-windows-gnu   # target/x86_64-pc-windows-gnu/app.exe
+```
+
+## Targets
+
+| Target | Builds | Notes |
+|---|---|---|
+| `x86_64-unknown-linux-musl` | from any machine | fully static: runs on any Linux distribution |
+| `aarch64-unknown-linux-musl` | from any machine | fully static, 64-bit ARM |
+| `x86_64-pc-windows-gnu` | from any machine | a Windows `.exe` (UCRT) |
+| `aarch64-apple-darwin` | from any machine | Apple silicon, ad-hoc signed |
+| `x86_64-apple-darwin` | from any machine | Intel Macs, ad-hoc signed |
+| `x86_64-unknown-linux-gnu`, `aarch64-unknown-linux-gnu` | on Linux only | the host build, linked with `cc` against the system's glibc |
+| `x86_64-pc-windows-msvc` | on Windows only | Microsoft's libraries cannot be shipped in a kit |
+
+For Linux, a static musl build is the one to hand to other people: it has no
+glibc version to match. A glibc build is what `coil package` makes on Linux
+without `--target`.
+
+`spool target list --available` shows which targets the release has kits
+for. macOS binaries are ad-hoc signed, so they run on the Mac you copy them
+to. Signing with a Developer ID and notarizing, for distribution, stay with you.
+
+Executables target a baseline CPU of the target's architecture (x86-64-v3, or
+Armv8.0), so they run on machines other than yours; `--target-cpu` picks
+another (see [Native code](/docs/language/native-code)).
+
+## With spool
+
+[spool](https://github.com/ardax-corp/spool) installs kits and passes the
+flags:
+
+```sh
+spool target add x86_64-pc-windows-gnu aarch64-apple-darwin
+spool target list            # the host, lld, and each installed kit
+spool target list --available   # the kits the release has
+spool build --target aarch64-apple-darwin
+spool target remove aarch64-apple-darwin
+```
+
+- `spool target add` downloads `coil-target-<triple>.tar.gz` from the coil
+  release your coil came from, checks it against the release's
+  `SHA256SUMS`, and unpacks it into `~/.coil/targets/<triple>`.
+- A kit links only with the coil build that made it. `spool target add`
+  refuses a kit from another build, and `spool self-update` downloads every
+  installed kit again when it updates coil.
+- `spool build --target TRIPLE` writes `target/<triple>/<name>` (with `.exe`
+  for Windows). `[package] kind = "lib"` takes `--target` too; a `module`
+  (`.ccoil`) runs on every target as it is.
+- `spool doctor` shows the targets in its Targets panel.
+
+### Native libraries
+
+A cross build links its native libraries statically: a shared library spool
+has on your machine is for your machine. Give each `[[ffi.native]]` row a
+prebuilt archive per target, with `{target}` in its URL and a hash for each
+triple:
+
+```toml
+[[ffi.native]]
+name = "pre"
+version = "0.1.0"
+static_url = "https://example.com/pre/{target}/libpre.a"
+static_sha256 = { x86_64-unknown-linux-musl = "…", x86_64-pc-windows-gnu = "…", aarch64-apple-darwin = "…" }
+```
+
+`spool download --target TRIPLE` fetches them ahead of the build. A row with
+only a shared library (`path`), or a `static` archive built on your machine,
+stops a cross build with an error that names it. coil-tls, coil-crypto and
+coil-regex publish archives for every target.
+
+## Without spool
+
+```sh
+coil package --target x86_64-pc-windows-gnu app.coil -o app.exe
+coil package --target aarch64-apple-darwin --emit lib app.coil -o libapp.a
+coil targets              # every target, its kit and the lld coil found
+```
+
+`-o` is written as given: name a Windows executable `.exe` yourself.
+`--emit obj|lib` and `--no-aot` (the target's JIT runner, from its kit) take
+`--target` too.
+
+coil looks for a target's kit in `COIL_TARGETS_DIR/<triple>`,
+`targets/<triple>` beside `coil`, `$COIL_HOME/targets/<triple>`, then
+`~/.coil/targets/<triple>`. A kit is the release asset
+`coil-target-<triple>.tar.gz` unpacked there: coil's runtime for the target,
+its startup objects, the C library or the stubs and import libraries the
+target links against, and a `kit.toml` that names the coil build it belongs
+to. lld comes with coil (`targets/lld/` beside it); `COIL_LLD` names
+another, and `ld.lld` on `PATH` is the last resort.
