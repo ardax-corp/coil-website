@@ -26,12 +26,14 @@ spool build --target x86_64-pc-windows-gnu   # target/x86_64-pc-windows-gnu/app.
 | `x86_64-pc-windows-gnu` | from any machine | a Windows `.exe` (UCRT) |
 | `aarch64-apple-darwin` | from any machine | Apple silicon, ad-hoc signed |
 | `x86_64-apple-darwin` | from any machine | Intel Macs, ad-hoc signed |
-| `x86_64-unknown-linux-gnu`, `aarch64-unknown-linux-gnu` | on Linux only | the host build, linked with `cc` against the system's glibc |
-| `x86_64-pc-windows-msvc` | on Windows only | Microsoft's libraries cannot be shipped in a kit |
+| `x86_64-unknown-linux-gnu`, `aarch64-unknown-linux-gnu` | on that Linux only | the host build, linked with `cc` against the system's glibc; from elsewhere, use the musl target |
+| `x86_64-pc-windows-msvc` | on Windows only | Microsoft's libraries cannot be shipped in a kit; from elsewhere, use `x86_64-pc-windows-gnu` |
 
 For Linux, a static musl build is the one to hand to other people: it has no
 glibc version to match. A glibc build is what `coil package` makes on Linux
-without `--target`.
+without `--target`. Because a musl executable is fully static, it loads no
+shared library: every `extern` block's library goes in with `--link-static`,
+and `ffi::dload` has nothing to open.
 
 `spool target list --available` shows which targets the release has kits
 for. macOS binaries are ad-hoc signed, so they run on the Mac you copy them
@@ -39,7 +41,9 @@ to. Signing with a Developer ID and notarizing, for distribution, stay with you.
 
 Executables target a baseline CPU of the target's architecture (x86-64-v3, or
 Armv8.0), so they run on machines other than yours; `--target-cpu` picks
-another (see [Native code](/docs/language/native-code)).
+another CPU level (see [Native code](/docs/language/native-code)).
+`--target-cpu native` describes the machine you build on, so coil refuses it
+with another target.
 
 ## With spool
 
@@ -91,11 +95,20 @@ coil-regex publish archives for every target.
 coil package --target x86_64-pc-windows-gnu app.coil -o app.exe
 coil package --target aarch64-apple-darwin --emit lib app.coil -o libapp.a
 coil targets              # every target, its kit and the lld coil found
+coil targets --build-id   # the build id a kit must carry
+coil targets --json       # the same as JSON, for scripts
 ```
 
 `-o` is written as given: name a Windows executable `.exe` yourself.
 `--emit obj|lib` and `--no-aot` (the target's JIT runner, from its kit) take
-`--target` too.
+`--target` too. `--emit obj` needs no kit, since nothing is linked; an
+executable, `--emit lib` and `--no-aot` need the target's kit, and coil says
+where to get one when it is missing.
+
+`coil targets --json` prints one object: `build_id`, `host`, `lld` (its path,
+or `""`), and `targets`, a list of `{ "triple", "dir", "ok", "reason" }`
+with the kit's directory (`""` when none is installed) and why it cannot be
+used.
 
 coil looks for a target's kit in `COIL_TARGETS_DIR/<triple>`,
 `targets/<triple>` beside `coil`, `$COIL_HOME/targets/<triple>`, then
