@@ -29,6 +29,7 @@ subcommand they go after it: `coil compile --root ../coil-stdlib/src app.coil`.
 | `coil debug <file.coil>` | Interactive debugger, on the [MIR interpreter](/docs/language/native-code#the-mir-interpreter) (`--dap` for IDEs, `-x script --batch` for scripts). |
 | `coil dissect <file.coil> [--fn name]` | Print a symbol index and the MIR of the matching functions. `--hir`, `--effects` and `--ast` add those sections; `--expand` prints the file after macro expansion instead. |
 | `coil natives dump [exe]` | Print the native-library lock embedded in a packaged executable. |
+| `coil completions <shell>` | Print a tab-completion script for `bash`, `zsh`, `fish`, `powershell`, `elvish`, `nushell` or `clink` (Windows `cmd`); see [Tab completion](/packages/spool/install#tab-completion). |
 | `coil -V` | Print the version. |
 
 ## Common flags

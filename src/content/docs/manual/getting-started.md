@@ -69,7 +69,12 @@ coil -V
 spool doctor
 ```
 
-`spool doctor` checks that it can find coil, git and curl. spool looks for
+`spool doctor` checks that it can find coil, git and curl, and whether
+coil is on your `PATH` (with the line to add for your shell if not).
+`spool setup --path --completions` adds `~/.coil/bin` to `PATH` and turns on
+tab completion for `coil` and `spool` in your shell; see
+[PATH](/packages/spool/install#path) and
+[Tab completion](/packages/spool/install#tab-completion). spool looks for
 coil in `$COIL`, then on `PATH`, then in `~/.coil/bin/coil`.
 
 ### With the bootstrap script

@@ -37,8 +37,10 @@ Dependencies:
   spool allow-include <name>
 
 Tooling:
-  spool setup [--channel stable|edge|TAG]
-  spool doctor
+  spool setup [--channel stable|edge|TAG] [--path] [--completions] [--shell SHELL]
+  spool self-update [--channel C] [--coil-only | --spool-only]
+  spool doctor [--plain | --json] [--online]
+  spool completions <bash|zsh|fish|powershell|elvish|nushell|clink>
   spool cache dir | spool cache gc [--dry-run] | spool cache clean
   spool version
   spool help
@@ -109,9 +111,24 @@ Fetch direct native libraries into `~/.coil/natives/cache/<package>/<version>/<s
 
 Only libraries loaded directly with `dload` are fetched; their own shared-library dependencies must come from the OS. A lock built for another OS or architecture is refused.
 
+## `spool setup`
+
+Installs coil (and spool itself) into `~/.coil/bin`, then checks that the
+directory is on your `PATH`. `--path` adds it to your shell's start-up file
+in that shell's syntax; `--completions` loads coil and spool tab completion
+there. The shell is the one `$SHELL` names, or `--shell NAME`. See
+[PATH](/packages/spool/install#path) and
+[Tab completion](/packages/spool/install#tab-completion).
+
+## `spool completions <shell>`
+
+Prints spool's tab-completion script for bash, zsh, fish, powershell,
+elvish, nushell or clink (Windows `cmd`). `coil completions <shell>` prints
+coil's.
+
 ## `spool doctor` / `spool cache`
 
-`doctor` checks coil, the stdlib, `git`, `sh`, `curl`, the cache and the project roots. `cache dir` prints the shared git cache root. `cache gc` removes the checkouts and clones that no known project's `coil.lock` uses any more (`--dry-run` lists them; see [Cache](/packages/spool#cache)). `cache clean` clears the whole cache, including checkouts other projects still link to.
+`doctor` checks coil, the stdlib, `git`, `sh`, `curl`, the cache, your shell (whether coil and spool are on `PATH`, and whether completions load, with the line that fixes each for your shell) and the project roots. `cache dir` prints the shared git cache root. `cache gc` removes the checkouts and clones that no known project's `coil.lock` uses any more (`--dry-run` lists them; see [Cache](/packages/spool#cache)). `cache clean` clears the whole cache, including checkouts other projects still link to.
 
 ## `spool allow-include <name>`
 
