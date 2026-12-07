@@ -53,6 +53,8 @@ Linking needs a C compiler (`cc`; on Windows, a mingw-w64 toolchain) and the
 Coil runtime library, `libcoil.a`, which every coil release ships beside
 `coil` (`COIL_RT_LIB` points at another). Where it cannot link,
 `coil package` stops with an error; `--no-aot` builds the JIT runner instead.
+`--target` builds for another operating system or CPU, linked with lld and
+no C compiler ([Cross-compiling](/docs/language/cross-compiling)).
 
 ### Linking it yourself
 
