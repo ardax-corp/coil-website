@@ -76,6 +76,52 @@ Records, strings, tuples and enums are not affected. Strings, tuples and
 enums cannot be changed in place anyway; records are still shared by
 reference.
 
+A tuple also cannot be changed *through* one of its elements. Any write
+whose place starts at a tuple element is `E0107`, at any depth: `t[0].x = 9`,
+`t[0].a.b += 1`, `t[1][i] = v`, `t[0].x++`, `t[0].push(v)`, a method or
+function that mutates the element (`t[0].bump()`, `bump(t[0])`) and
+`let w = mut t[0]`, also through a tuple held in a field, a `Vec` element or
+an `Option` payload binding. Reading is unaffected. Take the element out,
+change it and build the tuple again:
+
+```coil
+use tests::assert;
+
+class P {
+    pub x: int,
+}
+
+fn main() {
+    let t = (new P(1), 2);
+    let e = t[0];
+    e.x = 9;
+    t = (e, t[1]);
+    assert!(t[0].x == 9);
+}
+```
+
+A `for` loop walks the value its collection had when the loop began. A
+write to the collection in the body, through any name, is not seen by the
+loop, and a `push` does not extend it; after the loop the write is there.
+This holds for `Vec`, array and map loops alike, and for a loop over a
+parameter that the function changes for its caller. A loop whose body
+writes its collection copies it once, at the first write; a loop that only
+reads costs nothing extra.
+
+```coil
+use tests::assert;
+
+fn main() {
+    let v = [1, 2, 3];
+    let seen = 0;
+    for x in v {
+        v[2] = 99;
+        seen += x;
+    }
+    assert!(seen == 6 && v[2] == 99);
+}
+```
+
 ### Calls
 
 Passing an argument does not copy it. A function that changes its
@@ -148,9 +194,14 @@ a copy:
   `c.port = 80` changes `a`.
 - `for mut item in items { … }` changes each element in place.
 - `fn () use (mut list) { … }` lets a lambda change the outer `list`.
-  It shares `list`'s object, not the variable: assigning the capture
-  (`n += 1` on a captured `int`) changes only the lambda's copy, and the
-  compiler warns (E0143). Use a `Ref<int>` for a counter.
+  It is a borrow, like `let c = mut a.config`: while the lambda lives,
+  `list` is not replaced (E0149), and a lambda that borrows a class, `Vec`
+  or array and outlives its scope is E0149 itself: returned, stored in a
+  field or collection, or passed to a function that keeps it. Shared
+  state for such a lambda goes in a `Ref<T>` or a `shared class` (below).
+  The lambda shares `list`'s object, not the variable: assigning the
+  capture (`n += 1` on a captured `int`) changes only the lambda's copy,
+  and the compiler warns (E0143). Use a `Ref<int>` for a counter.
 
 `mut` is a borrow: the name lives in its own scope and is never stored.
 While it lives, any other name made for the borrowed object is a copy
