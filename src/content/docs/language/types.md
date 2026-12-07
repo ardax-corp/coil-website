@@ -256,7 +256,7 @@ fn pair(int a, string b) -> (int, string) { return (a, b); }
 
 Annotation: `(T1, T2, ...)`. Literal syntax requires a comma: `(1,)` is a 1-tuple; `(1)` is a parenthesized expression.
 
-Tuples have structural `Show` support when every element is showable, `()` elements included: `%v`, `t.show()` and a `T: Show` bound all accept a ground tuple (`show(((), 1))` is `"((), 1)"`), through a monomorphic clone or a shared generic body's dictionary. A tuple with an element of a bounded type parameter is showable too: inside `fn f<T: Show>(T x)`, `show((x, ()))`, `(x, 1).show()` and passing `(1, x)` on to another `Show` bound all work, each element shown through its own type's `Show` (the instance for tuples of that arity, with one `Show` dictionary per element). The printed form is `(a, b)` (and `(a,)` for a 1-tuple), the same text `%v` prints.
+Tuples have structural `Show` support when every element is showable, `()` elements included: `%v`, `t.show()` and a `T: Show` bound all accept a ground tuple (`((), 1).show()` is `"((), 1)"`), through a monomorphic clone or a shared generic body's dictionary. A tuple with an element of a bounded type parameter is showable too: inside `fn f<T: Show>(T x)`, `(x, ()).show()`, `(x, 1).show()` and passing `(1, x)` on to another `Show` bound all work, each element shown through its own type's `Show` (the instance for tuples of that arity, with one `Show` dictionary per element). The printed form is `(a, b)` (and `(a,)` for a 1-tuple), the same text `%v` prints.
 
 Ground tuples also have structural `Eq` and `Hash` instances when every element has one: `t.eq(u)` / `t.ne(u)` compare as `==` / `!=` do, and `t.hash()` combines the element hashes left to right as a derived `Hash` combines fields (a `()` element hashes as `0`). So a tuple meets a `T: Eq` or `T: Hash` bound and can key a `HashMap<(int, int), V>`.
 
@@ -1457,7 +1457,17 @@ fn main() {
 }
 ```
 
-Builtin `Show` instances cover `int`, `float`, `string`, `bool`, and `unit`, plus the structural ones: tuples, fixed arrays and anonymous records of shown types, and `Option` / `Result` over shown types (`Some(1)`, `None`, `Ok(2)`, `Err(bad)`, the payload as `%v` shows it). `x.show()`, `Show::show(x)` and `format("%v", x)` agree for all of them. User types can `impl Show for MyType`. `show` declares its value `readonly` (`fn show(readonly T value) -> string`): it works on a tuple element and on a `readonly` value of any type, and an impl whose body changes the value is an error (E0107). See `examples/generic_print.coil`.
+Builtin `Show` instances cover `int`, `float`, `string`, `bool`, and `unit`, plus the structural ones: tuples, fixed arrays and anonymous records of shown types, and `Option` / `Result` over shown types (`Some(1)`, `None`, `Ok(2)`, `Err(bad)`, the payload as `%v` shows it). `x.show()`, `Show::show(x)` and `format("%v", x)` agree for all of them; a bare `show(x)` is not a call (`E0153`: call it as `x.show()`, or `Show::show(x)` where the receiver is a bound type parameter). A string is shown as its text, never quoted or escaped, alone or inside a tuple, array, record, `Option`, `Result` or derived `Show`, so `"1"` and `1` show alike inside an aggregate:
+
+```text
+format("%v", (1, "a"))             (1, a)
+format("%v", ["a", "b"])           [a, b]
+format("%v", {x: 1, s: "a"})       { s: a, x: 1 }       (fields in name order)
+format("%v", Option::Some("a"))    Some(a)
+format("%v", new Person("Ann", 3)) Person { name: Ann, age: 3 }   (#[derive(Show)], declaration order)
+```
+
+User types can `impl Show for MyType`. `show` declares its value `readonly` (`fn show(readonly T value) -> string`): it works on a tuple element and on a `readonly` value of any type, and an impl whose body changes the value is an error (E0107). See `examples/generic_print.coil`.
 
 ---
 
