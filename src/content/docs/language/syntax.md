@@ -143,7 +143,7 @@ attr_param  ::= type_fn_sig IDENT          // first param: `fn(...args) -> T tar
 type_fn_sig ::= 'fn' '(' '...' IDENT ')' '->' type_annotation
 ```
 
-Arity overloads (same name, different arities / rest ranges), **type overloads** (same arity, distinct parameter types — e.g. `show(int)` / `show(float)`), first-class monomorphic functions (`let f = add`), positional and named partial application, and explicit-capture lambdas (`fn (T x) use (y) => …`) are supported. See `examples/overload.coil`, `examples/type_overload.coil`, `fn_value.coil`, and `lambda.coil`.
+Arity overloads (same name, different arities / rest ranges), **type overloads** (same arity, distinct parameter types — e.g. a user's own free `fn describe(int)` / `fn describe(float)`), first-class monomorphic functions (`let f = add`; a `static fn` is a value as `Owner::m`, `let g = Counter::fresh`, while a call is written `Counter::fresh()`), positional and named partial application, and explicit-capture lambdas (`fn (T x) use (y) => …`) are supported. See `examples/overload.coil`, `examples/type_overload.coil`, `fn_value.coil`, and `lambda.coil`.
 
 A lambda may sit inside a generic function: it is compiled at each instantiation's types, so it can capture values of a type parameter, take or return `T` (or a tuple, `Option` or `Result` of it), call other generic functions, nest inside another lambda, use the function's own trait bounds (`%v` through `T: Show`, `<` through `T: Ord`, `+` through `T: Num`, or a call to another bounded function), and be returned to the caller. A returned lambda can be passed on to a function-typed parameter, bound and called (`fn maker<T>(T x) -> (unit -> T) { return fn () use (x) => x; }`, then `let g = maker(3); g()`), or called in place (`maker(3)()`, as `adder(3)(4)` for any function returning a lambda). When a call uses a generic function's shared body instead of a per-type clone (warning E0804: polymorphic recursion, or past `--clone-budget`), its shared body's lambda is wrapped so it is called at the caller's types like any other (boxing its `T` arguments and unboxing a `T` result). There a call is not compiled yet (E0801) when the lambda's own types hold a type parameter inside another type (`unit -> Option<T>`, `int -> (T, int)`, unless it stands for a function type), take or return a `T` that is `()` or a scalar-backed enum, or have several parameters, or when the function is a method.
 
@@ -440,6 +440,10 @@ The variable must still exist then: assigning a `use (x)` copy, or a `use (mut x
 of a local declared in the block the defer ends, is an error
 ([E0152](/docs/language/error-codes)); a local of an outer block is written as
 usual, also while a panic unwinds, so that block's own defers see the new value.
+`defer use (mut d)` reads and writes the variable `d` when the defer runs, so an
+assignment to `d` after the `defer` statement is seen; neither form changes
+another name that shared `d`'s object (`let d = c; defer use (mut d) { d.x = 7; }`
+leaves `c` alone), and neither is a borrow, so no E0149 applies.
 
 ```coil
 fn count(int n) -> int {
@@ -646,7 +650,12 @@ field_pattern   ::= IDENT (':' pattern)?   /* shorthand: x => x: x */
 
 Field names in a record literal, constructor, pattern, or enum variant field list must be unique (`E0208`).
 
-`default` is the **only** match catch-all. It must appear as a whole arm (`default => …`). A whole-arm `_ =>` is illegal (`E0216`). Nested `_` stays legal inside constructor, tuple, and record patterns (`Result::Err(_)`, `Option::Some(_)`) and in `let` destructuring. Two `default` arms in one `match` is `E0215`. Combining `default` with a whole-arm `_` is also illegal (the `_` is still `E0216`).
+`default` is the **only** match catch-all. It must appear as a whole arm (`default => …`). A whole-arm `_ =>` is illegal (`E0216`). Nested `_` stays legal inside a constructor's payload (`Result::Err(_)`, `Option::Some(_)`) and in `let` destructuring. Two `default` arms in one `match` is `E0215`. Combining `default` with a whole-arm `_` is also illegal (the `_` is still `E0216`).
+
+Which pattern forms are accepted depends on the construct:
+
+- **`match`, `if let` and `while let`**: an identifier, an `int` literal (also negative, also nested: `E::B(3)`), `default`, `Enum::Case`, `Enum::Case(p, q)`, `Enum::Case { f, g: pat }`, and constructors nested in a payload. A top-level tuple pattern (`(a, b) =>`) or record pattern (`{ x, y } =>`), a tuple inside a case's payload (`E::F((a, b))`), a string or `bool` literal (use `if` / `else` on a `bool`), a range (`1..5`), an or-pattern (`1 | 3`) and a guard (`x if …`) are refused (a parse error, `E0001`, in `match`; `if let (a, b) = t` is `E0107`).
+- **`let` and `for`**: an identifier, `_`, tuples (nested), and anonymous records (`{ x, y }`, `{ x: px, y }`). Destructuring a `class` with a record pattern is `E0119`; an enum case (`let E::B(x) = e`) or a literal (`let (1, b) = t`) is an error.
 
 Constructor patterns use `Enum::Variant`, same as expressions. A bare case name works too (`Some(v)`, `Ok(n)`, `Rect { w, h }`, `None`): it names the scrutinee's enum when that enum declares the case, otherwise the one enum in scope that declares it. A name two enums declare, with a scrutinee that picks neither, is ambiguous (`E0201`); a bare `Name(..)` that no enum declares is `E0211`. A bare name with no payload is a unit case only when it starts with an uppercase letter and an enum declares it; any other name (`x`, `other`, a record field shorthand) is a binding.
 

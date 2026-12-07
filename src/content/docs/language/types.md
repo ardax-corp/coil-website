@@ -256,7 +256,7 @@ fn pair(int a, string b) -> (int, string) { return (a, b); }
 
 Annotation: `(T1, T2, ...)`. Literal syntax requires a comma: `(1,)` is a 1-tuple; `(1)` is a parenthesized expression.
 
-Tuples have structural `Show` support when every element is showable, `()` elements included: `%v`, `t.show()` and a `T: Show` bound all accept a ground tuple (`show(((), 1))` is `"((), 1)"`), through a monomorphic clone or a shared generic body's dictionary. A tuple with an element of a bounded type parameter is showable too: inside `fn f<T: Show>(T x)`, `show((x, ()))`, `(x, 1).show()` and passing `(1, x)` on to another `Show` bound all work, each element shown through its own type's `Show` (the instance for tuples of that arity, with one `Show` dictionary per element). The printed form is `(a, b)` (and `(a,)` for a 1-tuple), the same text `%v` prints.
+Tuples have structural `Show` support when every element is showable, `()` elements included: `%v`, `t.show()` and a `T: Show` bound all accept a ground tuple (`((), 1).show()` is `"((), 1)"`), through a monomorphic clone or a shared generic body's dictionary. A tuple with an element of a bounded type parameter is showable too: inside `fn f<T: Show>(T x)`, `(x, ()).show()`, `(x, 1).show()` and passing `(1, x)` on to another `Show` bound all work, each element shown through its own type's `Show` (the instance for tuples of that arity, with one `Show` dictionary per element). The printed form is `(a, b)` (and `(a,)` for a 1-tuple), the same text `%v` prints.
 
 Ground tuples also have structural `Eq` and `Hash` instances when every element has one: `t.eq(u)` / `t.ne(u)` compare as `==` / `!=` do, and `t.hash()` combines the element hashes left to right as a derived `Hash` combines fields (a `()` element hashes as `0`). So a tuple meets a `T: Eq` or `T: Hash` bound and can key a `HashMap<(int, int), V>`.
 
@@ -432,7 +432,40 @@ impl Counter {
 | `static let x = …` | bare `x` in defining module | Reassignable |
 | `const X = …` (does not fold) | bare `X` | Immutable after init |
 | `Class::field` | `Counter::count` | Reassignable, like `static let` |
-| `static fn` | `Class::method()` | No `self`; not callable on instances |
+| `static fn` | call `Class::method(…)`, value `Class::method` | No `self`; not callable on instances |
+
+A bare `Owner::x` (no parentheses) names, in this order, a static field or `const` (it reads it), a unit enum variant (it constructs it), then a static method (its function value, like a free function's bare name). A call is always written with parentheses: `Counter::fresh()` calls, `Counter::fresh` is a value of type `fn() -> Counter`, and `Owner::FIELD()` and `Enum::Variant()` read and construct as before. A generic static method (`Src::sid`) and a generic class's static method are values too. A bare trait method (`T::make`, `Trait::m`) has no value of its own: it is `E0119`, call it or wrap it in a lambda. A zero-argument method's value used where its result was expected is `E0102` with the help to add `()`.
+
+```coil
+use tests::assert;
+
+class Src {
+    pub n: int,
+}
+
+impl Src {
+    pub static fn inc(int x) -> int {
+        return x + 1;
+    }
+    pub static fn fresh() -> Src {
+        return new Src(0);
+    }
+}
+
+fn apply(fn(int) -> int f, int x) -> int {
+    return f(x);
+}
+
+fn main() {
+    let f = Src::inc;
+    let a = apply(Src::inc, 2);
+    let s = Src::fresh();
+    let mk = Src::fresh;
+    assert!(f(1) == 2 && a == 3 && s.n == 0 && mk().n == 0);
+}
+```
+
+A field, class `static` or module `const` of function type is called like a function: `o.f(x)` calls the function field `f` holds when `o`'s class has no method `f` (a method of that name wins; `(o.f)(x)` still works), and `K::h()`, `K::f(x)` and `m::F()` call a class `static` or another module's `const` / `static` of function type. Calling a field, static or const of another type is `E0104` (`o.n(1)`, `K::count()`, `m::LIMIT()`); the bare `K::count` is the read. When a static method and a static field share a name, `K::x` reads the field and `K::x()` calls the method.
 
 A `static let` initializer runs once in the program prologue (declaration order). A `const` is computed while compiling and its value is stored in the program (see [Compile-time code](/docs/language/comptime#computed-consts)), so its initializer must be pure. Other modules import statics via `use` like ordinary items.
 
@@ -1331,6 +1364,29 @@ let n = f(42);
 let x = f(4.0);
 ```
 
+A `let` keeps the generic function's scheme unless its annotation says
+otherwise. `let f = wrap;` and `let f: forall T. T -> Option<T> = wrap;` can
+both be called at several types (`f(1)` and `f("a")`). An annotation with a
+ground function type fixes the local at that type, like any annotation:
+`let g: fn(int) -> Option<int> = wrap;` holds `wrap` at `int`, so `g("x")` is
+`E0102`. Such a local is an ordinary function value: it can be copied
+(`let h = g;`), re-assigned, passed on and captured by a lambda. Write a
+function of two parameters as `fn(int, int) -> R`: `(int, int) -> R` is a
+function of one tuple parameter, so annotating a generic function's `let`
+that way is `E0102`.
+
+```coil
+fn wrap<T>(T x) -> Option<T> {
+    return Option::Some(x);
+}
+
+fn main() {
+    let g: fn(int) -> Option<int> = wrap;
+    let h = g;
+    let _ = h(3);
+}
+```
+
 Unconstrained escapes use `MakePolyFn`. Constrained generics always escape via
 `MakePolyFnCapture`: each constraint slot is filled from an in-scope `__dictN`
 or a concrete instance dictionary when the type arguments are ground; only
@@ -1401,7 +1457,17 @@ fn main() {
 }
 ```
 
-Builtin `Show` instances cover `int`, `float`, `string`, `bool`, and `unit`, plus the structural ones: tuples, fixed arrays and anonymous records of shown types, and `Option` / `Result` over shown types (`Some(1)`, `None`, `Ok(2)`, `Err(bad)`, the payload as `%v` shows it). `x.show()`, `Show::show(x)` and `format("%v", x)` agree for all of them. User types can `impl Show for MyType`. `show` declares its value `readonly` (`fn show(readonly T value) -> string`): it works on a tuple element and on a `readonly` value of any type, and an impl whose body changes the value is an error (E0107). See `examples/generic_print.coil`.
+Builtin `Show` instances cover `int`, `float`, `string`, `bool`, and `unit`, plus the structural ones: tuples, fixed arrays and anonymous records of shown types, and `Option` / `Result` over shown types (`Some(1)`, `None`, `Ok(2)`, `Err(bad)`, the payload as `%v` shows it). `x.show()`, `Show::show(x)` and `format("%v", x)` agree for all of them; a bare `show(x)` is not a call (`E0153`: call it as `x.show()`, or `Show::show(x)` where the receiver is a bound type parameter). A string is shown as its text, never quoted or escaped, alone or inside a tuple, array, record, `Option`, `Result` or derived `Show`, so `"1"` and `1` show alike inside an aggregate:
+
+```text
+format("%v", (1, "a"))             (1, a)
+format("%v", ["a", "b"])           [a, b]
+format("%v", {x: 1, s: "a"})       { s: a, x: 1 }       (fields in name order)
+format("%v", Option::Some("a"))    Some(a)
+format("%v", new Person("Ann", 3)) Person { name: Ann, age: 3 }   (#[derive(Show)], declaration order)
+```
+
+User types can `impl Show for MyType`. `show` declares its value `readonly` (`fn show(readonly T value) -> string`): it works on a tuple element and on a `readonly` value of any type, and an impl whose body changes the value is an error (E0107). See `examples/generic_print.coil`.
 
 ---
 
