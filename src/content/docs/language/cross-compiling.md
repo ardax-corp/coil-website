@@ -26,6 +26,7 @@ spool build --target x86_64-pc-windows-gnu   # target/x86_64-pc-windows-gnu/app.
 | `x86_64-pc-windows-gnu` | from any machine | a Windows `.exe` (UCRT) |
 | `aarch64-apple-darwin` | from any machine | Apple silicon, ad-hoc signed |
 | `x86_64-apple-darwin` | from any machine | Intel Macs, ad-hoc signed |
+| `wasm32-wasip1` | from any machine | one `.wasm`: coil's interpreter with the program inside, for wasmtime or Node; no native libraries |
 | `x86_64-unknown-linux-gnu`, `aarch64-unknown-linux-gnu` | on that Linux only | the host build, linked with `cc` against the system's glibc; from elsewhere, use the musl target |
 | `x86_64-pc-windows-msvc` | on Windows only | Microsoft's libraries cannot be shipped in a kit; from elsewhere, use `x86_64-pc-windows-gnu` |
 
