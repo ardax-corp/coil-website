@@ -389,11 +389,16 @@ its own type, or one that holds a function or a generator. For those
 types, and only those, the runtime runs a cycle collector as the heap
 grows: it finds groups whose owners are all inside the group and frees
 them, running their `drop`s. [`gc::collect`](/docs/reference/gc/collect)
-runs it on demand.
+runs it on demand, and
+[`gc::set_auto_collect(false)`](/docs/reference/gc/set_auto_collect) stops
+its automatic runs on the calling thread's heap, for code that must not
+pause at a moment it did not choose, such as an audio callback. Each
+thread keeps its own setting.
 
 The [`gc`](/docs/reference/gc) module is the program's handle on all this:
-`root` and `weak` for native code and registries, `heap_bytes` and
-`collect` for measuring.
+`root` and `weak` for native code and registries, `heap_bytes`,
+`collect` and `set_auto_collect` for measuring and for choosing when
+cycles are collected.
 
 ## What the compiler frees early
 
