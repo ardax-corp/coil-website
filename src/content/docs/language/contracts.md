@@ -166,13 +166,19 @@ merely trusts. A clause that holds is a fact it can build on:
   range check like `i < 0 || i >= self.size` becomes a single compare.
   `SharedBuffer` declares one, so `b.get(i)` checks its index with one
   compare.
-- **`ensures result >= 0`.** When that clause is checked (`--contracts all`)
-  or proved by `coil verify`, a local set from the call
+- **`ensures result >= 0`.** A clause that only puts a floor of zero or
+  more under `result` (`result >= 0`, `result > -1`, `0 <= result`) is
+  checked at every level except `off`, like a readonly class's invariant,
+  so it holds in the default `-O2` build too. A local set from the call
   (`let n = count(v);`) is known to be non-negative until it is assigned
-  again, and the same single compare applies.
+  again, and once the function is inlined its check bounds the result, so
+  range checks on it fold the same way. A longer clause
+  (`result >= 0 && result <= n`) gives the same fact when it is checked
+  (`--contracts all`) or proved by `coil verify`.
 - **Loop bounds.** Inside `for i in 0..b.len()`, `b.get(i)` needs no range
   check at all: the loop test already rules out every index it would
-  reject.
+  reject. A guard does the same: under `if j + 2 < len`, with `j` known
+  non-negative, neither `get(j)` nor `get(j + 2)` checks again.
 
 `--contracts off` turns off the checks and the first two facts together.
 
@@ -221,7 +227,7 @@ error. A failed trait clause is reported at the impl method.
 | Level | Checks | Default for |
 |-------|--------|-------------|
 | `all` | every clause | `coil test`, `-O0`, `-O1`, `-Og` |
-| `requires` | `requires` and readonly class invariants | `-O2` and above (the default build) |
+| `requires` | `requires`, readonly class invariants and `ensures` floors on `result` | `-O2` and above (the default build) |
 | `off` | nothing | |
 
 `requires` stays on in optimised builds because it is a cheap check at a
