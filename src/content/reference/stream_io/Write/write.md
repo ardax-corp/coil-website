@@ -6,10 +6,10 @@ module: "stream_io"
 kind: "method"
 name: "write"
 parent: "Write"
-signature: "fn write(S s, Vec<byte> buf) -> Result<int, IoError>"
+signature: "fn write(S s, readonly Vec<byte> buf) -> Result<int, IoError>"
 import: "use stream_io::{Write};"
 origin: "embedded"
-source: "https://github.com/ardax-corp/coil-lang/blob/84390e648401f25bdeb09aca3bf5e9e732e54487/compiler/src/prelude/stream_io.coil#L26"
+source: "https://github.com/ardax-corp/coil-lang/blob/bc203fe14fccbbbd86dbf6be2f0a143419bead07/compiler/src/prelude/stream_io.coil#L26"
 order: 0
 ---
 
@@ -20,7 +20,7 @@ order: 0
 | Name | Type |
 |------|------|
 | `s` | `S` |
-| `buf` | `Vec<byte>` |
+| `buf` | `readonly Vec<byte>` |
 
 ## Returns
 

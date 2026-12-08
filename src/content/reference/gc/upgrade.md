@@ -8,7 +8,7 @@ name: "upgrade"
 signature: "fn upgrade<T>(Weak<T> handle) -> Option<T>"
 import: "use gc::{upgrade};"
 origin: "builtin"
-source: "https://github.com/ardax-corp/coil-lang/blob/c4231aba4e3db4e3f3f9ece8f3d5de6d8aa0ec4a/compiler/src/builtin_docs/gc.coil#L144"
+source: "https://github.com/ardax-corp/coil-lang/blob/bc203fe14fccbbbd86dbf6be2f0a143419bead07/compiler/src/builtin_docs/gc.coil#L144"
 order: 6
 ---
 
@@ -61,3 +61,4 @@ fn main() {
 - [`weak`](/docs/reference/gc/fn.weak): Makes a handle to `value` that does not keep it alive.
 - [`heap_bytes`](/docs/reference/gc/heap_bytes): Returns the size of the managed heap in bytes.
 - [`collect`](/docs/reference/gc/collect): Runs every pending `fn drop()` and the cycle collector now, and returns the number of bytes freed.
+- [`set_auto_collect`](/docs/reference/gc/set_auto_collect): Turns the cycle collector's automatic runs on this thread's heap on or off, and returns the setting it replaced.

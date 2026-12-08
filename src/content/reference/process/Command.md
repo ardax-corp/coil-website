@@ -8,7 +8,7 @@ name: "Command"
 signature: "class Command"
 import: "use process::{Command};"
 origin: "embedded"
-source: "https://github.com/ardax-corp/coil-lang/blob/84390e648401f25bdeb09aca3bf5e9e732e54487/compiler/src/prelude/process.coil#L50"
+source: "https://github.com/ardax-corp/coil-lang/blob/bc203fe14fccbbbd86dbf6be2f0a143419bead07/compiler/src/prelude/process.coil#L50"
 order: 2
 ---
 
@@ -33,6 +33,8 @@ A program to run: its arguments, environment, working directory and standard str
 | [`stdin`](/docs/reference/process/Command/stdin) | Where the child's standard input comes from. |
 | [`stdout`](/docs/reference/process/Command/stdout) | Where the child's standard output goes. |
 | [`stderr`](/docs/reference/process/Command/stderr) | Where the child's standard error goes. |
+| [`process_group`](/docs/reference/process/Command/process_group) | Starts the child in a process group of its own (Unix), or a console process group of its own (Windows). |
+| [`stop_with_parent`](/docs/reference/process/Command/stop_with_parent) | Ends the child (as [`Child::terminate`](/docs/reference/process/Child/terminate) does) when this program ends: when `main` returns, when the program exits, and when a [`signal`](/docs/reference/signal) handler stops it. |
 | [`spawn`](/docs/reference/process/Command/spawn) | Starts the program and returns at once. |
 | [`status`](/docs/reference/process/Command/status) | Starts the program, waits for it and returns its exit code. |
 | [`output`](/docs/reference/process/Command/output) | Starts the program with its output and error piped, reads both to the end and waits for it. |

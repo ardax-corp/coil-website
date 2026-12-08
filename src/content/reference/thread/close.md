@@ -8,8 +8,8 @@ name: "close"
 signature: "fn close<T>(Sender<T> tx) -> Result<unit, ChannelError>"
 import: "use thread::{close};"
 origin: "builtin"
-source: "https://github.com/ardax-corp/coil-lang/blob/84390e648401f25bdeb09aca3bf5e9e732e54487/compiler/src/builtin_docs/thread.coil#L487"
-order: 16
+source: "https://github.com/ardax-corp/coil-lang/blob/bc203fe14fccbbbd86dbf6be2f0a143419bead07/compiler/src/builtin_docs/thread.coil#L625"
+order: 19
 ---
 
 Closes the channel: no more sends.

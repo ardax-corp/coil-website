@@ -8,7 +8,7 @@ name: "Mutex"
 signature: "class Mutex<T>"
 import: "use thread::{Mutex};"
 origin: "builtin"
-source: "https://github.com/ardax-corp/coil-lang/blob/84390e648401f25bdeb09aca3bf5e9e732e54487/compiler/src/builtin_docs/thread.coil#L109"
+source: "https://github.com/ardax-corp/coil-lang/blob/bc203fe14fccbbbd86dbf6be2f0a143419bead07/compiler/src/builtin_docs/thread.coil#L109"
 order: 3
 ---
 
@@ -43,3 +43,5 @@ assert!(now == 5);
 - [`Sender`](/docs/reference/thread/Sender): The sending half of a channel made by `channel`.
 - [`Receiver`](/docs/reference/thread/Receiver): The receiving half of a channel made by `channel`.
 - [`RwLock`](/docs/reference/thread/RwLock): A readers-writer lock that owns a value, made by `rwlock`.
+- [`Shared`](/docs/reference/thread/Shared): One value that any number of threads read at once, in place, made by `Shared::new`.
+- [`Atomic`](/docs/reference/thread/Atomic): An `int` that any number of threads read and write in place, made by `Atomic::new`.

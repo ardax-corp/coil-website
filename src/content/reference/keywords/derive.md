@@ -7,8 +7,8 @@ kind: "keyword"
 name: "derive"
 origin: "builtin"
 auto: true
-source: "https://github.com/ardax-corp/coil-lang/blob/84390e648401f25bdeb09aca3bf5e9e732e54487/compiler/src/builtin_docs/keywords.md#L1249"
-order: 54
+source: "https://github.com/ardax-corp/coil-lang/blob/bc203fe14fccbbbd86dbf6be2f0a143419bead07/compiler/src/builtin_docs/keywords.md#L1215"
+order: 53
 ---
 
 Declares a derive macro: `derive Name(TypeDecl t) -> Code { … }`, used as `#[derive(Name)]`.

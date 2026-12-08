@@ -5,10 +5,10 @@ description: "Writes bytes from buf to s without waiting and returns how many we
 module: "io"
 kind: "fn"
 name: "write"
-signature: "fn write(Stream s, Vec<byte> buf) -> Result<int, IoError>"
+signature: "fn write(Stream s, readonly Vec<byte> buf) -> Result<int, IoError>"
 import: "use io::{write};"
 origin: "builtin"
-source: "https://github.com/ardax-corp/coil-lang/blob/84390e648401f25bdeb09aca3bf5e9e732e54487/compiler/src/builtin_docs/io.coil#L471"
+source: "https://github.com/ardax-corp/coil-lang/blob/bc203fe14fccbbbd86dbf6be2f0a143419bead07/compiler/src/builtin_docs/io.coil#L471"
 order: 13
 ---
 
@@ -25,7 +25,7 @@ everything is written. Writing to a closed stream returns
 | Name | Type |
 |------|------|
 | `s` | `Stream` |
-| `buf` | `Vec<byte>` |
+| `buf` | `readonly Vec<byte>` |
 
 ## Returns
 

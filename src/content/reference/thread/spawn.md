@@ -8,8 +8,8 @@ name: "spawn"
 signature: "fn spawn<A, B>(A -> B f, A arg) -> Result<Thread<B>, ThreadError>"
 import: "use thread::{spawn};"
 origin: "builtin"
-source: "https://github.com/ardax-corp/coil-lang/blob/84390e648401f25bdeb09aca3bf5e9e732e54487/compiler/src/builtin_docs/thread.coil#L277"
-order: 8
+source: "https://github.com/ardax-corp/coil-lang/blob/bc203fe14fccbbbd86dbf6be2f0a143419bead07/compiler/src/builtin_docs/thread.coil#L415"
+order: 11
 ---
 
 Runs `f(arg)` on another OS thread and returns a handle to it.

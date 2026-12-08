@@ -8,7 +8,7 @@ name: "Integral"
 signature: "trait Integral<T: Num + Shl + Shr + BitAnd + BitOr + BitXor + BitNot>"
 origin: "builtin"
 auto: true
-source: "https://github.com/ardax-corp/coil-lang/blob/84390e648401f25bdeb09aca3bf5e9e732e54487/compiler/src/builtin_docs/prelude/ops.coil#L448"
+source: "https://github.com/ardax-corp/coil-lang/blob/bc203fe14fccbbbd86dbf6be2f0a143419bead07/compiler/src/builtin_docs/prelude/ops.coil#L448"
 order: 14
 ---
 

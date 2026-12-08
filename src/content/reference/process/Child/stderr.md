@@ -9,7 +9,7 @@ parent: "Child"
 signature: "pub fn stderr() -> Option<Stream>"
 import: "use process::{Child};"
 origin: "embedded"
-source: "https://github.com/ardax-corp/coil-lang/blob/84390e648401f25bdeb09aca3bf5e9e732e54487/compiler/src/prelude/process.coil#L297"
+source: "https://github.com/ardax-corp/coil-lang/blob/bc203fe14fccbbbd86dbf6be2f0a143419bead07/compiler/src/prelude/process.coil#L323"
 order: 3
 ---
 

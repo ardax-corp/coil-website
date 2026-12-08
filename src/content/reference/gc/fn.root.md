@@ -8,7 +8,7 @@ name: "root"
 signature: "fn root<T>(T value) -> Root<T>"
 import: "use gc::{root};"
 origin: "builtin"
-source: "https://github.com/ardax-corp/coil-lang/blob/c4231aba4e3db4e3f3f9ece8f3d5de6d8aa0ec4a/compiler/src/builtin_docs/gc.coil#L57"
+source: "https://github.com/ardax-corp/coil-lang/blob/bc203fe14fccbbbd86dbf6be2f0a143419bead07/compiler/src/builtin_docs/gc.coil#L57"
 order: 2
 ---
 
@@ -42,3 +42,4 @@ assert!(match get(pin) { Option::Some(s) => s == "kept", Option::None => false }
 - [`upgrade`](/docs/reference/gc/upgrade): Returns the value while it is still alive, `None` once it was freed.
 - [`heap_bytes`](/docs/reference/gc/heap_bytes): Returns the size of the managed heap in bytes.
 - [`collect`](/docs/reference/gc/collect): Runs every pending `fn drop()` and the cycle collector now, and returns the number of bytes freed.
+- [`set_auto_collect`](/docs/reference/gc/set_auto_collect): Turns the cycle collector's automatic runs on this thread's heap on or off, and returns the setting it replaced.

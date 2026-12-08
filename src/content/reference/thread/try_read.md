@@ -8,8 +8,8 @@ name: "try_read"
 signature: "fn try_read<A, B>(RwLock<A> lock, A -> B f) -> Result<B, LockError>"
 import: "use thread::{try_read};"
 origin: "builtin"
-source: "https://github.com/ardax-corp/coil-lang/blob/84390e648401f25bdeb09aca3bf5e9e732e54487/compiler/src/builtin_docs/thread.coil#L701"
-order: 25
+source: "https://github.com/ardax-corp/coil-lang/blob/bc203fe14fccbbbd86dbf6be2f0a143419bead07/compiler/src/builtin_docs/thread.coil#L839"
+order: 28
 ---
 
 Like [`with_read`](/docs/reference/thread/with_read), but returns `Err(LockError::WouldBlock)` instead of waiting when a writer holds the lock.

@@ -8,7 +8,7 @@ name: "Root"
 signature: "class Root<T>"
 import: "use gc::{Root};"
 origin: "builtin"
-source: "https://github.com/ardax-corp/coil-lang/blob/c4231aba4e3db4e3f3f9ece8f3d5de6d8aa0ec4a/compiler/src/builtin_docs/gc.coil#L23"
+source: "https://github.com/ardax-corp/coil-lang/blob/bc203fe14fccbbbd86dbf6be2f0a143419bead07/compiler/src/builtin_docs/gc.coil#L23"
 order: 0
 ---
 
