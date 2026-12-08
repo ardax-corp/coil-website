@@ -9,7 +9,7 @@ parent: "Result"
 signature: "pub fn map_err<F>(E -> F f) -> Result<T, F>"
 origin: "builtin"
 auto: true
-source: "https://github.com/ardax-corp/coil-lang/blob/84390e648401f25bdeb09aca3bf5e9e732e54487/compiler/src/prelude/core.coil#L181"
+source: "https://github.com/ardax-corp/coil-lang/blob/bc203fe14fccbbbd86dbf6be2f0a143419bead07/compiler/src/prelude/core.coil#L184"
 order: 7
 ---
 

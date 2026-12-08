@@ -7,7 +7,7 @@ kind: "module"
 name: "gc"
 origin: "builtin"
 auto: false
-order: 11
+order: 13
 ---
 
 Coil's heap is garbage collected; most programs never touch this module. Use
@@ -47,3 +47,4 @@ use gc::{Root, Weak};
 | [`upgrade`](/docs/reference/gc/upgrade) | Returns the value while it is still alive, `None` once it was freed. |
 | [`heap_bytes`](/docs/reference/gc/heap_bytes) | Returns the size of the managed heap in bytes. |
 | [`collect`](/docs/reference/gc/collect) | Runs every pending `fn drop()` and the cycle collector now, and returns the number of bytes freed. |
+| [`set_auto_collect`](/docs/reference/gc/set_auto_collect) | Turns the cycle collector's automatic runs on this thread's heap on or off, and returns the setting it replaced. |

@@ -8,7 +8,7 @@ name: "rw_try_read"
 signature: "fn rw_try_read<T>(RwLock<T> lock) -> bool"
 origin: "builtin"
 auto: true
-source: "https://github.com/ardax-corp/coil-lang/blob/84390e648401f25bdeb09aca3bf5e9e732e54487/compiler/src/builtin_docs/prelude/thread.coil#L93"
+source: "https://github.com/ardax-corp/coil-lang/blob/bc203fe14fccbbbd86dbf6be2f0a143419bead07/compiler/src/builtin_docs/prelude/thread.coil#L93"
 order: 6
 ---
 

@@ -8,7 +8,7 @@ name: "Param"
 signature: "class Param"
 import: "use macro::{Param};"
 origin: "embedded"
-source: "https://github.com/ardax-corp/coil-lang/blob/84390e648401f25bdeb09aca3bf5e9e732e54487/compiler/src/prelude/macro.coil#L470"
+source: "https://github.com/ardax-corp/coil-lang/blob/bc203fe14fccbbbd86dbf6be2f0a143419bead07/compiler/src/prelude/macro.coil#L470"
 order: 9
 ---
 

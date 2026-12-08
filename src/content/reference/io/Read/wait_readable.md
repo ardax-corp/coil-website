@@ -9,7 +9,7 @@ parent: "Read"
 signature: "fn wait_readable(S s) -> Result<unit, IoError>"
 import: "use io::{Read};"
 origin: "builtin"
-source: "https://github.com/ardax-corp/coil-lang/blob/84390e648401f25bdeb09aca3bf5e9e732e54487/compiler/src/builtin_docs/io.coil#L165"
+source: "https://github.com/ardax-corp/coil-lang/blob/bc203fe14fccbbbd86dbf6be2f0a143419bead07/compiler/src/builtin_docs/io.coil#L165"
 order: 1
 ---
 

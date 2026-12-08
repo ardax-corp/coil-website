@@ -8,7 +8,7 @@ name: "heap_bytes"
 signature: "fn heap_bytes() -> int"
 import: "use gc::{heap_bytes};"
 origin: "builtin"
-source: "https://github.com/ardax-corp/coil-lang/blob/c4231aba4e3db4e3f3f9ece8f3d5de6d8aa0ec4a/compiler/src/builtin_docs/gc.coil#L159"
+source: "https://github.com/ardax-corp/coil-lang/blob/bc203fe14fccbbbd86dbf6be2f0a143419bead07/compiler/src/builtin_docs/gc.coil#L159"
 order: 7
 ---
 
@@ -38,3 +38,4 @@ assert!(heap_bytes() > 0 && v.len() == 3);
 - [`weak`](/docs/reference/gc/fn.weak): Makes a handle to `value` that does not keep it alive.
 - [`upgrade`](/docs/reference/gc/upgrade): Returns the value while it is still alive, `None` once it was freed.
 - [`collect`](/docs/reference/gc/collect): Runs every pending `fn drop()` and the cycle collector now, and returns the number of bytes freed.
+- [`set_auto_collect`](/docs/reference/gc/set_auto_collect): Turns the cycle collector's automatic runs on this thread's heap on or off, and returns the setting it replaced.

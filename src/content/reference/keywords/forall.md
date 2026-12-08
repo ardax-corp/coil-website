@@ -7,8 +7,8 @@ kind: "keyword"
 name: "forall"
 origin: "builtin"
 auto: true
-source: "https://github.com/ardax-corp/coil-lang/blob/84390e648401f25bdeb09aca3bf5e9e732e54487/compiler/src/builtin_docs/keywords.md#L1169"
-order: 50
+source: "https://github.com/ardax-corp/coil-lang/blob/bc203fe14fccbbbd86dbf6be2f0a143419bead07/compiler/src/builtin_docs/keywords.md#L1135"
+order: 49
 ---
 
 Writes a polymorphic (higher-rank) function type: `forall T. T -> T`.

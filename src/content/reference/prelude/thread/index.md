@@ -28,3 +28,16 @@ Built into the compiler.
 | [`rw_release_write`](/docs/reference/prelude/thread/rw_release_write) | Ends the exclusive hold on `lock`. |
 | [`rw_load`](/docs/reference/prelude/thread/rw_load) | A copy of `lock`'s value, read while the caller holds `lock`. |
 | [`rw_store`](/docs/reference/prelude/thread/rw_store) | Makes `value` `lock`'s value, while the caller holds it exclusive. |
+| [`freeze`](/docs/reference/prelude/thread/freeze) | `value`, moved to the process-wide frozen arena so every thread can read it without a copy. |
+| [`atomic_new`](/docs/reference/prelude/thread/atomic_new) | A new atomic cell holding `value`. |
+| [`atomic_load`](/docs/reference/prelude/thread/atomic_load) | The value of the atomic `cell`. |
+| [`atomic_store`](/docs/reference/prelude/thread/atomic_store) | Makes `value` the value of the atomic `cell`. |
+| [`atomic_add`](/docs/reference/prelude/thread/atomic_add) | Adds `delta` to the atomic `cell` and returns the value before. |
+| [`atomic_swap`](/docs/reference/prelude/thread/atomic_swap) | Makes `value` the value of the atomic `cell` and returns the value before. |
+| [`atomic_cas`](/docs/reference/prelude/thread/atomic_cas) | Stores `new` in the atomic `cell` if it holds `expected`; returns the value it held. |
+| [`buffer_new`](/docs/reference/prelude/thread/buffer_new) | New cells for `n` zero elements of element kind `kind`. |
+| [`buffer_get`](/docs/reference/prelude/thread/buffer_get) | Element `i` of the buffer `cells`. |
+| [`buffer_set`](/docs/reference/prelude/thread/buffer_set) | Stores `value` at element `i` of the buffer `cells`. |
+| [`buffer_fill`](/docs/reference/prelude/thread/buffer_fill) | Stores `value` in the first `n` elements of the buffer `cells`. |
+| [`buffer_to_vec`](/docs/reference/prelude/thread/buffer_to_vec) | A new [`Vec`](/docs/reference/prelude/Vec) of the first `n` elements of the buffer `cells`. |
+| [`buffer_copy_from`](/docs/reference/prelude/thread/buffer_copy_from) | Stores `src`'s elements in the buffer `cells` from element `offset` on. |
