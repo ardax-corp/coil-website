@@ -143,6 +143,39 @@ as the public method that called them puts it right. Static methods and
 `drop` are not checked. A failed check names the method, or
 `new Account` for construction.
 
+A `readonly class` can't change after `new`, so its invariant only needs
+checking once. It is checked after every `new`, in any module, at every
+[checking level](#checking-levels) except `off`, so it also holds in the
+default `-O2` build:
+
+```coil
+readonly class Window
+    invariant self.size >= 0
+{
+    size: int,
+}
+```
+
+## Contracts the optimizer uses
+
+The compiler only relies on a clause it checks or proves, never on one it
+merely trusts. A clause that holds is a fact it can build on:
+
+- **Readonly class invariants.** A field that a readonly class's invariant
+  bounds below by zero (`self.size >= 0`) is known to be non-negative, so a
+  range check like `i < 0 || i >= self.size` becomes a single compare.
+  `SharedBuffer` declares one, so `b.get(i)` checks its index with one
+  compare.
+- **`ensures result >= 0`.** When that clause is checked (`--contracts all`)
+  or proved by `coil verify`, a local set from the call
+  (`let n = count(v);`) is known to be non-negative until it is assigned
+  again, and the same single compare applies.
+- **Loop bounds.** Inside `for i in 0..b.len()`, `b.get(i)` needs no range
+  check at all: the loop test already rules out every index it would
+  reject.
+
+`--contracts off` turns off the checks and the first two facts together.
+
 ## Trait methods
 
 A trait method's clauses hold for every implementation of it:
@@ -188,7 +221,7 @@ error. A failed trait clause is reported at the impl method.
 | Level | Checks | Default for |
 |-------|--------|-------------|
 | `all` | every clause | `coil test`, `-O0`, `-O1`, `-Og` |
-| `requires` | `requires` only | `-O2` and above (the default build) |
+| `requires` | `requires` and readonly class invariants | `-O2` and above (the default build) |
 | `off` | nothing | |
 
 `requires` stays on in optimised builds because it is a cheap check at a
