@@ -299,10 +299,12 @@ value in place with no lock:
 - `Atomic` is one `int` every thread sees: `load`, `store`, `add` (which
   returns the value before), `swap` and `compare_exchange`. Each update is
   one indivisible step, so no count is lost.
-- `SharedBuffer<T>` is a fixed number of `int`, `float` or `byte` elements:
-  `get`, `set`, `fill`, `to_vec` and `copy_from`. Each read and write of an
-  element is whole, but threads writing the same element race: give each
-  thread its own elements, and read the results after `join`.
+- `SharedBuffer<T>` is a fixed number of `int`, `float`, `float32` or `byte`
+  elements: `get`, `set`, `fill`, `to_vec` and `copy_from`. A `float32` takes
+  four bytes and a `byte` one, so audio or vertex data shares at its own
+  size. Each read and write of an element is whole, but threads writing the
+  same element race: give each thread its own elements, and read the results
+  after `join`.
 
 Both handles cross `spawn` and channels as one word, and every thread works
 on the same cells. Together they make a small job system: workers take the
