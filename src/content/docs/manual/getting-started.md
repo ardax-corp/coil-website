@@ -29,9 +29,10 @@ musl Linux and Windows), tagged releases, updating and uninstalling.
 ### From the release binaries
 
 Set `TRIPLE` to your platform: `x86_64-unknown-linux-gnu`,
-`aarch64-unknown-linux-gnu`, `x86_64-unknown-linux-musl` (Alpine) or
-`aarch64-apple-darwin`. On macOS on Intel or Windows, follow the matching
-section of [Installing spool](/packages/spool/install#platforms) instead.
+`aarch64-unknown-linux-gnu`, `x86_64-unknown-linux-musl` (Alpine),
+`aarch64-apple-darwin` or `x86_64-apple-darwin` (Intel Macs). On Windows,
+follow the [Windows](/packages/spool/install#windows) section of Installing
+spool instead.
 
 **1. spool.** Download it from the
 [spool edge release](https://github.com/ardax-corp/spool/releases/tag/edge),
