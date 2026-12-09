@@ -8,7 +8,7 @@ name: "from_number"
 signature: "fn from_number(int n) -> Signal"
 import: "use signal::{from_number};"
 origin: "embedded"
-source: "https://github.com/ardax-corp/coil-lang/blob/bc203fe14fccbbbd86dbf6be2f0a143419bead07/compiler/src/prelude/signal.coil#L61"
+source: "https://github.com/ardax-corp/coil-lang/blob/556df92a915bd58d39fe7e4a93775bb352214252/compiler/src/prelude/signal.coil#L72"
 order: 4
 ---
 
@@ -27,4 +27,7 @@ The signal this platform numbers `n`: a named variant when there is one, otherwi
 ## See also
 
 - [`on`](/docs/reference/signal/on): Run `handler` each time `sig` arrives, until `Handler::remove`.
+- [`on_each`](/docs/reference/signal/on_each): Run `handler` for each of `sigs`, as `on` does for one: the handlers, in the order of `sigs`.
+- [`ignore`](/docs/reference/signal/ignore): Remove every handler of `sig`, then let the OS discard it: the program goes on as if it never came.
+- [`reset`](/docs/reference/signal/reset): Remove every handler of `sig` and give it its default action back (for `Interrupt` and `Terminate`, ending the program at once).
 - [`stopping`](/docs/reference/signal/stopping): Whether a handler stopped the program and it is unwinding: a long computation may check it to end early.

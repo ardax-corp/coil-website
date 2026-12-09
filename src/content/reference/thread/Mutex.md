@@ -8,7 +8,7 @@ name: "Mutex"
 signature: "class Mutex<T>"
 import: "use thread::{Mutex};"
 origin: "builtin"
-source: "https://github.com/ardax-corp/coil-lang/blob/bc203fe14fccbbbd86dbf6be2f0a143419bead07/compiler/src/builtin_docs/thread.coil#L109"
+source: "https://github.com/ardax-corp/coil-lang/blob/556df92a915bd58d39fe7e4a93775bb352214252/compiler/src/builtin_docs/thread.coil#L109"
 order: 3
 ---
 

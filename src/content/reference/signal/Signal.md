@@ -8,7 +8,7 @@ name: "Signal"
 signature: "enum Signal"
 import: "use signal::{Signal};"
 origin: "embedded"
-source: "https://github.com/ardax-corp/coil-lang/blob/bc203fe14fccbbbd86dbf6be2f0a143419bead07/compiler/src/prelude/signal.coil#L11"
+source: "https://github.com/ardax-corp/coil-lang/blob/556df92a915bd58d39fe7e4a93775bb352214252/compiler/src/prelude/signal.coil#L11"
 order: 0
 ---
 
@@ -69,6 +69,7 @@ Any other signal, by this platform's number.
 | Name | Description |
 |------|-------------|
 | [`number`](/docs/reference/signal/Signal/number) | This platform's number for the signal (`2` for [`Interrupt`](/docs/reference/signal/Signal#variant-interrupt)), or `-1` when it has no such signal. |
+| [`exit_code`](/docs/reference/signal/Signal/exit_code) | The exit status a shell reports for a process this signal ended: `128 + number()` (`130` for [`Interrupt`](/docs/reference/signal/Signal#variant-interrupt)), or `-1` when this platform has no such signal. |
 
 ## See also
 

@@ -8,7 +8,7 @@ name: "map_put"
 signature: "fn map_put<M, K, V>(M m, int h, K k, V v, int mode, int vmode, int replace) -> int"
 import: "use key_index::{map_put};"
 origin: "builtin"
-source: "https://github.com/ardax-corp/coil-lang/blob/bc203fe14fccbbbd86dbf6be2f0a143419bead07/compiler/src/builtin_docs/key_index.coil#L79"
+source: "https://github.com/ardax-corp/coil-lang/blob/556df92a915bd58d39fe7e4a93775bb352214252/compiler/src/builtin_docs/key_index.coil#L79"
 order: 12
 ---
 

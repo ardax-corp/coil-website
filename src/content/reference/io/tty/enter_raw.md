@@ -8,7 +8,7 @@ name: "enter_raw"
 signature: "fn enter_raw(Stream s, bool keep_signals, bool keep_output) -> Result<(), TtyError>"
 import: "use io::tty::{enter_raw};"
 origin: "builtin"
-source: "https://github.com/ardax-corp/coil-lang/blob/bc203fe14fccbbbd86dbf6be2f0a143419bead07/compiler/src/builtin_docs/io/tty.coil#L96"
+source: "https://github.com/ardax-corp/coil-lang/blob/556df92a915bd58d39fe7e4a93775bb352214252/compiler/src/builtin_docs/io/tty.coil#L96"
 order: 3
 ---
 

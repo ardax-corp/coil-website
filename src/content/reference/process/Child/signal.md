@@ -1,19 +1,19 @@
 ---
 slug: "process/Child/signal"
 title: "Child::signal"
-description: "Sends POSIX signal sig (15 is SIGTERM, 2 SIGINT) to the child. On Windows only 15 and 9 (end it, as kill) and 2 and 3 (Ctrl+Break, as interrupt) are known."
+description: "Sends sig to the child (Signal::Other(n) for any other number). On Windows only Terminate and Other(9) (end it, as kill) and Interrupt and Quit (Ctrl+Break, as interrupt) are known."
 module: "process"
 kind: "method"
 name: "signal"
 parent: "Child"
-signature: "pub fn signal(int sig) -> Result<unit, ProcessError>"
+signature: "pub fn signal(Signal sig) -> Result<unit, ProcessError>"
 import: "use process::{Child};"
 origin: "embedded"
-source: "https://github.com/ardax-corp/coil-lang/blob/bc203fe14fccbbbd86dbf6be2f0a143419bead07/compiler/src/prelude/process.coil#L417"
+source: "https://github.com/ardax-corp/coil-lang/blob/556df92a915bd58d39fe7e4a93775bb352214252/compiler/src/prelude/process.coil#L418"
 order: 10
 ---
 
-Sends POSIX signal `sig` (15 is `SIGTERM`, 2 `SIGINT`) to the child. On Windows only 15 and 9 (end it, as [`kill`](/docs/reference/process/Child/kill)) and 2 and 3 (Ctrl+Break, as [`interrupt`](/docs/reference/process/Child/interrupt)) are known.
+Sends `sig` to the child (`Signal::Other(n)` for any other number). On Windows only `Terminate` and `Other(9)` (end it, as [`kill`](/docs/reference/process/Child/kill)) and `Interrupt` and `Quit` (Ctrl+Break, as [`interrupt`](/docs/reference/process/Child/interrupt)) are known.
 
 Called on a `Child` value as `value.signal(…)`.
 
@@ -21,7 +21,7 @@ Called on a `Child` value as `value.signal(…)`.
 
 | Name | Type |
 |------|------|
-| `sig` | `int` |
+| `sig` | `Signal` |
 
 ## Returns
 
@@ -30,7 +30,7 @@ Called on a `Child` value as `value.signal(…)`.
 ## Errors
 
 `Err(ProcessError::Io(IoError::InvalidInput))` for a child that was
-already waited for and for an unknown signal.
+already waited for and for a signal this platform does not have.
 
 ## See also
 

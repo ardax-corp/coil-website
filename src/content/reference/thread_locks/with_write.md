@@ -8,7 +8,7 @@ name: "with_write"
 signature: "fn with_write<T, R>(RwLock<T> lock, T -> (T, R) f) -> Result<R, LockError>"
 import: "use thread_locks::{with_write};"
 origin: "embedded"
-source: "https://github.com/ardax-corp/coil-lang/blob/bc203fe14fccbbbd86dbf6be2f0a143419bead07/compiler/src/prelude/thread_locks.coil#L240"
+source: "https://github.com/ardax-corp/coil-lang/blob/556df92a915bd58d39fe7e4a93775bb352214252/compiler/src/prelude/thread_locks.coil#L240"
 order: 8
 ---
 

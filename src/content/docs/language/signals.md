@@ -81,6 +81,28 @@ order they were registered. `signal::on` returns a `Handler`, and
 `Handler::remove` unregisters it. Once the last handler for a signal is
 removed, the signal behaves as it did before.
 
+`signal::on_each` registers one handler for several signals and returns a
+`Handler` for each:
+
+```coil no_run
+use signal::{Signal, Action};
+
+fn main() {
+    let _ = signal::on_each([Signal::Interrupt, Signal::Terminate], fn (Signal s) => Action::Exit(0));
+}
+```
+
+## Ignoring a signal, and the default back
+
+`signal::ignore(sig)` removes every handler of `sig` and has the OS discard
+it, so the program goes on as if it never came. `signal::reset(sig)`
+removes the handlers and gives the signal its default action back: for
+`Interrupt` and `Terminate` that ends the program at once, with no
+`defer`s run. Both fail with the same `SignalError`s as `signal::on`.
+
+On Unix, ignoring `Signal::Child` also means ended children are not kept
+for `Child::wait`: do not ignore it in a program that waits for children.
+
 ## Which signals
 
 `Signal` names the common ones: `Interrupt` (Ctrl+C), `Terminate`
@@ -88,6 +110,8 @@ removed, the signal behaves as it did before.
 `User1`, `User2`, `WindowChange`, `Child`, `Pipe`, `Alarm` and `Continue`.
 `Signal::Other(n)` is any other signal by its number on this platform, and
 `Signal::number()` and `signal::from_number(n)` convert both ways.
+`Signal::exit_code()` is the status a shell reports for a process the
+signal ended (`130` for `Interrupt`).
 
 `signal::on` fails with:
 
@@ -113,7 +137,8 @@ helps in three ways:
   every tied child that still runs gets `SIGTERM` (on Windows it is ended).
 - `Command::process_group(true)` starts the child in a process group of its
   own, so a terminal's Ctrl+C reaches only the parent, which can then stop
-  the child itself with `Child::interrupt` or `Child::terminate`.
+  the child itself with `Child::interrupt` or `Child::terminate`, or send
+  any other signal with `Child::signal(Signal::Hangup)`.
 
 ```coil no_run
 use process::Command;
@@ -137,8 +162,6 @@ nothing in the process runs any more.
 - Code in the MIR interpreter (`coil debug`, compile-time code) does not
   notice a stop.
 - A blocking read from the Windows console does not wake for a stop.
-- There is no `ignore` or `reset` yet; a handler that returns
-  `Action::Continue` ignores a signal.
 - The compiler's warning that a `defer` after an endless loop never runs
   (E0123) is wrong in a program with a handler.
 
