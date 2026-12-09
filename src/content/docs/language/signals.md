@@ -75,6 +75,8 @@ signal interrupted. It may allocate, print, take locks and send on
 channels. Like a `thread::spawn` body, it sees copies of what it captures
 and of the module's `let` values as they were when it was registered, so
 share state through a channel, an `Atomic` or a `Shared` value, as above.
+What it captures must be `Send`, as for a spawned thread: capturing a value
+that is not is a compile error (E0119).
 
 More than one handler may be registered for a signal; they run in the
 order they were registered. `signal::on` returns a `Handler`, and
@@ -159,10 +161,11 @@ nothing in the process runs any more.
 
 ## Limits
 
-- Code in the MIR interpreter (`coil debug`, compile-time code) does not
-  notice a stop.
-- A blocking read from the Windows console does not wake for a stop.
-- The compiler's warning that a `defer` after an endless loop never runs
-  (E0123) is wrong in a program with a handler.
+- A call into C (an `extern` function) is not interrupted: the stop
+  reaches the program when the call returns.
+
+The compiler's warning that a `defer` before an endless loop never runs
+(E0123) is not given in a program that registers a handler, since a stop
+ends the loop and runs the `defer`.
 
 The `signal` and `process` reference pages list every function.
