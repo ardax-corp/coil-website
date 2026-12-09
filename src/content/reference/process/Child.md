@@ -8,7 +8,7 @@ name: "Child"
 signature: "class Child"
 import: "use process::{Child};"
 origin: "embedded"
-source: "https://github.com/ardax-corp/coil-lang/blob/bc203fe14fccbbbd86dbf6be2f0a143419bead07/compiler/src/prelude/process.coil#L70"
+source: "https://github.com/ardax-corp/coil-lang/blob/556df92a915bd58d39fe7e4a93775bb352214252/compiler/src/prelude/process.coil#L71"
 order: 3
 ---
 
@@ -32,7 +32,7 @@ so it does not linger as a zombie once it ends.
 | [`kill`](/docs/reference/process/Child/kill) | Ends the child at once (`SIGKILL`; `TerminateProcess` on Windows). |
 | [`terminate`](/docs/reference/process/Child/terminate) | Asks the child to end: `SIGTERM` on Unix, which it may handle to clean up first; on Windows it ends at once, as [`kill`](/docs/reference/process/Child/kill). |
 | [`interrupt`](/docs/reference/process/Child/interrupt) | Interrupts the child as Ctrl+C would: `SIGINT` on Unix; on Windows a Ctrl+Break event, which reaches only a child started with `Command::process_group(true)`. |
-| [`signal`](/docs/reference/process/Child/signal) | Sends POSIX signal `sig` (15 is `SIGTERM`, 2 `SIGINT`) to the child. |
+| [`signal`](/docs/reference/process/Child/signal) | Sends `sig` to the child (`Signal::Other(n)` for any other number). |
 
 ## See also
 

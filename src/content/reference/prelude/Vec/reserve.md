@@ -9,7 +9,7 @@ parent: "Vec"
 signature: "pub fn reserve(int n)"
 origin: "builtin"
 auto: true
-source: "https://github.com/ardax-corp/coil-lang/blob/bc203fe14fccbbbd86dbf6be2f0a143419bead07/compiler/src/builtin_docs/prelude.coil#L240"
+source: "https://github.com/ardax-corp/coil-lang/blob/556df92a915bd58d39fe7e4a93775bb352214252/compiler/src/builtin_docs/prelude.coil#L240"
 order: 8
 ---
 

@@ -9,7 +9,7 @@ parent: "Length"
 signature: "fn len(T value) -> int"
 origin: "builtin"
 auto: true
-source: "https://github.com/ardax-corp/coil-lang/blob/bc203fe14fccbbbd86dbf6be2f0a143419bead07/compiler/src/builtin_docs/prelude/ops.coil#L698"
+source: "https://github.com/ardax-corp/coil-lang/blob/556df92a915bd58d39fe7e4a93775bb352214252/compiler/src/builtin_docs/prelude/ops.coil#L698"
 order: 0
 ---
 

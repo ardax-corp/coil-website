@@ -9,7 +9,7 @@ parent: "Signal"
 signature: "pub fn number() -> int"
 import: "use signal::{Signal};"
 origin: "embedded"
-source: "https://github.com/ardax-corp/coil-lang/blob/bc203fe14fccbbbd86dbf6be2f0a143419bead07/compiler/src/prelude/signal.coil#L41"
+source: "https://github.com/ardax-corp/coil-lang/blob/556df92a915bd58d39fe7e4a93775bb352214252/compiler/src/prelude/signal.coil#L41"
 order: 0
 ---
 
@@ -24,3 +24,4 @@ Called on a `Signal` value as `value.number(…)`.
 ## See also
 
 - [`signal::Signal`](/docs/reference/signal/Signal)
+- [`Signal::exit_code`](/docs/reference/signal/Signal/exit_code): The exit status a shell reports for a process this signal ended: `128 + number()` (`130` for `Interrupt`), or `-1` when this platform has no such signal.

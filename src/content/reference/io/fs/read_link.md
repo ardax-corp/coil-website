@@ -8,7 +8,7 @@ name: "read_link"
 signature: "fn read_link(string path) -> Result<string, IoError>"
 import: "use io::fs::{read_link};"
 origin: "builtin"
-source: "https://github.com/ardax-corp/coil-lang/blob/bc203fe14fccbbbd86dbf6be2f0a143419bead07/compiler/src/builtin_docs/io/fs.coil#L256"
+source: "https://github.com/ardax-corp/coil-lang/blob/556df92a915bd58d39fe7e4a93775bb352214252/compiler/src/builtin_docs/io/fs.coil#L256"
 order: 9
 ---
 

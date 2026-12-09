@@ -8,7 +8,7 @@ name: "timeout"
 signature: "fn timeout<T>(int ms, unit -> T body) -> Result<T, TaskError>"
 import: "use task::{timeout};"
 origin: "embedded"
-source: "https://github.com/ardax-corp/coil-lang/blob/bc203fe14fccbbbd86dbf6be2f0a143419bead07/compiler/src/prelude/task.coil#L224"
+source: "https://github.com/ardax-corp/coil-lang/blob/556df92a915bd58d39fe7e4a93775bb352214252/compiler/src/prelude/task.coil#L224"
 order: 7
 ---
 

@@ -8,7 +8,7 @@ name: "set_nodelay"
 signature: "fn set_nodelay(Stream s, bool enabled) -> Result<unit, IoError>"
 import: "use io::net::tcp::{set_nodelay};"
 origin: "builtin"
-source: "https://github.com/ardax-corp/coil-lang/blob/bc203fe14fccbbbd86dbf6be2f0a143419bead07/compiler/src/builtin_docs/io/net/tcp.coil#L231"
+source: "https://github.com/ardax-corp/coil-lang/blob/556df92a915bd58d39fe7e4a93775bb352214252/compiler/src/builtin_docs/io/net/tcp.coil#L231"
 order: 6
 ---
 
