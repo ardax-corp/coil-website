@@ -49,10 +49,11 @@ that does not match.
 | Linux ARM64, glibc | `spool-aarch64-unknown-linux-gnu.tar.gz` | `coil-aarch64-unknown-linux-gnu.tar.gz` | yes |
 | Linux x86-64, musl (Alpine) | `spool-x86_64-unknown-linux-musl.tar.gz` | `coil-x86_64-unknown-linux-musl.tar.gz` | yes |
 | macOS, Apple silicon | `spool-aarch64-apple-darwin.tar.gz` | `coil-aarch64-apple-darwin.tar.gz` | yes |
-| macOS, Intel | none | none | build [from source](#from-source) |
-| Windows x86-64 | none, use [WSL](#windows) | `coil-x86_64-pc-windows-gnu.zip` | no |
+| macOS, Intel | `spool-x86_64-apple-darwin.tar.gz` | `coil-x86_64-apple-darwin.tar.gz` | yes |
+| Windows x86-64 | `spool-x86_64-pc-windows-gnu.tar.gz` | `coil-x86_64-pc-windows-gnu.tar.gz` (also as `.zip`) | yes, from [Git Bash or MSYS2](#windows) |
 
-Each spool archive holds the `spool` executable. Each coil archive holds one directory,
+Each spool archive holds the `spool` executable (`spool.exe` on Windows); the
+release also carries it bare, as `spool-<triple>` (`spool-<triple>.exe`). Each coil archive holds one directory,
 `coil-<triple>/`, with `coil` and its helpers.
 
 Not sure which Linux you have? `ldd --version 2>&1 | head -n 1` mentions
@@ -66,7 +67,7 @@ dependencies with it).
 **1. Download and check spool.** Set `TRIPLE` to your row of the table:
 
 ```bash
-TRIPLE=x86_64-unknown-linux-gnu   # or aarch64-unknown-linux-gnu, x86_64-unknown-linux-musl, aarch64-apple-darwin
+TRIPLE=x86_64-unknown-linux-gnu   # or aarch64-unknown-linux-gnu, x86_64-unknown-linux-musl, aarch64-apple-darwin, x86_64-apple-darwin
 BASE=https://github.com/ardax-corp/spool/releases/download/edge
 cd "$(mktemp -d)"
 curl -fLO "$BASE/spool-$TRIPLE.tar.gz" -O "$BASE/SHA256SUMS"
@@ -109,13 +110,22 @@ complete, so a failed download leaves your previous install working.
 
 ## Windows
 
-spool does not run natively on Windows yet: it drives `git` and other tools
-through a POSIX `sh`. Use [WSL](https://learn.microsoft.com/windows/wsl/install)
-and follow the [Linux](#linux-and-macos) steps inside it; that
-gives you the full toolchain.
+spool runs on Windows from a POSIX shell: it drives `git` and other tools
+through `sh`. Use [Git for Windows](https://gitforwindows.org/)' Git Bash or an
+[MSYS2](https://www.msys2.org/) shell, and follow the
+[Linux and macOS](#linux-and-macos) steps there with
+`TRIPLE=x86_64-pc-windows-gnu`. Use `sha256sum -c -` as on Linux, and run
+`~/.local/bin/spool.exe setup --channel edge`: `spool setup` sees the
+Windows shell (`uname -s` says `MINGW64_NT-…`, `MSYS_NT-…` or `CYGWIN_NT-…`),
+installs `coil-x86_64-pc-windows-gnu.tar.gz` into `~/.coil/bin`, and checks it
+against the release's `SHA256SUMS`.
 
-The coil toolkit itself does have a Windows build,
-`coil-x86_64-pc-windows-gnu.zip`, if you want plain `coil` without spool. In
+Native builds (`spool build`, `coil package`) link with a MinGW-w64 `gcc`:
+in MSYS2, `pacman -S mingw-w64-ucrt-x86_64-toolchain mingw-w64-ucrt-x86_64-lld`
+and build from the UCRT64 shell. [WSL](https://learn.microsoft.com/windows/wsl/install)
+with the Linux steps inside it works too.
+
+For plain `coil` without spool, use the toolkit's `.zip`. In
 PowerShell:
 
 ```powershell
@@ -145,7 +155,7 @@ under the `.zip` name.
 
 ## From source
 
-On a platform without a prebuilt spool (macOS on Intel, other Unix systems),
+On a platform without a prebuilt spool (other Unix systems, or to build from a checkout),
 build it with spool's bootstrap script. It needs `git`, `sh` and `curl`:
 
 ```bash

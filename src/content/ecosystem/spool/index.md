@@ -39,12 +39,13 @@ stable release. It currently has:
 | Linux ARM64 (glibc) | `spool-aarch64-unknown-linux-gnu.tar.gz` |
 | Linux x86-64 (musl) | `spool-x86_64-unknown-linux-musl.tar.gz` |
 | macOS, Apple silicon | `spool-aarch64-apple-darwin.tar.gz` |
+| macOS, Intel | `spool-x86_64-apple-darwin.tar.gz` |
+| Windows x86-64 (Git Bash or MSYS2) | `spool-x86_64-pc-windows-gnu.tar.gz` |
 
 plus a `SHA256SUMS` file. A pushed `v*` tag publishes the same archives in a
-release of its own. There is no build for macOS on Intel or for Windows
-(spool needs a POSIX `sh`; use WSL); on those, use `bootstrap.sh` below
-where the platform is supported. Each archive holds a single `spool`
-executable.
+release of its own. Each archive holds a single `spool` executable
+(`spool.exe` on Windows, which runs from a POSIX shell: see
+[Windows](/packages/spool/install#windows)).
 
 **1. spool.** Download, verify and install it (set `TRIPLE` to your row
 above):
