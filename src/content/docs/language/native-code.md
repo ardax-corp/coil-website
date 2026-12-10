@@ -166,11 +166,15 @@ coil package --root ~/coil-stdlib/src --target wasm32-wasip1 app.coil   # writes
 wasmtime --dir . app.wasm first-arg second-arg
 ```
 
-There is no machine code inside: the module is the
-[MIR interpreter](#the-mir-interpreter) with your program, so it runs much
-slower than a native executable. Output, panics, exit status and permissions
-work as they do natively (grants are fixed when you package, as for any
-packaged program). It needs `coil-embed.wasm`, the WebAssembly runner, in
+Your program's functions are compiled to WebAssembly code inside the module,
+next to the [MIR interpreter](#the-mir-interpreter), which runs the few
+functions the WebAssembly compiler does not take yet. That is several times
+faster than interpreting the whole program (`fib(35)` takes about 0.14s
+under Node instead of 2.6s), though still slower than a native executable.
+`--no-aot`, or `COIL_WASM_CODEGEN=0` while packaging, leaves the program to
+the interpreter alone. Output, panics, exit status and permissions work as
+they do natively (grants are fixed when you package, as for any packaged
+program). It needs `coil-embed.wasm`, the WebAssembly runner, in
 `targets/wasm32-wasip1/` beside `coil` (or `~/.coil/targets/wasm32-wasip1/`);
 releases publish it as `coil-embed-wasm32-wasip1.wasm`, and `--runner PATH`
 names another copy.
@@ -194,8 +198,10 @@ than native code. It runs:
 - compile-time code and macros, while compiling. A `const` computed then is
   stored in the program and restored at start;
 - `coil debug`;
-- WebAssembly builds, such as the [playground](/playground) and programs
-  packaged with [`--target wasm32-wasip1`](#webassembly);
+- in WebAssembly builds, such as the [playground](/playground) and programs
+  packaged with [`--target wasm32-wasip1`](#webassembly), the functions their
+  compiled WebAssembly code does not cover, and every function under a WASI
+  host that cannot load compiled code;
 - `coil mutate`, which counts steps to stop a change that makes a test run
   forever;
 - `--cow-report`, on `coil <file.coil>` and `coil run`;
