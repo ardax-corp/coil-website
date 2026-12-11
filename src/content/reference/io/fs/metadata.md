@@ -8,7 +8,7 @@ name: "metadata"
 signature: "fn metadata(string path) -> Result<Metadata, IoError>"
 import: "use io::fs::{metadata};"
 origin: "builtin"
-source: "https://github.com/ardax-corp/coil-lang/blob/556df92a915bd58d39fe7e4a93775bb352214252/compiler/src/builtin_docs/io/fs.coil#L232"
+source: "https://github.com/ardax-corp/coil-lang/blob/9b3e6afee4e9d2b47b7ffc2bf8db5d105b967abe/compiler/src/builtin_docs/io/fs.coil#L232"
 order: 8
 ---
 

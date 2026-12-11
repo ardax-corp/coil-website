@@ -10,7 +10,7 @@ parent: "JsonValue"
 signature: "pub fn is_float() -> bool"
 import: "use json::{JsonValue};"
 origin: "package"
-source: "https://github.com/ardax-corp/coil-json/blob/7656cabca9b22bca27c2968e9781a6eb6b45132a/src/json.coil#L346"
+source: "https://github.com/ardax-corp/coil-json/blob/69be575a87881375d5d3bcdd0cf9c02a19e454fc/src/json.coil#L204"
 order: 8
 ---
 

@@ -9,7 +9,7 @@ name: "color_level_from_env"
 signature: "fn color_level_from_env(bool tty) -> ColorLevel"
 import: "use cli::color::{color_level_from_env};"
 origin: "package"
-source: "https://github.com/ardax-corp/coil-cli/blob/05669fce32782c1a5cb55fb2ecff2e1215cd0bfc/src/cli/color.coil#L93"
+source: "https://github.com/ardax-corp/coil-cli/blob/5755dcbef3011e222d011175bd1a5d6ddf9cbbe6/src/cli/color.coil#L93"
 order: 2
 ---
 

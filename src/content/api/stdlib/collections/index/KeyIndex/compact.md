@@ -10,21 +10,13 @@ parent: "KeyIndex"
 signature: "pub fn compact()"
 import: "use collections::index::{KeyIndex};"
 origin: "stdlib"
-source: "https://github.com/ardax-corp/coil-stdlib/blob/88dc9dc329c75d41081b17f35d2886415a2b7cd1/src/collections/index.coil#L152"
+source: "https://github.com/ardax-corp/coil-stdlib/blob/cff44bb0c41ef887bbc5b4d15974e0e9642a5042/src/collections/index.coil#L160"
 order: 11
 ---
 
 Drops the removed slots and renumbers the keys from `0` in order.
 
 Called on a `KeyIndex` value as `value.compact(…)`.
-
-## Contracts
-
-Checked according to `--contracts` (see [Contracts](/docs/language/contracts)).
-
-```coil
-ensures self.keys.len() == self.len
-```
 
 ## Examples
 

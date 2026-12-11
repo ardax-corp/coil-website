@@ -9,7 +9,7 @@ name: "decode_rst_payload"
 signature: "fn decode_rst_payload(Vec<byte> raw) -> Result<int, HttpError>"
 import: "use http::h2::{decode_rst_payload};"
 origin: "package"
-source: "https://github.com/ardax-corp/coil-http/blob/ff451cfa7e0dc940487a1ab88a8e84412cc71127/src/http/h2.coil#L462"
+source: "https://github.com/ardax-corp/coil-http/blob/aa2ead6d2fd3e827f5346ed3a4f2d6b95f78db2a/src/http/h2.coil#L462"
 order: 47
 ---
 

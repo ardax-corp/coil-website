@@ -7,21 +7,38 @@ module: "num"
 kind: "fn"
 name: "is_finite"
 signature: "fn is_finite(float x) -> bool"
+signatures: ["fn is_finite(float x) -> bool","fn is_finite(float32 x) -> bool"]
 import: "use num::{is_finite};"
 origin: "stdlib"
-source: "https://github.com/ardax-corp/coil-stdlib/blob/88dc9dc329c75d41081b17f35d2886415a2b7cd1/src/num.coil#L225"
+source: "https://github.com/ardax-corp/coil-stdlib/blob/cff44bb0c41ef887bbc5b4d15974e0e9642a5042/src/num.coil#L225"
 order: 15
 ---
 
 Returns `true` when `x` is neither NaN nor infinite.
 
-## Parameters
+### `fn is_finite(float x) -> bool`
+
+#### Parameters
 
 | Name | Type |
 |------|------|
 | `x` | `float` |
 
-## Returns
+#### Returns
+
+`bool`
+
+### `fn is_finite(float32 x) -> bool`
+
+Whether `x` is neither NaN nor an infinity.
+
+#### Parameters
+
+| Name | Type |
+|------|------|
+| `x` | `float32` |
+
+#### Returns
 
 `bool`
 

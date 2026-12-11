@@ -8,7 +8,7 @@ kind: "module"
 name: "tui::widgets::text"
 origin: "package"
 auto: false
-order: 15
+order: 16
 ---
 
 Part of the [tui](/packages/tui) package ([coil-tui](https://github.com/ardax-corp/coil-tui)), not the compiler or coil-stdlib. Add it to `[dependencies]` in `coil.toml` to use it (see the [package overview](/packages/tui)).

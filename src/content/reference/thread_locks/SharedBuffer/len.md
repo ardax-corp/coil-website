@@ -9,7 +9,7 @@ parent: "SharedBuffer"
 signature: "pub fn len() -> int"
 import: "use thread_locks::{SharedBuffer};"
 origin: "embedded"
-source: "https://github.com/ardax-corp/coil-lang/blob/556df92a915bd58d39fe7e4a93775bb352214252/compiler/src/prelude/thread_locks.coil#L167"
+source: "https://github.com/ardax-corp/coil-lang/blob/9b3e6afee4e9d2b47b7ffc2bf8db5d105b967abe/compiler/src/prelude/thread_locks.coil#L167"
 order: 2
 ---
 

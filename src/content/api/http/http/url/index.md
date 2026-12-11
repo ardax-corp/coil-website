@@ -8,7 +8,7 @@ kind: "module"
 name: "http::url"
 origin: "package"
 auto: false
-order: 12
+order: 15
 ---
 
 Part of the [http](/packages/http) package ([coil-http](https://github.com/ardax-corp/coil-http)), not the compiler or coil-stdlib. Add it to `[dependencies]` in `coil.toml` to use it (see the [package overview](/packages/http)).

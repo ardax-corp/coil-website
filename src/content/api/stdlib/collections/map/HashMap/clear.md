@@ -10,7 +10,7 @@ parent: "HashMap"
 signature: "pub fn clear()"
 import: "use collections::map::{HashMap};"
 origin: "stdlib"
-source: "https://github.com/ardax-corp/coil-stdlib/blob/88dc9dc329c75d41081b17f35d2886415a2b7cd1/src/collections/map.coil#L160"
+source: "https://github.com/ardax-corp/coil-stdlib/blob/cff44bb0c41ef887bbc5b4d15974e0e9642a5042/src/collections/map.coil#L169"
 order: 5
 ---
 
@@ -23,7 +23,7 @@ Called on a `HashMap` value as `value.clear(…)`.
 Checked according to `--contracts` (see [Contracts](/docs/language/contracts)).
 
 ```coil
-ensures self.len() == 0
+ensures self.keys.len() == 0 && self.vals.len() == 0
 ```
 
 ## Examples

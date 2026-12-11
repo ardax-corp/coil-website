@@ -9,7 +9,7 @@ name: "begin_sync"
 signature: "fn begin_sync() -> string"
 import: "use cli::ansi::{begin_sync};"
 origin: "package"
-source: "https://github.com/ardax-corp/coil-cli/blob/05669fce32782c1a5cb55fb2ecff2e1215cd0bfc/src/cli/ansi.coil#L244"
+source: "https://github.com/ardax-corp/coil-cli/blob/5755dcbef3011e222d011175bd1a5d6ddf9cbbe6/src/cli/ansi.coil#L244"
 order: 41
 ---
 

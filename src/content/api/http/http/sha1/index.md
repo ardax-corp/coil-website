@@ -8,7 +8,7 @@ kind: "module"
 name: "http::sha1"
 origin: "package"
 auto: false
-order: 11
+order: 13
 ---
 
 Part of the [http](/packages/http) package ([coil-http](https://github.com/ardax-corp/coil-http)), not the compiler or coil-stdlib. Add it to `[dependencies]` in `coil.toml` to use it (see the [package overview](/packages/http)).

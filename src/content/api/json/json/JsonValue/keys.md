@@ -10,8 +10,8 @@ parent: "JsonValue"
 signature: "pub fn keys() -> Vec<string>"
 import: "use json::{JsonValue};"
 origin: "package"
-source: "https://github.com/ardax-corp/coil-json/blob/7656cabca9b22bca27c2968e9781a6eb6b45132a/src/json.coil#L443"
-order: 16
+source: "https://github.com/ardax-corp/coil-json/blob/69be575a87881375d5d3bcdd0cf9c02a19e454fc/src/json.coil#L366"
+order: 17
 ---
 
 Member names of an object in document order, duplicates included.

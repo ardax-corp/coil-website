@@ -9,16 +9,15 @@ name: "JsonValue"
 signature: "class JsonValue"
 import: "use json::{JsonValue};"
 origin: "package"
-source: "https://github.com/ardax-corp/coil-json/blob/7656cabca9b22bca27c2968e9781a6eb6b45132a/src/json.coil#L190"
+source: "https://github.com/ardax-corp/coil-json/blob/69be575a87881375d5d3bcdd0cf9c02a19e454fc/src/json.coil#L63"
 order: 0
 ---
 
 A JSON value: null, bool, int, float, string, array or object.
 
-`JsonValue` is a handle on one node of a decoded tree (or of a scalar built
-with [`null`](/packages/json/reference/json/JsonValue/null) / `from_*`), not an enum. Ask its type with the `is_*`
-predicates, read scalars with [`as_str`](/packages/json/reference/json/JsonValue/as_str) / [`as_int`](/packages/json/reference/json/JsonValue/as_int) / [`as_float`](/packages/json/reference/json/JsonValue/as_float) /
-[`as_bool`](/packages/json/reference/json/JsonValue/as_bool), and walk containers with [`get`](/packages/json/reference/json/JsonValue/get), [`at`](/packages/json/reference/json/JsonValue/at) and [`keys`](/packages/json/reference/json/JsonValue/keys).
+Ask its type with the `is_*` predicates, read scalars with [`as_str`](/packages/json/reference/json/JsonValue/as_str) /
+[`as_int`](/packages/json/reference/json/JsonValue/as_int) / [`as_float`](/packages/json/reference/json/JsonValue/as_float) / [`as_bool`](/packages/json/reference/json/JsonValue/as_bool), and walk containers with [`get`](/packages/json/reference/json/JsonValue/get), [`at`](/packages/json/reference/json/JsonValue/at),
+[`items`](/packages/json/reference/json/JsonValue/items) and [`keys`](/packages/json/reference/json/JsonValue/keys).
 
 Objects keep their members in document order, and duplicate keys are kept
 ([`get`](/packages/json/reference/json/JsonValue/get) returns the first). A number token with no `.`, `e` or `E` that fits
@@ -60,7 +59,8 @@ them.
 | [`array_len`](/packages/json/reference/json/JsonValue/array_len) | Number of elements of an array. |
 | [`object_len`](/packages/json/reference/json/JsonValue/object_len) | Number of members of an object, duplicates included. |
 | [`get`](/packages/json/reference/json/JsonValue/get) | Member `key` of an object (the first one when keys repeat). |
-| [`at`](/packages/json/reference/json/JsonValue/at) | Element `i` (0-based) of an array. |
+| [`at`](/packages/json/reference/json/JsonValue/at) | Element `i` (0-based) of an array, in constant time. |
+| [`items`](/packages/json/reference/json/JsonValue/items) | The elements of an array, or the member values of an object, in document order (pair them with [`keys()`](/packages/json/reference/json/JsonValue/keys) for an object's names). |
 | [`keys`](/packages/json/reference/json/JsonValue/keys) | Member names of an object in document order, duplicates included. |
 | [`as_str`](/packages/json/reference/json/JsonValue/as_str) | The string, or `None` when this is not a string. |
 | [`as_int`](/packages/json/reference/json/JsonValue/as_int) | The integer, or `None` when this is not an int (a float such as `1.0` is not converted). |
@@ -87,13 +87,13 @@ assert!(tags.at(1).map_or("", fn (JsonValue t) => t.as_str().unwrap_or("")) == "
 
 ## See also
 
-- [`JsonValue::null`](/packages/json/reference/json/JsonValue/null)
 - [`JsonValue::as_str`](/packages/json/reference/json/JsonValue/as_str)
 - [`JsonValue::as_int`](/packages/json/reference/json/JsonValue/as_int)
 - [`JsonValue::as_float`](/packages/json/reference/json/JsonValue/as_float)
 - [`JsonValue::as_bool`](/packages/json/reference/json/JsonValue/as_bool)
 - [`JsonValue::get`](/packages/json/reference/json/JsonValue/get)
 - [`JsonValue::at`](/packages/json/reference/json/JsonValue/at)
+- [`JsonValue::items`](/packages/json/reference/json/JsonValue/items)
 - [`JsonValue::keys`](/packages/json/reference/json/JsonValue/keys)
 - [`int`](/docs/reference/types/int)
 - [`Json::decode`](/packages/json/reference/json/Json/decode)

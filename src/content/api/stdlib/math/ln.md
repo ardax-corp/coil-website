@@ -7,9 +7,10 @@ module: "math"
 kind: "fn"
 name: "ln"
 signature: "fn ln(float x) -> float"
+signatures: ["fn ln(float x) -> float","fn ln(float32 x) -> float32"]
 import: "use math::{ln};"
 origin: "stdlib"
-source: "https://github.com/ardax-corp/coil-stdlib/blob/88dc9dc329c75d41081b17f35d2886415a2b7cd1/src/math.coil#L1048"
+source: "https://github.com/ardax-corp/coil-stdlib/blob/cff44bb0c41ef887bbc5b4d15974e0e9642a5042/src/math.coil#L1048"
 order: 5
 ---
 
@@ -17,15 +18,31 @@ Returns the natural logarithm of `x`.
 
 `0.0` gives negative infinity and a negative `x` gives NaN.
 
-## Parameters
+### `fn ln(float x) -> float`
+
+#### Parameters
 
 | Name | Type |
 |------|------|
 | `x` | `float` |
 
-## Returns
+#### Returns
 
 `float`
+
+### `fn ln(float32 x) -> float32`
+
+`ln` of a `float32`, rounded to the nearest single.
+
+#### Parameters
+
+| Name | Type |
+|------|------|
+| `x` | `float32` |
+
+#### Returns
+
+`float32`
 
 ## Examples
 

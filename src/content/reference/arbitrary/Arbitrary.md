@@ -8,7 +8,7 @@ name: "Arbitrary"
 signature: "trait Arbitrary<T>"
 import: "use arbitrary::{Arbitrary};"
 origin: "embedded"
-source: "https://github.com/ardax-corp/coil-lang/blob/556df92a915bd58d39fe7e4a93775bb352214252/compiler/src/prelude/arbitrary.coil#L123"
+source: "https://github.com/ardax-corp/coil-lang/blob/9b3e6afee4e9d2b47b7ffc2bf8db5d105b967abe/compiler/src/prelude/arbitrary.coil#L123"
 order: 1
 ---
 

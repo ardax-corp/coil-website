@@ -9,7 +9,7 @@ name: "ConnPool"
 signature: "class ConnPool"
 import: "use http::pool::{ConnPool};"
 origin: "package"
-source: "https://github.com/ardax-corp/coil-http/blob/ff451cfa7e0dc940487a1ab88a8e84412cc71127/src/http/pool.coil#L46"
+source: "https://github.com/ardax-corp/coil-http/blob/aa2ead6d2fd3e827f5346ed3a4f2d6b95f78db2a/src/http/pool.coil#L48"
 order: 0
 ---
 
@@ -20,6 +20,14 @@ hands out an idle connection for the URL's origin or dials a new one (TLS for
 `https`), and [`release`](/packages/http/reference/http/pool/ConnPool/release) puts it back once a response was read in full. The
 pool holds at most [`max`](/packages/http/reference/http/pool/ConnPool/max) idle connections (4 by default); a connection
 released into a full pool is closed.
+
+## Fields
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `proxy` | `Option<Proxy>` | The proxy new connections go through, if any (`Client::proxy`). |
+| `ca_path` | `string` | A PEM file of extra trusted roots for `https` (`Client::ca_file`), or `""`. |
+| `connect_ms` | `int` | The TCP connect and TLS handshake deadline in milliseconds; 0 or less means none. |
 
 ## Associated functions
 

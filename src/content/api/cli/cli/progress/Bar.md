@@ -9,7 +9,7 @@ name: "Bar"
 signature: "class Bar"
 import: "use cli::progress::{Bar};"
 origin: "package"
-source: "https://github.com/ardax-corp/coil-cli/blob/05669fce32782c1a5cb55fb2ecff2e1215cd0bfc/src/cli/progress.coil#L281"
+source: "https://github.com/ardax-corp/coil-cli/blob/5755dcbef3011e222d011175bd1a5d6ddf9cbbe6/src/cli/progress.coil#L338"
 order: 1
 ---
 
@@ -25,6 +25,7 @@ A progress bar on stderr that redraws its line in place, at most every 80ms. Whe
 | `style` | `BarStyle` | The glyphs; [`blocks()`](/packages/cli/reference/cli/progress/blocks) unless changed. |
 | `cols` | `int` | Columns to fit in (the terminal width). |
 | `enabled` | `bool` | Draw at all. Pass whether stderr is a terminal. |
+| `bytes` | `bool` | Steps are bytes: sizes and rate in binary units ([`bytes_bar`](/packages/cli/reference/cli/progress/bytes_bar)). |
 
 ## Methods
 
@@ -57,5 +58,7 @@ b.finish("done");
 ## See also
 
 - [`cli::progress::blocks`](/packages/cli/reference/cli/progress/blocks)
+- [`cli::progress::bytes_bar`](/packages/cli/reference/cli/progress/bytes_bar)
 - [`BarStyle`](/packages/cli/reference/cli/progress/BarStyle): Bar glyphs.
 - [`Spinner`](/packages/cli/reference/cli/progress/Spinner): A redrawing spinner; call `tick` from the work loop.
+- [`MultiBar`](/packages/cli/reference/cli/progress/MultiBar): Several progress lines drawn together as one block on stderr, for work that runs side by side (parallel downloads).

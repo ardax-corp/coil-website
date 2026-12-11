@@ -8,7 +8,7 @@ kind: "module"
 name: "collections::vec"
 origin: "stdlib"
 auto: false
-order: 12
+order: 13
 ---
 
 These are free functions that take the vector first: `map(xs, f)`. The methods on [`Vec`](/docs/reference/prelude/Vec) itself (`push`, `pop`, `len`, …) are in the [prelude](/docs/reference/prelude/Vec).
@@ -26,6 +26,7 @@ use collections::vec::{Partitioned, VecOps};
 | Name | Description |
 |------|-------------|
 | [`Partitioned`](/packages/stdlib/reference/collections/vec/Partitioned) | Two-bucket result of `partition` (`matched` = pred true, `rest` = pred false). |
+| [`Slot`](/packages/stdlib/reference/collections/vec/Slot) | One element's place in a [`Vec`](/docs/reference/prelude/Vec), from [`VecSlots::slot`](/packages/stdlib/reference/collections/vec/VecSlots/slot): a view that borrows the vector, so [`set`](/packages/stdlib/reference/collections/set) and `update` write the vector itself. |
 
 ## Traits
 

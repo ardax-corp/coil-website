@@ -9,7 +9,7 @@ name: "Gzip"
 signature: "class Gzip"
 import: "use gzip::{Gzip};"
 origin: "package"
-source: "https://github.com/ardax-corp/coil-gzip/blob/d1ea79bc8f4855d21eec6bf98c1ea51e4a51044c/src/gzip.coil#L220"
+source: "https://github.com/ardax-corp/coil-gzip/blob/17b75a04e78ab627f2552b323ab84aaeeeea3944/src/gzip.coil#L232"
 order: 1
 ---
 

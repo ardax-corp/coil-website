@@ -8,7 +8,7 @@ name: "result_unit_probe"
 signature: "fn result_unit_probe(int n) -> Result<unit, IoError>"
 import: "use io::{result_unit_probe};"
 origin: "builtin"
-source: "https://github.com/ardax-corp/coil-lang/blob/556df92a915bd58d39fe7e4a93775bb352214252/compiler/src/builtin_docs/io.coil#L645"
+source: "https://github.com/ardax-corp/coil-lang/blob/9b3e6afee4e9d2b47b7ffc2bf8db5d105b967abe/compiler/src/builtin_docs/io.coil#L645"
 order: 21
 ---
 

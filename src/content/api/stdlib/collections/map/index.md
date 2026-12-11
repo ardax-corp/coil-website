@@ -27,4 +27,5 @@ use collections::map::{Pair, HashMap};
 |------|-------------|
 | [`Pair`](/packages/stdlib/reference/collections/map/Pair) | One key-value pair, as [`HashMap`](/packages/stdlib/reference/collections/map/HashMap) iteration yields it. |
 | [`HashMap`](/packages/stdlib/reference/collections/map/HashMap) | A hash map from keys of type `K` to values of type `V`. |
+| [`Entry`](/packages/stdlib/reference/collections/map/Entry) | One key's place in a [`HashMap`](/packages/stdlib/reference/collections/map/HashMap), from [`HashMap::entry`](/packages/stdlib/reference/collections/map/HashMap/entry): a view that borrows the map, so its methods write the map itself. |
 | [`HashMapIter`](/packages/stdlib/reference/collections/map/HashMapIter) | An iterator over the entries of a [`HashMap`](/packages/stdlib/reference/collections/map/HashMap), from [`HashMap::iter`](/packages/stdlib/reference/collections/map/HashMap/iter). |

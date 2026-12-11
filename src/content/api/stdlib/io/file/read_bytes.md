@@ -9,7 +9,7 @@ name: "read_bytes"
 signature: "fn read_bytes(string path) -> Result<Vec<byte>, IoError>"
 import: "use io::file::{read_bytes};"
 origin: "stdlib"
-source: "https://github.com/ardax-corp/coil-stdlib/blob/88dc9dc329c75d41081b17f35d2886415a2b7cd1/src/io/file.coil#L16"
+source: "https://github.com/ardax-corp/coil-stdlib/blob/cff44bb0c41ef887bbc5b4d15974e0e9642a5042/src/io/file.coil#L16"
 order: 0
 ---
 

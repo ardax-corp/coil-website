@@ -9,8 +9,8 @@ name: "read_http_message"
 signature: "fn read_http_message(HttpConn c) -> Result<Vec<byte>, HttpError>"
 import: "use http::conn::{read_http_message};"
 origin: "package"
-source: "https://github.com/ardax-corp/coil-http/blob/ff451cfa7e0dc940487a1ab88a8e84412cc71127/src/http/conn.coil#L303"
-order: 3
+source: "https://github.com/ardax-corp/coil-http/blob/aa2ead6d2fd3e827f5346ed3a4f2d6b95f78db2a/src/http/conn.coil#L388"
+order: 4
 ---
 
 Reads one complete HTTP/1.1 message (head and body) from `c`.
@@ -33,4 +33,5 @@ peer closes before the head is complete and `Io` when the socket fails.
 ## See also
 
 - [`close_conn`](/packages/http/reference/http/conn/close_conn): Closes `c`'s stream.
+- [`read_http_head`](/packages/http/reference/http/conn/read_http_head): Reads the head of one HTTP/1.1 message from `c`: the start line and header fields up to and including the blank line.
 - [`read_request_bytes`](/packages/http/reference/http/conn/read_request_bytes): Reads one complete HTTP/1.1 message from a fresh connection `s`.

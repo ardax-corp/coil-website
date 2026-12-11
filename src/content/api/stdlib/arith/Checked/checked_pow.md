@@ -10,7 +10,7 @@ parent: "Checked"
 signature: "fn checked_pow(S a, int exp) -> Option<S>"
 import: "use arith::{Checked};"
 origin: "stdlib"
-source: "https://github.com/ardax-corp/coil-stdlib/blob/88dc9dc329c75d41081b17f35d2886415a2b7cd1/src/arith.coil#L54"
+source: "https://github.com/ardax-corp/coil-stdlib/blob/cff44bb0c41ef887bbc5b4d15974e0e9642a5042/src/arith.coil#L54"
 order: 6
 ---
 
