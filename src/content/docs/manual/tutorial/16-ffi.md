@@ -113,6 +113,9 @@ settings live in `coil.toml` under `[ffi]` and in `coil.lock`; see
 | `int8` … `uint64` | the fixed-size integer types (an `int` in Coil: an argument is cut to the C type, a result widened back) |
 | `ptr` | `void *`; a `Vec<int>` or `Vec<float>` given to one is C's `int64_t *` or `double *`, its elements themselves |
 | `Vec<float32>` | `float *` (its elements themselves, see [Buffers](#buffers)) |
+| `Vec<int32>`, `Vec<uint16>`, … (any sized integer but `byte`) | `int32_t *`, `uint16_t *`, …: a packed C array, C's changes copied back |
+| `readonly Vec<uint32>`, … | `const uint32_t *`, nothing copied back |
+| `readonly Vec<string>` | `const char *const *`, each string NUL-terminated for the call |
 | `Bytes` (from a `Vec<byte>`) | `uint8_t *` that C may write into |
 | `ConstBytes` (from a `string` or `Vec<byte>`) | read-only `const uint8_t *`, no NUL |
 | `fn(int x) -> int` | a C function pointer that calls back into Coil (see below) |
@@ -182,6 +185,30 @@ fn main() {
     let v: Vec<float32> = [1.5, -2.0, 0.25];
     scale_floats(v, v.len(), 4.0);
     // v[0] is 6.0
+}
+```
+
+A `Vec` of a sized integer type is a C array of that type: `Vec<uint32>` is
+a `uint32_t *`, `Vec<int16>` an `int16_t *`. Each element is cut to the C
+type for the call, and what C writes comes back widened, as a sized integer
+argument does. Declare it `readonly Vec<uint32>` (`const uint32_t *`) when C
+only reads it, and nothing is copied back:
+
+```c
+int64_t checksum(const uint32_t *words, int64_t n);
+void negate(int16_t *xs, int64_t n);
+```
+
+```coil ignore
+extern "audio" {
+    fn checksum(readonly Vec<uint32> words, int n) -> int;
+    fn negate(Vec<int16> xs, int n);
+}
+
+fn main() {
+    let xs = [5, -6, 7];
+    negate(xs, xs.len());
+    // xs is [-5, 6, -7]
 }
 ```
 
@@ -417,6 +444,56 @@ Records are shared by reference, so another name for the same record sees the
 new values too, as it would after `info.width = 640`. The argument must be a
 variable, a field or an element: a temporary record would lose what C writes.
 A struct result stays by value (`-> Info`).
+
+## Pointer fields
+
+C structs that describe work for a call often point at more data: an array
+of other structs, a list of names, a buffer of code. Declare such a field
+`readonly`, with the type of the data, and fill it with the coil value. For
+the length of the call, C gets a pointer to a copy the call makes, in the C
+layout:
+
+| Field | C field |
+|-------|---------|
+| `readonly S` | `const S *` |
+| `readonly Vec<S>` | `const S *`, the structs packed |
+| `readonly Vec<uint32>`, … | `const uint32_t *`, … |
+| `readonly Vec<byte>` | `const uint8_t *` |
+| `readonly Vec<float32>` | `const float *` |
+| `readonly Vec<string>` | `const char *const *` |
+
+An empty `Vec` is `NULL`, so a field that may point at nothing is a
+`readonly Vec<S>` of none or one struct. Such data lives only until the call
+returns: C must not keep the pointer.
+
+```c
+typedef struct { const char *const *names; int64_t count; const uint32_t *code; int64_t words; } Setup;
+int64_t setup_run(const Setup *s);
+```
+
+```coil ignore
+extern struct Setup {
+    names: readonly Vec<string>,
+    count: int,
+    code: readonly Vec<uint32>,
+    words: int,
+};
+
+extern "engine" {
+    fn setup_run(readonly Setup s) -> int;
+}
+
+fn main() {
+    let names = ["main", "lights"];
+    let code = [119734787, 65536];
+    let _ = setup_run({ names: names, count: names.len(), code: code, words: code.len() });
+}
+```
+
+The struct can go by value, by pointer or in a `readonly Vec` too. A `mut`
+argument writes back its other fields and leaves the lent ones as they were.
+A struct with such fields cannot be a result, and a `Vec` of them must be
+`readonly`. A field that holds an address C gave you stays `ptr`.
 
 ## Loading at run time
 
