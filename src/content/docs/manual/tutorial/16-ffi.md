@@ -116,6 +116,7 @@ settings live in `coil.toml` under `[ffi]` and in `coil.lock`; see
 | `Vec<int32>`, `Vec<uint16>`, … (any sized integer but `byte`) | `int32_t *`, `uint16_t *`, …: a packed C array, C's changes copied back |
 | `readonly Vec<uint32>`, … | `const uint32_t *`, nothing copied back |
 | `readonly Vec<string>` | `const char *const *`, each string NUL-terminated for the call |
+| `extern fn(int32 a) -> int32` | a C function pointer, called directly (see [C function pointers](#c-function-pointers)) |
 | `Bytes` (from a `Vec<byte>`) | `uint8_t *` that C may write into |
 | `ConstBytes` (from a `string` or `Vec<byte>`) | read-only `const uint8_t *`, no NUL |
 | `fn(int x) -> int` | a C function pointer that calls back into Coil (see below) |
@@ -494,6 +495,42 @@ The struct can go by value, by pointer or in a `readonly Vec` too. A `mut`
 argument writes back its other fields and leaves the lent ones as they were.
 A struct with such fields cannot be a result, and a `Vec` of them must be
 `readonly`. A field that holds an address C gave you stays `ptr`.
+
+## C function pointers
+
+Some C APIs hand out the functions themselves: a loader returns a pointer
+for each name you ask for (`vkGetDeviceProcAddr`, `SDL_GL_GetProcAddress`).
+Write the pointer's type as `extern fn(...)`, with the parameter types as in
+an `extern` block and no `->` for a `void` one. Name it with `type`, cast the
+`ptr` to it with `as`, and call it like a function:
+
+```c
+typedef int64_t (*add3_fn)(int64_t a, int32_t b, int32_t c);
+void *lookup(const char *name);
+```
+
+```coil ignore
+type Add3 = extern fn(int a, int32 b, int32 c) -> int;
+type Done = extern fn();
+
+extern "plugin" {
+    fn lookup(string name) -> ptr;
+}
+
+fn main() {
+    let add = lookup("add3") as Add3;
+    let done = lookup("done") as Done;
+    let _ = add(40, 1, 1); // 42
+    done();
+}
+```
+
+An `extern` result can be typed as the pointer type too (`fn find(string
+name) -> Add3;`), so no cast is needed. Native code calls the address
+directly, as it calls an `extern` function. A call passes every argument: a
+C function cannot be applied in part, and its parameters cannot be callbacks
+or `mut`. Calling a pointer that is not a function of that signature is
+undefined, as it is in C.
 
 ## Loading at run time
 
