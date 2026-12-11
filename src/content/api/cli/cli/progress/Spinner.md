@@ -9,7 +9,7 @@ name: "Spinner"
 signature: "class Spinner"
 import: "use cli::progress::{Spinner};"
 origin: "package"
-source: "https://github.com/ardax-corp/coil-cli/blob/05669fce32782c1a5cb55fb2ecff2e1215cd0bfc/src/cli/progress.coil#L379"
+source: "https://github.com/ardax-corp/coil-cli/blob/5755dcbef3011e222d011175bd1a5d6ddf9cbbe6/src/cli/progress.coil#L447"
 order: 2
 ---
 
@@ -37,3 +37,4 @@ A redrawing spinner; call [`tick`](/packages/cli/reference/cli/progress/Spinner/
 - [`cli::progress::dots`](/packages/cli/reference/cli/progress/dots)
 - [`BarStyle`](/packages/cli/reference/cli/progress/BarStyle): Bar glyphs.
 - [`Bar`](/packages/cli/reference/cli/progress/Bar): A progress bar on stderr that redraws its line in place, at most every 80ms.
+- [`MultiBar`](/packages/cli/reference/cli/progress/MultiBar): Several progress lines drawn together as one block on stderr, for work that runs side by side (parallel downloads).

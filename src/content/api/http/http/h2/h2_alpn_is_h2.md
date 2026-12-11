@@ -9,7 +9,7 @@ name: "h2_alpn_is_h2"
 signature: "fn h2_alpn_is_h2(string proto) -> int"
 import: "use http::h2::{h2_alpn_is_h2};"
 origin: "package"
-source: "https://github.com/ardax-corp/coil-http/blob/ff451cfa7e0dc940487a1ab88a8e84412cc71127/src/http/h2.coil#L917"
+source: "https://github.com/ardax-corp/coil-http/blob/aa2ead6d2fd3e827f5346ed3a4f2d6b95f78db2a/src/http/h2.coil#L917"
 order: 67
 ---
 

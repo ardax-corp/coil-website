@@ -10,7 +10,7 @@ parent: "Url"
 signature: "pub fn port_val() -> int"
 import: "use http::url::{Url};"
 origin: "package"
-source: "https://github.com/ardax-corp/coil-http/blob/ff451cfa7e0dc940487a1ab88a8e84412cc71127/src/http/url.coil#L142"
+source: "https://github.com/ardax-corp/coil-http/blob/aa2ead6d2fd3e827f5346ed3a4f2d6b95f78db2a/src/http/url.coil#L148"
 order: 2
 ---
 

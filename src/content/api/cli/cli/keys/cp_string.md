@@ -9,7 +9,7 @@ name: "cp_string"
 signature: "fn cp_string(int cp) -> string"
 import: "use cli::keys::{cp_string};"
 origin: "package"
-source: "https://github.com/ardax-corp/coil-cli/blob/05669fce32782c1a5cb55fb2ecff2e1215cd0bfc/src/cli/keys.coil#L676"
+source: "https://github.com/ardax-corp/coil-cli/blob/5755dcbef3011e222d011175bd1a5d6ddf9cbbe6/src/cli/keys.coil#L676"
 order: 14
 ---
 

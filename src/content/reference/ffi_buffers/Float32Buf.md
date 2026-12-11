@@ -8,7 +8,7 @@ name: "Float32Buf"
 signature: "class Float32Buf"
 import: "use ffi_buffers::{Float32Buf};"
 origin: "embedded"
-source: "https://github.com/ardax-corp/coil-lang/blob/556df92a915bd58d39fe7e4a93775bb352214252/compiler/src/prelude/ffi_buffers.coil#L30"
+source: "https://github.com/ardax-corp/coil-lang/blob/1d196bfe67ac47c237b2f374aee786059c3eb800/compiler/src/prelude/ffi_buffers.coil#L30"
 order: 0
 ---
 

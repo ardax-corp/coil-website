@@ -9,7 +9,7 @@ name: "WsConn"
 signature: "class WsConn"
 import: "use http::ws::{WsConn};"
 origin: "package"
-source: "https://github.com/ardax-corp/coil-http/blob/ff451cfa7e0dc940487a1ab88a8e84412cc71127/src/http/ws.coil#L99"
+source: "https://github.com/ardax-corp/coil-http/blob/aa2ead6d2fd3e827f5346ed3a4f2d6b95f78db2a/src/http/ws.coil#L99"
 order: 1
 ---
 

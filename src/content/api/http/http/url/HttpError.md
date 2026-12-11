@@ -9,7 +9,7 @@ name: "HttpError"
 signature: "enum HttpError"
 import: "use http::url::{HttpError};"
 origin: "package"
-source: "https://github.com/ardax-corp/coil-http/blob/ff451cfa7e0dc940487a1ab88a8e84412cc71127/src/http/url.coil#L26"
+source: "https://github.com/ardax-corp/coil-http/blob/aa2ead6d2fd3e827f5346ed3a4f2d6b95f78db2a/src/http/url.coil#L26"
 order: 0
 ---
 
@@ -48,6 +48,16 @@ The socket failed.
 ### `Tls(TlsError)` {#variant-tls}
 
 The TLS layer failed.
+
+### `Proxy(int)` {#variant-proxy}
+
+The proxy refused the CONNECT tunnel with this status (407: it wants
+credentials, 403: a policy refusal).
+
+### `Redirect` {#variant-redirect}
+
+A response redirected more times than the client allows, or to a URL
+it will not follow (`https` to [`http`](/packages/http/reference/http)).
 
 ## Examples
 

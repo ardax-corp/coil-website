@@ -9,7 +9,7 @@ name: "read_line_masked"
 signature: "fn read_line_masked(Editor ed, string prompt, string mask) -> Result<LineInput, TtyError>"
 import: "use cli::line::{read_line_masked};"
 origin: "package"
-source: "https://github.com/ardax-corp/coil-cli/blob/05669fce32782c1a5cb55fb2ecff2e1215cd0bfc/src/cli/line.coil#L651"
+source: "https://github.com/ardax-corp/coil-cli/blob/5755dcbef3011e222d011175bd1a5d6ddf9cbbe6/src/cli/line.coil#L651"
 order: 9
 ---
 

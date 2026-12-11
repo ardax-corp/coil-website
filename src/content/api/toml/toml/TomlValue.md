@@ -9,7 +9,7 @@ name: "TomlValue"
 signature: "class TomlValue"
 import: "use toml::{TomlValue};"
 origin: "package"
-source: "https://github.com/ardax-corp/coil-toml/blob/d9d7f5a87b80bf3fb7db0a59740c473324900f41/src/toml.coil#L242"
+source: "https://github.com/ardax-corp/coil-toml/blob/ab540479e25b092e5b90ae66a174946e6c7836c4/src/toml.coil#L242"
 order: 1
 ---
 

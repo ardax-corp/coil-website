@@ -9,7 +9,7 @@ name: "ws_send_ping"
 signature: "fn ws_send_ping(WsConn c, Vec<byte> b) -> Result<(), HttpError>"
 import: "use http::ws::{ws_send_ping};"
 origin: "package"
-source: "https://github.com/ardax-corp/coil-http/blob/ff451cfa7e0dc940487a1ab88a8e84412cc71127/src/http/ws.coil#L553"
+source: "https://github.com/ardax-corp/coil-http/blob/aa2ead6d2fd3e827f5346ed3a4f2d6b95f78db2a/src/http/ws.coil#L553"
 order: 16
 ---
 

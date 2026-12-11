@@ -9,7 +9,7 @@ name: "sgr"
 signature: "fn sgr(Style s, ColorLevel level) -> string"
 import: "use cli::style::{sgr};"
 origin: "package"
-source: "https://github.com/ardax-corp/coil-cli/blob/05669fce32782c1a5cb55fb2ecff2e1215cd0bfc/src/cli/style.coil#L513"
+source: "https://github.com/ardax-corp/coil-cli/blob/5755dcbef3011e222d011175bd1a5d6ddf9cbbe6/src/cli/style.coil#L513"
 order: 37
 ---
 

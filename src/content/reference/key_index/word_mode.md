@@ -8,7 +8,7 @@ name: "word_mode"
 signature: "fn word_mode<V>(V v) -> int"
 import: "use key_index::{word_mode};"
 origin: "builtin"
-source: "https://github.com/ardax-corp/coil-lang/blob/556df92a915bd58d39fe7e4a93775bb352214252/compiler/src/builtin_docs/key_index.coil#L84"
+source: "https://github.com/ardax-corp/coil-lang/blob/1d196bfe67ac47c237b2f374aee786059c3eb800/compiler/src/builtin_docs/key_index.coil#L84"
 order: 13
 ---
 

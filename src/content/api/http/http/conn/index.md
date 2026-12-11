@@ -36,5 +36,6 @@ use http::conn::{Conn, HttpConn};
 | Name | Description |
 |------|-------------|
 | [`close_conn`](/packages/http/reference/http/conn/close_conn) | Closes `c`'s stream. |
+| [`read_http_head`](/packages/http/reference/http/conn/read_http_head) | Reads the head of one HTTP/1.1 message from `c`: the start line and header fields up to and including the blank line. |
 | [`read_http_message`](/packages/http/reference/http/conn/read_http_message) | Reads one complete HTTP/1.1 message (head and body) from `c`. |
 | [`read_request_bytes`](/packages/http/reference/http/conn/read_request_bytes) | Reads one complete HTTP/1.1 message from a fresh connection `s`. |

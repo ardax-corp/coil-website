@@ -7,9 +7,10 @@ module: "math"
 kind: "fn"
 name: "atan2"
 signature: "fn atan2(float y, float x) -> float"
+signatures: ["fn atan2(float y, float x) -> float","fn atan2(float32 y, float32 x) -> float32"]
 import: "use math::{atan2};"
 origin: "stdlib"
-source: "https://github.com/ardax-corp/coil-stdlib/blob/88dc9dc329c75d41081b17f35d2886415a2b7cd1/src/math.coil#L1678"
+source: "https://github.com/ardax-corp/coil-stdlib/blob/cff44bb0c41ef887bbc5b4d15974e0e9642a5042/src/math.coil#L1678"
 order: 12
 ---
 
@@ -17,16 +18,33 @@ Returns the angle of the point `(x, y)` from the positive x axis, in radians in 
 
 Note the argument order: `y` first, as in C.
 
-## Parameters
+### `fn atan2(float y, float x) -> float`
+
+#### Parameters
 
 | Name | Type |
 |------|------|
 | `y` | `float` |
 | `x` | `float` |
 
-## Returns
+#### Returns
 
 `float`
+
+### `fn atan2(float32 y, float32 x) -> float32`
+
+`atan2` of two `float32`, rounded to the nearest single.
+
+#### Parameters
+
+| Name | Type |
+|------|------|
+| `y` | `float32` |
+| `x` | `float32` |
+
+#### Returns
+
+`float32`
 
 ## Examples
 

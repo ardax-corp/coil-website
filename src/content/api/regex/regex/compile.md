@@ -9,7 +9,7 @@ name: "compile"
 signature: "fn compile(string pattern, string flags) -> Result<Regex, RegexError>"
 import: "use regex::{compile};"
 origin: "package"
-source: "https://github.com/ardax-corp/coil-regex/blob/119a25d1b292c155b98f63b5b83ee577f85439b4/src/regex.coil#L319"
+source: "https://github.com/ardax-corp/coil-regex/blob/7784fa152b27854d4e2655649f0efa571f245dd8/src/regex.coil#L302"
 order: 2
 ---
 
@@ -42,7 +42,9 @@ written `"\\d+"`.
 ## Errors
 
 [`RegexError::Compile`](/packages/regex/reference/regex/RegexError#variant-compile) for a pattern PCRE2 rejects or an unknown flag
-letter; [`RegexError::Runtime`](/packages/regex/reference/regex/RegexError#variant-runtime) when libpcre2-8 cannot be loaded.
+letter; [`RegexError::Runtime`](/packages/regex/reference/regex/RegexError#variant-runtime) when PCRE2 cannot allocate match data.
+A missing libpcre2-8 is a build mismatch, as for any `extern` block, and
+panics.
 
 ## Examples
 

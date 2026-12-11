@@ -9,7 +9,7 @@ name: "char_width"
 signature: "fn char_width(int cp) -> int"
 import: "use cli::width::{char_width};"
 origin: "package"
-source: "https://github.com/ardax-corp/coil-cli/blob/05669fce32782c1a5cb55fb2ecff2e1215cd0bfc/src/cli/width.coil#L567"
+source: "https://github.com/ardax-corp/coil-cli/blob/5755dcbef3011e222d011175bd1a5d6ddf9cbbe6/src/cli/width.coil#L567"
 order: 3
 ---
 

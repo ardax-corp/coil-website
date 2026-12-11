@@ -10,7 +10,7 @@ parent: "HpackInt"
 signature: "pub static fn new(int value, int next) -> HpackInt"
 import: "use http::hpack::{HpackInt};"
 origin: "package"
-source: "https://github.com/ardax-corp/coil-http/blob/ff451cfa7e0dc940487a1ab88a8e84412cc71127/src/http/hpack.coil#L23"
+source: "https://github.com/ardax-corp/coil-http/blob/aa2ead6d2fd3e827f5346ed3a4f2d6b95f78db2a/src/http/hpack.coil#L23"
 order: 0
 ---
 

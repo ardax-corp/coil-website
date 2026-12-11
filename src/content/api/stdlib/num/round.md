@@ -7,23 +7,40 @@ module: "num"
 kind: "fn"
 name: "round"
 signature: "fn round(float x) -> float"
+signatures: ["fn round(float x) -> float","fn round(float32 x) -> float32"]
 import: "use num::{round};"
 origin: "stdlib"
-source: "https://github.com/ardax-corp/coil-stdlib/blob/88dc9dc329c75d41081b17f35d2886415a2b7cd1/src/num.coil#L91"
+source: "https://github.com/ardax-corp/coil-stdlib/blob/cff44bb0c41ef887bbc5b4d15974e0e9642a5042/src/num.coil#L91"
 order: 6
 ---
 
 Rounds `x` to the nearest whole number; halves round away from zero.
 
-## Parameters
+### `fn round(float x) -> float`
+
+#### Parameters
 
 | Name | Type |
 |------|------|
 | `x` | `float` |
 
-## Returns
+#### Returns
 
 `float`
+
+### `fn round(float32 x) -> float32`
+
+Rounds `x` to the nearest whole number, halves away from zero.
+
+#### Parameters
+
+| Name | Type |
+|------|------|
+| `x` | `float32` |
+
+#### Returns
+
+`float32`
 
 ## Examples
 
