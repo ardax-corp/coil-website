@@ -109,6 +109,7 @@ export const groups: NavGroup[] = [
       { id: "language/signals", label: "Signals", hint: "Ctrl+C, `SIGTERM` and other signals: a handler, a clean stop with every `defer` run, and child processes." },
       { id: "language/native-code", label: "Native code", hint: "The JIT, compiled archives, native executables from `coil package` and the MIR interpreter." },
       { id: "language/cross-compiling", label: "Cross-compiling", hint: "`--target`: Windows, macOS and static Linux executables from any machine." },
+      { id: "tools/wire", label: "wire build tool", hint: "Build from a `wire.toml`: recipes, built-in coil steps, caching by content, parallel runs." },
       { id: "language/memory", label: "Memory", hint: "The collector, the nursery, early freeing and `region` blocks." },
       { id: "language/permissions", label: "Permissions", hint: "`--allow-read`, `--allow-net` and the reachability check." },
       { id: "language/panic", label: "Panics", hint: "`panic` and what aborts a program." },
