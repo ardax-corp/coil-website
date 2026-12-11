@@ -1,0 +1,36 @@
+{% import "macros.j2" as m %}
+{{ m.front(member, item) }}
+
+{% set d = member.docs %}
+{% set ns = namespace(linked=[d.summary_linked, d.body_linked], related=[{"id": item.id, "label": item.name, "summary": item.docs.summary}]) %}
+{% if d.summary %}
+{{ d.summary_linked | docs }}
+
+{% else %}
+*No documentation yet.*
+
+{% endif %}
+{% if d.body %}
+{{ d.body_linked | docs }}
+
+{% endif %}
+{% if member.kind == "method" and item.kind != "trait" %}
+Called on a `{{ item.name }}` value as `value.{{ member.name }}(…)`.
+
+{% endif %}
+{{ m.callable(member, d.sections) }}
+{% set ns.linked = ns.linked + (member.params | map(attribute="doc_linked") | select | list) %}
+{% for s in d.sections if s.title in ["Returns", "Errors", "Panics", "Safety"] %}
+{% set ns.linked = ns.linked + [s.linked] %}
+{% endfor %}
+{{ m.trailing(d.sections) }}
+{% for s in d.sections if s.title not in ["Examples", "Returns", "Errors", "Panics", "Safety", "See also"] %}
+{% set ns.linked = ns.linked + [s.linked] %}
+{% endfor %}
+{% for s in d.sections if s.title == "Examples" %}
+{% set ns.linked = ns.linked + [s.linked] %}
+{% endfor %}
+{% for o in item.members if o.kind in ["method", "static method"] and o.id != member.id %}
+{% set ns.related = ns.related + [{"id": o.id, "label": item.name ~ "::" ~ o.name, "summary": o.docs.summary}] %}
+{% endfor %}
+{{ m.see_also(member, ns.linked, ns.related) }}

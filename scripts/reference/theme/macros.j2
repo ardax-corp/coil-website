@@ -1,0 +1,155 @@
+{#- Pieces every page shares. Mirrors what scripts/sync-reference.mjs wrote. -#}
+{% macro kind_label(kind) -%}
+{{ {"fn": "Function", "method": "Method", "static method": "Associated function", "macro": "Macro", "class": "Class", "enum": "Enum", "trait": "Trait", "type": "Type alias", "const": "Constant", "primitive": "Primitive type", "keyword": "Keyword"}[kind] or kind }}
+{%- endmacro %}
+
+{% macro display(it) -%}
+{{ it.name }}{% if it.kind == "macro" %}!{% endif %}
+{%- endmacro %}
+
+{# Frontmatter of an item or member page. #}
+{% macro front(it, parent=none) -%}
+{% set name = (parent.name ~ "::" ~ it.name) if parent else display(it) %}
+{% set import_name = parent.name if parent else (none if it.kind in ["keyword", "primitive"] else it.name) %}
+---
+slug: {{ (library.vars.id_prefix ~ it.page) | json }}
+{% if library.vars.package %}
+package: {{ library.vars.package | json }}
+{% endif %}
+title: {{ name | json }}
+description: {{ ((it.docs.summary | plain) or (kind_label(it.kind) ~ " " ~ name ~ ".")) | json }}
+module: {{ module.path | json }}
+kind: {{ it.kind | json }}
+name: {{ it.name | json }}
+{% if parent %}
+parent: {{ parent.name | json }}
+{% endif %}
+{% if it.kind == "primitive" %}
+signature: {{ ("type " ~ it.name) | json }}
+{% elif it.kind != "keyword" %}
+signature: {{ it.signature | json }}
+{% endif %}
+{% if it.overloads %}
+signatures: {{ ([it.signature] + (it.overloads | map(attribute="signature") | list)) | json }}
+{% endif %}
+{% if import_name and not module.auto %}
+import: {{ ("use " ~ module.path ~ "::{" ~ import_name ~ "};") | json }}
+{% endif %}
+origin: {{ module.origin | json }}
+{% if module.auto %}
+auto: true
+{% endif %}
+source: {{ it.source.url | json }}
+order: {{ order }}
+---
+{%- endmacro %}
+
+{# Parameters, Returns, Errors / Panics / Safety, Contracts. #}
+{% macro callable(fn, sections, level="##") %}
+{% if fn.params %}
+{% set documented = fn.params | selectattr("doc") | list %}
+{{ level }} Parameters
+
+{% if documented %}
+| Name | Type | Description |
+|------|------|-------------|
+{% else %}
+| Name | Type |
+|------|------|
+{% endif %}
+{% for p in fn.params %}
+| `{{ p.name | cell }}` | `{{ p.type | cell }}{% if p.rest %}...{% endif %}` |{% if documented %} {{ (p.doc_linked or "") | inline | cell }} |{% endif %}
+
+{% endfor %}
+
+{% endif %}
+{% set ret = fn.returns if fn.returns and fn.returns != "unit" else none %}
+{% set returns = sections | selectattr("title", "eq", "Returns") | first %}
+{% if ret or returns %}
+{{ level }} Returns
+
+{% if ret %}
+`{{ ret }}`
+
+{% endif %}
+{% if returns %}
+{{ returns.linked | docs }}
+
+{% endif %}
+{% endif %}
+{% for name in ["Errors", "Panics", "Safety"] %}
+{% for s in sections if s.title == name %}
+{{ level }} {{ name }}
+
+{{ s.linked | docs }}
+
+{% endfor %}
+{% endfor %}
+{% set contracts = fn.clauses | selectattr("kind", "in", ["requires", "ensures"]) | list %}
+{% if contracts %}
+{{ level }} Contracts
+
+Checked according to `--contracts` (see [Contracts](/docs/language/contracts)).
+
+```coil
+{% for c in contracts %}
+{{ c.kind }} {{ c.text }}
+{% endfor %}
+```
+
+{% endif %}
+{% endmacro %}
+
+{# Sections the page does not place itself, then Examples. #}
+{% macro trailing(sections) %}
+{% for s in sections if s.title not in ["Examples", "Returns", "Errors", "Panics", "Safety", "See also"] %}
+## {{ s.title }}
+
+{{ s.linked | docs }}
+
+{% endfor %}
+{% for s in sections if s.title == "Examples" %}
+## Examples
+
+{{ s.linked | docs }}
+
+{% endfor %}
+{% endmacro %}
+
+{# An explicit "See also" section, or what the page links to and then
+   `related` ({id, label}), at most 8. #}
+{% macro see_also(it, linked, related) %}
+{% set explicit = it.docs.sections | selectattr("title", "eq", "See also") | first %}
+{% if explicit %}
+## See also
+
+{{ explicit.linked | docs }}
+
+{% else %}
+{% set ns = namespace(lines=[], seen=[page_of(it.id)]) %}
+{% for id in mentions(linked) %}
+{% set base = page_of(id) %}
+{% if base not in ns.seen %}
+{% set ns.seen = ns.seen + [base] %}
+{% if label(base) %}
+{% set ns.lines = ns.lines + ["- [`" ~ label(base) ~ "`](" ~ url(base) ~ ")"] %}
+{% endif %}
+{% endif %}
+{% endfor %}
+{% for r in related %}
+{% if r.id not in ns.seen and ns.lines | length < 8 %}
+{% set ns.seen = ns.seen + [r.id] %}
+{% set summary = r.summary | unlink | squash | first_sentence %}
+{% set ns.lines = ns.lines + ["- [`" ~ r.label ~ "`](" ~ url(r.id) ~ ")" ~ ((": " ~ summary) if summary else "")] %}
+{% endif %}
+{% endfor %}
+{% if ns.lines %}
+## See also
+
+{% for l in ns.lines %}
+{{ l }}
+{% endfor %}
+
+{% endif %}
+{% endif %}
+{% endmacro %}

@@ -1,0 +1,133 @@
+{% import "macros.j2" as m %}
+{{ m.front(item) }}
+
+{% set d = item.docs %}
+{% set ns = namespace(linked=[d.summary_linked, d.body_linked], related=[]) %}
+{% if d.summary %}
+{{ d.summary_linked | docs }}
+
+{% endif %}
+{% if d.body %}
+{{ d.body_linked | docs }}
+
+{% endif %}
+{% for o in module.items if o.kind == item.kind and o.id != item.id %}
+{% set ns.related = ns.related + [{"id": o.id, "label": m.display(o), "summary": o.docs.summary}] %}
+{% endfor %}
+{% if item.kind in ["class", "enum", "trait"] %}
+{% set members = item.members %}
+{% set variants = members | selectattr("kind", "eq", "variant") | list %}
+{% if variants %}
+## Variants
+
+{% for v in variants %}
+### `{{ v.signature }}` {{ "{#" ~ v.anchor ~ "}" }}
+
+{% if v.docs.raw %}
+{{ v.docs.linked | docs }}
+
+{% set ns.linked = ns.linked + [v.docs.linked] %}
+{% endif %}
+{% endfor %}
+{% endif %}
+{% set fields = members | selectattr("kind", "eq", "field") | list %}
+{% if fields %}
+## Fields
+
+| Field | Type | Description |
+|-------|------|-------------|
+{% for f in fields %}
+| `{{ f.name }}` | `{{ f.type | cell }}` | {{ f.docs.linked | inline | cell }} |
+{% set ns.linked = ns.linked + [f.docs.linked] %}
+{% endfor %}
+
+{% endif %}
+{% set assoc = members | selectattr("kind", "eq", "associated type") | list %}
+{% if assoc %}
+## Associated types
+
+{% for a in assoc %}
+- `{{ a.signature }}`{% if a.docs.raw %}: {{ a.docs.linked | inline }}{% endif %}
+
+{% set ns.linked = ns.linked + [a.docs.linked] %}
+{% endfor %}
+
+{% endif %}
+{% for title, kind in [["Associated functions", "static method"], ["Required methods" if item.kind == "trait" else "Methods", "method"]] %}
+{% set list = members | selectattr("kind", "eq", kind) | list %}
+{% if list %}
+## {{ title }}
+
+| Name | Description |
+|------|-------------|
+{% for x in list %}
+| [`{{ x.name }}`]({{ url(x.id) }}) | {{ x.docs.summary | unlink | squash | first_sentence | link_in(item.id, x.id) | inline | cell }} |
+{% endfor %}
+
+{% endif %}
+{% endfor %}
+{% set impls = item.trait_impls | rejectattr("derived") | list %}
+{% if impls %}
+## Trait implementations
+
+{% for t in impls %}
+- {% if t.trait_id and t.trait_id != item.id %}[`{{ t.trait }}`]({{ url(t.trait_id) }}){% else %}`{{ t.trait }}`{% endif %} for `{{ t.target }}`
+{% endfor %}
+
+{% endif %}
+{% if item.invariants %}
+## Invariants
+
+Checked according to `--contracts` (see [Contracts](/docs/language/contracts)).
+
+```coil
+{% for i in item.invariants %}
+invariant {{ i }}
+{% endfor %}
+```
+
+{% endif %}
+{% elif item.kind in ["fn", "macro"] %}
+{% if item.kind == "macro" %}
+Invoke it as `{{ item.name }}!(…)`; the arguments are passed as code (`Expr`), not values.
+
+{% endif %}
+{% if item.overloads %}
+{% for o in [item] + item.overloads %}
+{% if item.kind == "macro" %}
+### `{{ item.name }}!({{ o.params | map(attribute="name") | join(", ") }})`
+{% else %}
+### `{{ o.signature }}`
+{% endif %}
+
+{% if not loop.first and o.docs.summary %}
+{{ o.docs.summary_linked | docs }}
+
+{% set ns.linked = ns.linked + [o.docs.summary_linked] %}
+{% endif %}
+{{ m.callable(o, [], "####") }}
+{% set ns.linked = ns.linked + (o.params | map(attribute="doc_linked") | select | list) %}
+{% endfor %}
+{% else %}
+{{ m.callable(item, d.sections) }}
+{% set ns.linked = ns.linked + (item.params | map(attribute="doc_linked") | select | list) %}
+{% for s in d.sections if s.title in ["Returns", "Errors", "Panics", "Safety"] %}
+{% set ns.linked = ns.linked + [s.linked] %}
+{% endfor %}
+{% endif %}
+{% elif item.kind == "type" and item.value %}
+## Definition
+
+```coil
+type {{ item.name }} = {{ item.value }};
+```
+
+{% endif %}
+{{ m.trailing(d.sections) }}
+{% for s in d.sections if s.title not in ["Examples", "Returns", "Errors", "Panics", "Safety", "See also"] %}
+{% set ns.linked = ns.linked + [s.linked] %}
+{% endfor %}
+{% for s in d.sections if s.title == "Examples" %}
+{% set ns.linked = ns.linked + [s.linked] %}
+{% endfor %}
+{{ m.see_also(item, ns.linked, ns.related) }}

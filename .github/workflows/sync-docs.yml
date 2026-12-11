@@ -59,7 +59,7 @@ jobs:
           commit-message: "docs: sync API reference and package docs"
           title: "docs: sync API reference and package docs"
           body: |
-            Automated run of `scripts/sync-reference.mjs` and `scripts/sync-packages.mjs` against the default branches of coil-lang, coil-stdlib and the public packages.
+            Automated run of `scripts/sync-reference.mjs` (`coil doc` with scripts/reference/coil-doc.toml) and `scripts/sync-packages.mjs` against the default branches of coil-lang, coil-stdlib and the public packages.
 
             Review the diff (new or removed pages, changed docs) and merge. Pages also re-pin their `source:` links to the synced commits.
           assignees: DaGhostman

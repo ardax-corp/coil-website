@@ -33,7 +33,7 @@ function* markdownFiles(dir) {
   }
 }
 
-/** Frontmatter written by scripts/sync-reference.mjs: one `key: <JSON value>` per line. */
+/** Frontmatter `coil doc` writes (scripts/reference/theme): one `key: <JSON value>` per line. */
 function frontmatter(text) {
   const m = text.match(/^---\n([\s\S]*?)\n---/);
   const data = {};
