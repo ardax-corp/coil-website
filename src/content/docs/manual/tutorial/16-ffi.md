@@ -119,6 +119,9 @@ settings live in `coil.toml` under `[ffi]` and in `coil.lock`; see
 | `extern struct Point { x: int32, y: int32 };` | a C struct passed by value |
 | `extern struct Mat4 { m: [float32; 16] };` | a C struct with an array field (`float m[16]`) |
 | `Vec<Point>` (of an `extern struct`) | `Point *`, a packed C array of the structs (see [Arrays of structs](#arrays-of-structs)) |
+| `readonly Point` | `const Point *` (see [Structs by pointer](#structs-by-pointer)) |
+| `mut Point` | `Point *` that C fills or changes |
+| `readonly Vec<Point>` | `const Point *`, a packed C array C only reads |
 
 A function without `->` returns nothing (`void`). A C function that takes a
 variable number of arguments is declared with a trailing `...`:
@@ -371,7 +374,49 @@ fn main() {
 ```
 
 The array is a copy made for the call: C must not keep its pointer. A result
-cannot be an array of structs.
+cannot be an array of structs. Declare the parameter `readonly Vec<S>` when C
+only reads the array (`const S *`): nothing is copied back after the call.
+
+## Structs by pointer
+
+Most large C APIs take structs by pointer: `const S *` for one they read, and
+`S *` for one they fill in. Write the parameter `readonly S` for the first and
+`mut S` for the second. A `mut` parameter's argument is written `mut place`,
+so the call shows which variable C changes. After the call, C's bytes go back
+into that record's fields.
+
+```c
+typedef struct { uint32_t width; uint32_t height; float scale; } Info;
+void info_fill(Info *out);
+uint64_t info_area(const Info *in);
+```
+
+```coil ignore
+use io::sync::{println};
+use string::{format};
+
+extern struct Info {
+    width: uint32,
+    height: uint32,
+    scale: float32,
+};
+
+extern "geom" {
+    fn info_fill(mut Info out);
+    fn info_area(readonly Info info) -> uint64;
+}
+
+fn main() {
+    let info: Info = { width: 0, height: 0, scale: 0.0 };
+    info_fill(mut info);
+    let _ = println(format("%i %i", info.width, info_area(info)));
+}
+```
+
+Records are shared by reference, so another name for the same record sees the
+new values too, as it would after `info.width = 640`. The argument must be a
+variable, a field or an element: a temporary record would lose what C writes.
+A struct result stays by value (`-> Info`).
 
 ## Loading at run time
 
