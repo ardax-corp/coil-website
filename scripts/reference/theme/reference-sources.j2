@@ -1,0 +1,5 @@
+{
+{% for lib in docset.libraries if lib.key == "lang" %}
+  {{ lib.repo | json }}: {{ lib.commit | json }}
+{% endfor %}
+}

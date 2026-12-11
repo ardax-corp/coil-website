@@ -1,0 +1,63 @@
+{% import "macros.j2" as m %}
+{% set mid = library.key ~ "/" ~ module.path %}
+---
+slug: {{ (library.vars.id_prefix ~ module.page ~ "/index") | json }}
+{% if library.vars.package %}
+package: {{ library.vars.package | json }}
+{% endif %}
+title: {{ (module.title or module.path) | json }}
+description: {{ (module.description or ("The " ~ module.path ~ " module.")) | json }}
+module: {{ module.path | json }}
+kind: "module"
+name: {{ module.path | json }}
+origin: {{ module.origin | json }}
+auto: {{ module.auto | json }}
+order: {{ order }}
+---
+
+{% if module.docs.raw %}
+{{ module.docs.linked | docs }}
+
+{% endif %}
+{% if module.origin == "builtin" %}
+Built into the compiler.
+{% elif module.origin == "embedded" %}
+Written in Coil and shipped inside the compiler.
+{% elif module.origin == "stdlib" %}
+Part of [coil-stdlib](/packages/stdlib), not the compiler. spool projects declare it as their `stdlib` dependency (`spool new` adds it); with plain `coil`, pass `--root` with the `src` of a coil-stdlib checkout.
+{% elif module.origin == "package" %}
+Part of the [{{ library.key }}](/packages/{{ library.key }}) package ([{{ library.repo }}](https://github.com/ardax-corp/{{ library.repo }})), not the compiler or coil-stdlib. Add it to `[dependencies]` in `coil.toml` to use it (see the [package overview](/packages/{{ library.key }})).
+{% endif %}
+
+{% if not module.auto and module.items %}
+Import what you use (`use path::*` is not allowed):
+
+```coil
+use {{ module.path }}::{ {{- module.items[:2] | map(attribute="name") | join(", ") -}} };
+```
+
+{% endif %}
+{% if module.submodules %}
+## Modules
+
+| Module | Description |
+|--------|-------------|
+{% for path in module.submodules %}
+{% set sub = lookup(library.key ~ "/" ~ path) %}
+| [`{{ path }}`]({{ url(library.key ~ "/" ~ path) }}) | {{ (sub.description or "") | cell }} |
+{% endfor %}
+
+{% endif %}
+{% for title, kinds in [["Types", ["class", "enum", "primitive"]], ["Traits", ["trait"]], ["Type aliases", ["type"]], ["Constants", ["const"]], ["Macros", ["macro"]], ["Functions", ["fn"]], ["Keywords", ["keyword"]]] %}
+{% set items = module.items | selectattr("kind", "in", kinds) | list %}
+{% if items %}
+## {{ title }}
+
+| Name | Description |
+|------|-------------|
+{% for it in items %}
+| [`{{ m.display(it) }}`]({{ url(it.id) }}) | {{ it.docs.summary | first_sentence | link_in(mid, it.id) | inline | cell }} |
+{% endfor %}
+
+{% endif %}
+{% endfor %}

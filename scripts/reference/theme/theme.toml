@@ -1,0 +1,15 @@
+# The site's theme for `coil doc`: Markdown pages with the frontmatter the
+# `reference` and `api` collections read (src/content.config.ts), absolute
+# links under each library's base URL, and sources.json with the commits
+# each page's `source:` links point at.
+format = "markdown"
+extension = "md"
+links = "absolute"
+
+[[extra]]
+template = "reference-sources.j2"
+output = "reference/sources.json"
+
+[[extra]]
+template = "api-sources.j2"
+output = "api/sources.json"

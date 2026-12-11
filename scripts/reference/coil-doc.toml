@@ -1,0 +1,260 @@
+# `coil doc` configuration for the site's API reference. Run it through
+# `npm run sync:reference` (scripts/sync-reference.mjs), which puts the
+# coil-lang, coil-stdlib and package checkouts under .reference/ first.
+#
+# Three kinds of library, each in its own place on the site:
+#   - the language (the compiler's builtin doc stubs and embedded modules)
+#     -> src/content/reference/, served under /docs/reference;
+#   - the standard library -> src/content/api/stdlib/, under
+#     /packages/stdlib/reference;
+#   - each package -> src/content/api/<package>/, under
+#     /packages/<package>/reference. A package with no `///` docs gets no
+#     pages; its synced guide stays its docs.
+# `deps` are the libraries a library's docs may link to, tried after its own
+# names (a package's coil.toml dependencies, then stdlib and the language).
+# Keep the package list in sync with src/lib/packages.ts (public
+# repositories only).
+#
+# Hand-written module introductions: intros/<module>.md for the language,
+# packages/<package>/<module>.md for the stdlib and packages (module path
+# with `::` as `/`). New modules can use `//!` docs in the source instead.
+
+[output]
+dir = "../../src/content"
+theme = "theme"
+clean_dirs = ["reference", "api"]
+
+[[library]]
+key = "lang"
+name = "Coil"
+origin = "builtin"
+repo = "coil-lang"
+repo_dir = "../../.reference/coil-lang"
+builtins = "../../.reference/coil-lang"
+source_url = "https://github.com/ardax-corp/coil-lang/blob/{commit}/{path}#L{line}"
+intros = "intros"
+deps = ["stdlib"]
+out = "reference"
+base_url = "/docs/reference"
+vars = { id_prefix = "" }
+
+[[library]]
+key = "stdlib"
+name = "coil-stdlib"
+origin = "stdlib"
+repo = "coil-stdlib"
+root = "../../.reference/coil-stdlib/src"
+source_url = "https://github.com/ardax-corp/coil-stdlib/blob/{commit}/{path}#L{line}"
+intros = "packages/stdlib"
+deps = ["lang"]
+out = "api/stdlib"
+base_url = "/packages/stdlib/reference"
+vars = { id_prefix = "stdlib/", package = "stdlib" }
+
+[[library]]
+key = "json"
+name = "coil-json"
+origin = "package"
+repo = "coil-json"
+root = "../../.reference/coil-json/src"
+source_url = "https://github.com/ardax-corp/coil-json/blob/{commit}/{path}#L{line}"
+intros = "packages/json"
+deps = ["stdlib", "lang"]
+out = "api/json"
+base_url = "/packages/json/reference"
+vars = { id_prefix = "json/", package = "json" }
+
+[[library]]
+key = "toml"
+name = "coil-toml"
+origin = "package"
+repo = "coil-toml"
+root = "../../.reference/coil-toml/src"
+source_url = "https://github.com/ardax-corp/coil-toml/blob/{commit}/{path}#L{line}"
+intros = "packages/toml"
+deps = ["stdlib", "lang"]
+out = "api/toml"
+base_url = "/packages/toml/reference"
+vars = { id_prefix = "toml/", package = "toml" }
+
+[[library]]
+key = "msgpack"
+name = "coil-msgpack"
+origin = "package"
+repo = "coil-msgpack"
+root = "../../.reference/coil-msgpack/src"
+source_url = "https://github.com/ardax-corp/coil-msgpack/blob/{commit}/{path}#L{line}"
+intros = "packages/msgpack"
+deps = ["stdlib", "lang"]
+out = "api/msgpack"
+base_url = "/packages/msgpack/reference"
+vars = { id_prefix = "msgpack/", package = "msgpack" }
+
+[[library]]
+key = "csv"
+name = "coil-csv"
+origin = "package"
+repo = "coil-csv"
+root = "../../.reference/coil-csv/src"
+source_url = "https://github.com/ardax-corp/coil-csv/blob/{commit}/{path}#L{line}"
+intros = "packages/csv"
+deps = ["stdlib", "lang"]
+out = "api/csv"
+base_url = "/packages/csv/reference"
+vars = { id_prefix = "csv/", package = "csv" }
+
+[[library]]
+key = "http"
+name = "coil-http"
+origin = "package"
+repo = "coil-http"
+root = "../../.reference/coil-http/src"
+source_url = "https://github.com/ardax-corp/coil-http/blob/{commit}/{path}#L{line}"
+intros = "packages/http"
+deps = ["tls", "stdlib", "lang"]
+out = "api/http"
+base_url = "/packages/http/reference"
+vars = { id_prefix = "http/", package = "http" }
+
+[[library]]
+key = "url"
+name = "coil-url"
+origin = "package"
+repo = "coil-url"
+root = "../../.reference/coil-url/src"
+source_url = "https://github.com/ardax-corp/coil-url/blob/{commit}/{path}#L{line}"
+intros = "packages/url"
+deps = ["stdlib", "lang"]
+out = "api/url"
+base_url = "/packages/url/reference"
+vars = { id_prefix = "url/", package = "url" }
+
+[[library]]
+key = "tls"
+name = "coil-tls"
+origin = "package"
+repo = "coil-tls"
+root = "../../.reference/coil-tls/src"
+source_url = "https://github.com/ardax-corp/coil-tls/blob/{commit}/{path}#L{line}"
+intros = "packages/tls"
+deps = ["stdlib", "lang"]
+out = "api/tls"
+base_url = "/packages/tls/reference"
+vars = { id_prefix = "tls/", package = "tls" }
+
+[[library]]
+key = "crypto"
+name = "coil-crypto"
+origin = "package"
+repo = "coil-crypto"
+root = "../../.reference/coil-crypto/src"
+source_url = "https://github.com/ardax-corp/coil-crypto/blob/{commit}/{path}#L{line}"
+intros = "packages/crypto"
+deps = ["stdlib", "lang"]
+out = "api/crypto"
+base_url = "/packages/crypto/reference"
+vars = { id_prefix = "crypto/", package = "crypto" }
+
+[[library]]
+key = "regex"
+name = "coil-regex"
+origin = "package"
+repo = "coil-regex"
+root = "../../.reference/coil-regex/src"
+source_url = "https://github.com/ardax-corp/coil-regex/blob/{commit}/{path}#L{line}"
+intros = "packages/regex"
+deps = ["stdlib", "lang"]
+out = "api/regex"
+base_url = "/packages/regex/reference"
+vars = { id_prefix = "regex/", package = "regex" }
+
+[[library]]
+key = "deflate"
+name = "coil-deflate"
+origin = "package"
+repo = "coil-deflate"
+root = "../../.reference/coil-deflate/src"
+source_url = "https://github.com/ardax-corp/coil-deflate/blob/{commit}/{path}#L{line}"
+intros = "packages/deflate"
+deps = ["stdlib", "lang"]
+out = "api/deflate"
+base_url = "/packages/deflate/reference"
+vars = { id_prefix = "deflate/", package = "deflate" }
+
+[[library]]
+key = "gzip"
+name = "coil-gzip"
+origin = "package"
+repo = "coil-gzip"
+root = "../../.reference/coil-gzip/src"
+source_url = "https://github.com/ardax-corp/coil-gzip/blob/{commit}/{path}#L{line}"
+intros = "packages/gzip"
+deps = ["deflate", "stdlib", "lang"]
+out = "api/gzip"
+base_url = "/packages/gzip/reference"
+vars = { id_prefix = "gzip/", package = "gzip" }
+
+[[library]]
+key = "time"
+name = "coil-time"
+origin = "package"
+repo = "coil-time"
+root = "../../.reference/coil-time/src"
+source_url = "https://github.com/ardax-corp/coil-time/blob/{commit}/{path}#L{line}"
+intros = "packages/time"
+deps = ["stdlib", "lang"]
+out = "api/time"
+base_url = "/packages/time/reference"
+vars = { id_prefix = "time/", package = "time" }
+
+[[library]]
+key = "uuid"
+name = "coil-uuid"
+origin = "package"
+repo = "coil-uuid"
+root = "../../.reference/coil-uuid/src"
+source_url = "https://github.com/ardax-corp/coil-uuid/blob/{commit}/{path}#L{line}"
+intros = "packages/uuid"
+deps = ["crypto", "time", "stdlib", "lang"]
+out = "api/uuid"
+base_url = "/packages/uuid/reference"
+vars = { id_prefix = "uuid/", package = "uuid" }
+
+[[library]]
+key = "log"
+name = "coil-log"
+origin = "package"
+repo = "coil-log"
+root = "../../.reference/coil-log/src"
+source_url = "https://github.com/ardax-corp/coil-log/blob/{commit}/{path}#L{line}"
+intros = "packages/log"
+deps = ["time", "stdlib", "lang"]
+out = "api/log"
+base_url = "/packages/log/reference"
+vars = { id_prefix = "log/", package = "log" }
+
+[[library]]
+key = "cli"
+name = "coil-cli"
+origin = "package"
+repo = "coil-cli"
+root = "../../.reference/coil-cli/src"
+source_url = "https://github.com/ardax-corp/coil-cli/blob/{commit}/{path}#L{line}"
+intros = "packages/cli"
+deps = ["stdlib", "lang"]
+out = "api/cli"
+base_url = "/packages/cli/reference"
+vars = { id_prefix = "cli/", package = "cli" }
+
+[[library]]
+key = "tui"
+name = "coil-tui"
+origin = "package"
+repo = "coil-tui"
+root = "../../.reference/coil-tui/src"
+source_url = "https://github.com/ardax-corp/coil-tui/blob/{commit}/{path}#L{line}"
+intros = "packages/tui"
+deps = ["cli", "stdlib", "lang"]
+out = "api/tui"
+base_url = "/packages/tui/reference"
+vars = { id_prefix = "tui/", package = "tui" }
