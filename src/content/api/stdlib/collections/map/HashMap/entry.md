@@ -10,11 +10,11 @@ parent: "HashMap"
 signature: "pub fn entry(K k) -> Entry<K, V>"
 import: "use collections::map::{HashMap};"
 origin: "stdlib"
-source: "https://github.com/ardax-corp/coil-stdlib/blob/88dc9dc329c75d41081b17f35d2886415a2b7cd1/src/collections/map.coil#L379"
+source: "https://github.com/ardax-corp/coil-stdlib/blob/cff44bb0c41ef887bbc5b4d15974e0e9642a5042/src/collections/map.coil#L438"
 order: 14
 ---
 
-The place of `k` in the map, looked up once: [`or_insert`](/packages/stdlib/reference/collections/map/HashMap/or_insert), [`and_update`](/packages/stdlib/reference/collections/map/HashMap/and_update) and the other `Entry` methods work on it.
+The place of `k` in the map, looked up once: [`or_insert`](/packages/stdlib/reference/collections/map/HashMap/or_insert), [`and_update`](/packages/stdlib/reference/collections/map/HashMap/and_update) and the other [`Entry`](/packages/stdlib/reference/collections/map/Entry) methods work on it.
 
 Called on a `HashMap` value as `value.entry(…)`.
 
@@ -43,9 +43,9 @@ assert!(m.entry("a").exists() && !m.entry("b").exists());
 
 - [`HashMap::or_insert`](/packages/stdlib/reference/collections/map/HashMap/or_insert)
 - [`HashMap::and_update`](/packages/stdlib/reference/collections/map/HashMap/and_update)
+- [`collections::map::Entry`](/packages/stdlib/reference/collections/map/Entry)
 - [`HashMap`](/packages/stdlib/reference/collections/map/HashMap): A hash map from keys of type `K` to values of type `V`.
 - [`HashMap::with_capacity`](/packages/stdlib/reference/collections/map/HashMap/with_capacity): Creates an empty map with room for `cap` entries before it grows.
 - [`HashMap::new`](/packages/stdlib/reference/collections/map/HashMap/new): Creates an empty map.
 - [`HashMap::len`](/packages/stdlib/reference/collections/map/HashMap/len): Returns the number of entries.
 - [`HashMap::is_empty`](/packages/stdlib/reference/collections/map/HashMap/is_empty): Returns `true` when the map has no entries.
-- [`HashMap::capacity`](/packages/stdlib/reference/collections/map/HashMap/capacity): Returns how many entries the map holds before it grows.

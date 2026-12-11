@@ -9,7 +9,7 @@ name: "ed25519_verify"
 signature: "fn ed25519_verify(Vec<byte> public_key, Vec<byte> msg, Vec<byte> sig) -> Result<bool, CryptoError>"
 import: "use crypto::{ed25519_verify};"
 origin: "package"
-source: "https://github.com/ardax-corp/coil-crypto/blob/0f059437ce1964f08ad14012792b3c7852d57b79/src/crypto.coil#L660"
+source: "https://github.com/ardax-corp/coil-crypto/blob/1eac96d16b2ad3d3c170cf76952e837e80f938cf/src/crypto.coil#L574"
 order: 19
 ---
 

@@ -9,7 +9,7 @@ name: "encode_frame"
 signature: "fn encode_frame(H2Frame f) -> Vec<byte>"
 import: "use http::h2::{encode_frame};"
 origin: "package"
-source: "https://github.com/ardax-corp/coil-http/blob/ff451cfa7e0dc940487a1ab88a8e84412cc71127/src/http/h2.coil#L247"
+source: "https://github.com/ardax-corp/coil-http/blob/aa2ead6d2fd3e827f5346ed3a4f2d6b95f78db2a/src/http/h2.coil#L247"
 order: 29
 ---
 

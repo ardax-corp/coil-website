@@ -2,7 +2,7 @@
 slug: "json/json/JsonValue/at"
 package: "json"
 title: "JsonValue::at"
-description: "Element i (0-based) of an array."
+description: "Element i (0-based) of an array, in constant time."
 module: "json"
 kind: "method"
 name: "at"
@@ -10,11 +10,11 @@ parent: "JsonValue"
 signature: "pub fn at(int i) -> Option<JsonValue>"
 import: "use json::{JsonValue};"
 origin: "package"
-source: "https://github.com/ardax-corp/coil-json/blob/7656cabca9b22bca27c2968e9781a6eb6b45132a/src/json.coil#L414"
+source: "https://github.com/ardax-corp/coil-json/blob/69be575a87881375d5d3bcdd0cf9c02a19e454fc/src/json.coil#L310"
 order: 15
 ---
 
-Element `i` (0-based) of an array.
+Element `i` (0-based) of an array, in constant time.
 
 Returns `None` when `i` is out of range or this is not an array.
 

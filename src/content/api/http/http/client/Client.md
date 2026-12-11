@@ -9,7 +9,7 @@ name: "Client"
 signature: "class Client"
 import: "use http::client::{Client};"
 origin: "package"
-source: "https://github.com/ardax-corp/coil-http/blob/ff451cfa7e0dc940487a1ab88a8e84412cc71127/src/http/client.coil#L79"
+source: "https://github.com/ardax-corp/coil-http/blob/aa2ead6d2fd3e827f5346ed3a4f2d6b95f78db2a/src/http/client.coil#L88"
 order: 0
 ---
 
@@ -27,10 +27,12 @@ connection preface is sent straight away); `https://` offers ALPN
 `h2,http/1.1` and falls back to HTTP/1.1 on the same connection when the
 server does not pick [`h2`](/packages/http/reference/http/h2).
 
-HTTPS certificates are verified against the bundled webpki roots through coil-tls. The
-program needs `--allow-net`, and for HTTPS also `--allow-attach` and the
-`libtls` grants (see the package README). There are no redirects, cookies or
-timeouts; a non-2xx status is an ordinary `Ok` response.
+HTTPS certificates are verified against the bundled webpki roots through coil-tls,
+plus any [`ca_file`](/packages/http/reference/http/client/Client/ca_file). The program needs `--allow-net`, and for HTTPS the `libtls`
+grants (see the package README). [`proxy`](/packages/http/reference/http/client/Client/proxy) / [`proxy_from_env`](/packages/http/reference/http/client/Client/proxy_from_env) tunnel requests
+through an HTTP proxy, [`follow_redirects`](/packages/http/reference/http/client/Client/follow_redirects) follows 3xx answers (off by default),
+[`connect_timeout`](/packages/http/reference/http/client/Client/connect_timeout) bounds connecting, and [`open`](/packages/http/reference/http/client/Client/open) streams a large body. There are
+no cookies; a non-2xx status is an ordinary `Ok` response.
 
 Call [`close`](/packages/http/reference/http/client/Client/close) when done: dropping the client closes its sockets only when the
 garbage collector runs.
@@ -46,9 +48,15 @@ garbage collector runs.
 | Name | Description |
 |------|-------------|
 | [`no_pool`](/packages/http/reference/http/client/Client/no_pool) | Turns pooling off: later requests send `Connection: close` and close their connection after the response. |
+| [`proxy`](/packages/http/reference/http/client/Client/proxy) | Sends every later HTTP/1.1 request through the HTTP proxy at `url` (`http://[user:password@]host[:port]`), as a CONNECT tunnel; see `Proxy::parse` for its errors. |
+| [`proxy_from_env`](/packages/http/reference/http/client/Client/proxy_from_env) | Takes the proxy from the environment as curl does: `HTTPS_PROXY`, else `HTTP_PROXY`, else `ALL_PROXY` (lower-case names first), with `NO_PROXY` hosts going direct. |
+| [`ca_file`](/packages/http/reference/http/client/Client/ca_file) | Trusts the PEM certificates in the file at `path` for `https`, on top of the bundled Mozilla roots (a company CA, or a proxy that inspects TLS). |
+| [`connect_timeout`](/packages/http/reference/http/client/Client/connect_timeout) | Fails connecting (the TCP connect, and the TLS handshake for `https`) when either takes longer than `ms` milliseconds, with `Io(TimedOut)` / `Tls`; 0 or less (the default) waits as long as it takes. |
+| [`follow_redirects`](/packages/http/reference/http/client/Client/follow_redirects) | Follows up to `n` redirects (301, 302, 303, 307, 308) in [`send`](/packages/http/reference/http/client/Client/send), [`get`](/packages/http/reference/http/client/Client/get), [`post`](/packages/http/reference/http/client/Client/post) and [`open`](/packages/http/reference/http/client/Client/open); 0 (the default) returns the 3xx response as it is. |
 | [`close`](/packages/http/reference/http/client/Client/close) | Closes every pooled HTTP/1.1 connection and the HTTP/2 session. |
 | [`request_send`](/packages/http/reference/http/client/Client/request_send) | Sends an already serialized request head plus `body` to `u` and reads one response. |
 | [`send`](/packages/http/reference/http/client/Client/send) | Sends `req` over HTTP/1.1 and returns the response. |
+| [`open`](/packages/http/reference/http/client/Client/open) | Sends `req` over HTTP/1.1 on a connection of its own and returns once the status line and header fields are in, with the body still to be read from the returned `BodyStream`; for downloads too large to hold in memory, or to show progress. |
 | [`get`](/packages/http/reference/http/client/Client/get) | Sends `GET url` over HTTP/1.1. |
 | [`post`](/packages/http/reference/http/client/Client/post) | Sends `POST url` with `body` over HTTP/1.1. |
 | [`h2_get`](/packages/http/reference/http/client/Client/h2_get) | Sends `GET url` over HTTP/2 (HTTP/1.1 when an `https://` server does not select [`h2`](/packages/http/reference/http/h2)). |
@@ -87,4 +95,10 @@ fn main() {
 - [`Client::h2_post`](/packages/http/reference/http/client/Client/h2_post)
 - [`Client::h2_send`](/packages/http/reference/http/client/Client/h2_send)
 - [`http::h2`](/packages/http/reference/http/h2)
+- [`Client::ca_file`](/packages/http/reference/http/client/Client/ca_file)
+- [`Client::proxy`](/packages/http/reference/http/client/Client/proxy)
+- [`Client::proxy_from_env`](/packages/http/reference/http/client/Client/proxy_from_env)
+- [`Client::follow_redirects`](/packages/http/reference/http/client/Client/follow_redirects)
+- [`Client::connect_timeout`](/packages/http/reference/http/client/Client/connect_timeout)
+- [`Client::open`](/packages/http/reference/http/client/Client/open)
 - [`Client::close`](/packages/http/reference/http/client/Client/close)

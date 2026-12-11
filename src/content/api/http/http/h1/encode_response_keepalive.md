@@ -9,7 +9,7 @@ name: "encode_response_keepalive"
 signature: "fn encode_response_keepalive(Response r) -> Vec<byte>"
 import: "use http::h1::{encode_response_keepalive};"
 origin: "package"
-source: "https://github.com/ardax-corp/coil-http/blob/ff451cfa7e0dc940487a1ab88a8e84412cc71127/src/http/h1.coil#L330"
+source: "https://github.com/ardax-corp/coil-http/blob/aa2ead6d2fd3e827f5346ed3a4f2d6b95f78db2a/src/http/h1.coil#L330"
 order: 3
 ---
 

@@ -9,7 +9,7 @@ name: "render_diff"
 signature: "fn render_diff(Buffer prev, Buffer next, ColorLevel level) -> string"
 import: "use cli::screen::{render_diff};"
 origin: "package"
-source: "https://github.com/ardax-corp/coil-cli/blob/05669fce32782c1a5cb55fb2ecff2e1215cd0bfc/src/cli/screen.coil#L266"
+source: "https://github.com/ardax-corp/coil-cli/blob/5755dcbef3011e222d011175bd1a5d6ddf9cbbe6/src/cli/screen.coil#L267"
 order: 10
 ---
 
@@ -49,5 +49,5 @@ assert!(render_diff(a, b, ColorLevel::None) == "\e[2;4H\e[0mx\e[0m");
 - [`double_box`](/packages/cli/reference/cli/screen/double_box): Double lines: `╔═╗`.
 - [`ascii_box`](/packages/cli/reference/cli/screen/ascii_box): Plain ASCII for terminals without box drawing: `+-+`.
 - [`buffer`](/packages/cli/reference/cli/screen/fn.buffer): A `cols` by `rows` buffer of blank cells.
+- [`render_lines`](/packages/cli/reference/cli/screen/render_lines): The buffer as lines of text for printing inline (command output, not a full-screen app): no cursor moves, one `\n`-terminated line per row, SGR codes only where the style changes, and each row's trailing unstyled blanks dropped.
 - [`render_full`](/packages/cli/reference/cli/screen/render_full): The whole buffer: clear, then every row.
-- [`screen`](/packages/cli/reference/cli/screen/fn.screen): A `cols` by `rows` screen rendering at `level`; the first `present` redraws everything.

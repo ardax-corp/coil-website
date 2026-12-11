@@ -9,7 +9,7 @@ name: "size_or"
 signature: "fn size_or(Stream s, int cols, int rows) -> (int, int)"
 import: "use cli::term::{size_or};"
 origin: "package"
-source: "https://github.com/ardax-corp/coil-cli/blob/05669fce32782c1a5cb55fb2ecff2e1215cd0bfc/src/cli/term.coil#L60"
+source: "https://github.com/ardax-corp/coil-cli/blob/5755dcbef3011e222d011175bd1a5d6ddf9cbbe6/src/cli/term.coil#L60"
 order: 5
 ---
 

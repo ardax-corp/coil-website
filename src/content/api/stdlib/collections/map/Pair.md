@@ -9,7 +9,7 @@ name: "Pair"
 signature: "class Pair<K, V>"
 import: "use collections::map::{Pair};"
 origin: "stdlib"
-source: "https://github.com/ardax-corp/coil-stdlib/blob/88dc9dc329c75d41081b17f35d2886415a2b7cd1/src/collections/map.coil#L6"
+source: "https://github.com/ardax-corp/coil-stdlib/blob/cff44bb0c41ef887bbc5b4d15974e0e9642a5042/src/collections/map.coil#L7"
 order: 0
 ---
 
@@ -25,4 +25,5 @@ One key-value pair, as [`HashMap`](/packages/stdlib/reference/collections/map/Ha
 ## See also
 
 - [`collections::map::HashMap`](/packages/stdlib/reference/collections/map/HashMap)
+- [`Entry`](/packages/stdlib/reference/collections/map/Entry): One key's place in a `HashMap`, from `HashMap::entry`: a view that borrows the map, so its methods write the map itself.
 - [`HashMapIter`](/packages/stdlib/reference/collections/map/HashMapIter): An iterator over the entries of a `HashMap`, from `HashMap::iter`.

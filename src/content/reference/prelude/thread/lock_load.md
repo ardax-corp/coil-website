@@ -8,7 +8,7 @@ name: "lock_load"
 signature: "fn lock_load<T>(Mutex<T> m) -> Result<T, LockError>"
 origin: "builtin"
 auto: true
-source: "https://github.com/ardax-corp/coil-lang/blob/556df92a915bd58d39fe7e4a93775bb352214252/compiler/src/builtin_docs/prelude/thread.coil#L45"
+source: "https://github.com/ardax-corp/coil-lang/blob/9b3e6afee4e9d2b47b7ffc2bf8db5d105b967abe/compiler/src/builtin_docs/prelude/thread.coil#L45"
 order: 2
 ---
 

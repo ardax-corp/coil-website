@@ -8,7 +8,7 @@ kind: "module"
 name: "text"
 origin: "stdlib"
 auto: false
-order: 26
+order: 27
 ---
 
 Offsets are byte offsets, as everywhere in Coil. Functions that cut a string return a [`Result`](/docs/reference/prelude/Result), because a cut inside a multi-byte character is an error. The compiler-provided [`string`](/docs/reference/string) module has `format` and the UTF-8 conversions.
@@ -18,13 +18,14 @@ Part of [coil-stdlib](/packages/stdlib), not the compiler. spool projects declar
 Import what you use (`use path::*` is not allowed):
 
 ```coil
-use text::{Span, Pattern};
+use text::{Lines, Span};
 ```
 
 ## Types
 
 | Name | Description |
 |------|-------------|
+| [`Lines`](/packages/stdlib/reference/text/Lines) | The lines of a text, one at a time, as [[`Text::lines`](/packages/stdlib/reference/text/Text/lines)] gives them. |
 | [`Span`](/packages/stdlib/reference/text/Span) | A match: the byte offsets `start..end` of the matched text. |
 
 ## Traits

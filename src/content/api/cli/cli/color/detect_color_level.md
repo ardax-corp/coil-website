@@ -9,7 +9,7 @@ name: "detect_color_level"
 signature: "fn detect_color_level( bool tty, Option<string> no_color, Option<string> force_color, Option<string> colorterm, Option<string> term_name, ) -> ColorLevel"
 import: "use cli::color::{detect_color_level};"
 origin: "package"
-source: "https://github.com/ardax-corp/coil-cli/blob/05669fce32782c1a5cb55fb2ecff2e1215cd0bfc/src/cli/color.coil#L43"
+source: "https://github.com/ardax-corp/coil-cli/blob/5755dcbef3011e222d011175bd1a5d6ddf9cbbe6/src/cli/color.coil#L43"
 order: 1
 ---
 

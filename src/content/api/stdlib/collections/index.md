@@ -30,6 +30,7 @@ use collections::{sort, sort_by};
 | [`collections::index`](/packages/stdlib/reference/collections/index) |  |
 | [`collections::list`](/packages/stdlib/reference/collections/list) | List: a singly-linked list. |
 | [`collections::map`](/packages/stdlib/reference/collections/map) | HashMap: a hash map from keys to values. |
+| [`collections::ring`](/packages/stdlib/reference/collections/ring) |  |
 | [`collections::set`](/packages/stdlib/reference/collections/set) | HashSet: a set of unique values. |
 | [`collections::tree`](/packages/stdlib/reference/collections/tree) | TreeMap: a map that keeps its keys in sorted order. |
 | [`collections::vec`](/packages/stdlib/reference/collections/vec) | Functional helpers for Vec: map, filter, fold, chunks, windows, partition, search. |

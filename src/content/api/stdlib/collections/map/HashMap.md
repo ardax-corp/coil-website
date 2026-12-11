@@ -9,7 +9,7 @@ name: "HashMap"
 signature: "class HashMap<K, V>"
 import: "use collections::map::{HashMap};"
 origin: "stdlib"
-source: "https://github.com/ardax-corp/coil-stdlib/blob/88dc9dc329c75d41081b17f35d2886415a2b7cd1/src/collections/map.coil#L48"
+source: "https://github.com/ardax-corp/coil-stdlib/blob/cff44bb0c41ef887bbc5b4d15974e0e9642a5042/src/collections/map.coil#L49"
 order: 1
 ---
 
@@ -33,8 +33,9 @@ one-call forms [`or_insert`](/packages/stdlib/reference/collections/map/HashMap/
 
 | Field | Type | Description |
 |-------|------|-------------|
-| `idx` | `KeyIndex<K>` | Keys to slots, in insertion order. Prefer the map's methods. |
-| `vals` | `Vec<V>` | Each slot's value, removed slots included until the index compacts. Prefer [`values()`](/packages/stdlib/reference/collections/map/HashMap/values). |
+| `ix` | `Vec<int>` | The map table: keys' hashes to slots, then each slot's cell (the [`key_index`](/docs/reference/key_index) `map_*` layout). Prefer the map's methods. |
+| `keys` | `Vec<K>` | Each slot's key, in insertion order, removed slots included until the map compacts. Prefer [`keys()`](/packages/stdlib/reference/collections/map/HashMap/keys). |
+| `vals` | `Vec<V>` | Each slot's value, removed slots included until the map compacts. Prefer [`values()`](/packages/stdlib/reference/collections/map/HashMap/values). |
 
 ## Associated functions
 
@@ -59,7 +60,7 @@ one-call forms [`or_insert`](/packages/stdlib/reference/collections/map/HashMap/
 | [`or_insert_with`](/packages/stdlib/reference/collections/map/HashMap/or_insert_with) | Returns the value stored under `k`, storing `make()` there first when `k` has no entry. |
 | [`and_update`](/packages/stdlib/reference/collections/map/HashMap/and_update) | Replaces the value stored under `k` with `v` when `k` has an entry; a missing key stays missing. |
 | [`and_modify`](/packages/stdlib/reference/collections/map/HashMap/and_modify) | Replaces the value `old` stored under `k` with `f(old)` when `k` has an entry; a missing key stays missing. |
-| [`entry`](/packages/stdlib/reference/collections/map/HashMap/entry) | The place of `k` in the map, looked up once: [`or_insert`](/packages/stdlib/reference/collections/map/HashMap/or_insert), [`and_update`](/packages/stdlib/reference/collections/map/HashMap/and_update) and the other `Entry` methods work on it. |
+| [`entry`](/packages/stdlib/reference/collections/map/HashMap/entry) | The place of `k` in the map, looked up once: [`or_insert`](/packages/stdlib/reference/collections/map/HashMap/or_insert), [`and_update`](/packages/stdlib/reference/collections/map/HashMap/and_update) and the other [`Entry`](/packages/stdlib/reference/collections/map/Entry) methods work on it. |
 | [`contains`](/packages/stdlib/reference/collections/map/HashMap/contains) | Returns `true` when the map has an entry for `k`. |
 | [`get_or`](/packages/stdlib/reference/collections/map/HashMap/get_or) | Returns the value stored under `k`, or `fallback` when there is none. |
 | [`get`](/packages/stdlib/reference/collections/map/HashMap/get) | Returns the value stored under `k`, or `None` when there is none. |
@@ -99,4 +100,6 @@ assert!(total == 78);
 - [`HashMap::and_modify`](/packages/stdlib/reference/collections/map/HashMap/and_modify)
 - [`HashMap::or_insert_with`](/packages/stdlib/reference/collections/map/HashMap/or_insert_with)
 - [`HashMap::and_update`](/packages/stdlib/reference/collections/map/HashMap/and_update)
+- [`key_index`](/docs/reference/key_index)
+- [`HashMap::keys`](/packages/stdlib/reference/collections/map/HashMap/keys)
 - [`HashMap::values`](/packages/stdlib/reference/collections/map/HashMap/values)

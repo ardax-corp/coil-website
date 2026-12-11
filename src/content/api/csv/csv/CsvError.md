@@ -9,7 +9,7 @@ name: "CsvError"
 signature: "enum CsvError"
 import: "use csv::{CsvError};"
 origin: "package"
-source: "https://github.com/ardax-corp/coil-csv/blob/ca3194324974e188ecdb6a5d3840175387c4bce0/src/csv.coil#L25"
+source: "https://github.com/ardax-corp/coil-csv/blob/405f5ab5dd4d458383134eb492bf0a6fc064629b/src/csv.coil#L25"
 order: 0
 ---
 

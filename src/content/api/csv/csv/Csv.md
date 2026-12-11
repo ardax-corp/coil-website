@@ -9,7 +9,7 @@ name: "Csv"
 signature: "class Csv"
 import: "use csv::{Csv};"
 origin: "package"
-source: "https://github.com/ardax-corp/coil-csv/blob/ca3194324974e188ecdb6a5d3840175387c4bce0/src/csv.coil#L78"
+source: "https://github.com/ardax-corp/coil-csv/blob/405f5ab5dd4d458383134eb492bf0a6fc064629b/src/csv.coil#L80"
 order: 1
 ---
 

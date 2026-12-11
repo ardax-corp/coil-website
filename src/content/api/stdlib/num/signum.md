@@ -7,10 +7,10 @@ module: "num"
 kind: "fn"
 name: "signum"
 signature: "fn signum(int x) -> int"
-signatures: ["fn signum(int x) -> int","fn signum(float x) -> float"]
+signatures: ["fn signum(int x) -> int","fn signum(float x) -> float","fn signum(float32 x) -> float32"]
 import: "use num::{signum};"
 origin: "stdlib"
-source: "https://github.com/ardax-corp/coil-stdlib/blob/88dc9dc329c75d41081b17f35d2886415a2b7cd1/src/num.coil#L121"
+source: "https://github.com/ardax-corp/coil-stdlib/blob/cff44bb0c41ef887bbc5b4d15974e0e9642a5042/src/num.coil#L121"
 order: 8
 ---
 
@@ -41,6 +41,20 @@ Returns `-1.0`, `0.0` or `1.0` by the sign of `x`; a zero keeps its sign.
 #### Returns
 
 `float`
+
+### `fn signum(float32 x) -> float32`
+
+Returns `-1.0`, `0.0` or `1.0` by the sign of `x`; a zero keeps its sign.
+
+#### Parameters
+
+| Name | Type |
+|------|------|
+| `x` | `float32` |
+
+#### Returns
+
+`float32`
 
 ## Examples
 

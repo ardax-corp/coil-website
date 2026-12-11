@@ -8,7 +8,7 @@ kind: "module"
 name: "tui::testing"
 origin: "package"
 auto: false
-order: 6
+order: 7
 ---
 
 Part of the [tui](/packages/tui) package ([coil-tui](https://github.com/ardax-corp/coil-tui)), not the compiler or coil-stdlib. Add it to `[dependencies]` in `coil.toml` to use it (see the [package overview](/packages/tui)).

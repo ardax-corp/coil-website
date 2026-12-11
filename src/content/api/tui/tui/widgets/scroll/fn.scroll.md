@@ -9,7 +9,7 @@ name: "scroll"
 signature: "fn scroll(Node child) -> Node"
 import: "use tui::widgets::scroll::{scroll};"
 origin: "package"
-source: "https://github.com/ardax-corp/coil-tui/blob/611cfd9b4c061de7df4a8352a34580911bde46b9/src/tui/widgets/scroll.coil#L165"
+source: "https://github.com/ardax-corp/coil-tui/blob/f56a1ab057717d0abac9c125e296911dc2ac61f2/src/tui/widgets/scroll.coil#L166"
 order: 1
 ---
 
@@ -32,6 +32,7 @@ use tui::testing::harness;
 use tui::widgets::scroll::scroll;
 use tui::widgets::text::text;
 use tests::assert;
+use text::Searchable;
 let h = harness(scroll(text("1\n2\n3\n4\n5")), 4, 2);
 assert!(h.row(0).starts_with("1"));
 h.key("pagedown");

@@ -9,7 +9,7 @@ name: "app"
 signature: "fn app(Node root, ColorLevel level) -> App"
 import: "use tui::app::{app};"
 origin: "package"
-source: "https://github.com/ardax-corp/coil-tui/blob/611cfd9b4c061de7df4a8352a34580911bde46b9/src/tui/app.coil#L83"
+source: "https://github.com/ardax-corp/coil-tui/blob/f56a1ab057717d0abac9c125e296911dc2ac61f2/src/tui/app.coil#L83"
 order: 1
 ---
 
