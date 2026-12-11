@@ -118,6 +118,7 @@ settings live in `coil.toml` under `[ffi]` and in `coil.lock`; see
 | `fn(int x) -> int` | a C function pointer that calls back into Coil (see below) |
 | `extern struct Point { x: int32, y: int32 };` | a C struct passed by value |
 | `extern struct Mat4 { m: [float32; 16] };` | a C struct with an array field (`float m[16]`) |
+| `Vec<Point>` (of an `extern struct`) | `Point *`, a packed C array of the structs (see [Arrays of structs](#arrays-of-structs)) |
 
 A function without `->` returns nothing (`void`). A C function that takes a
 variable number of arguments is declared with a trailing `...`:
@@ -332,7 +333,45 @@ extern "geom" {
 ```
 
 Pass `{ m: [1.0, 0.0, …] }` with all 16 elements, and read `a.m[5]` on a
-returned one. An array of structs is not supported yet.
+returned one.
+
+## Arrays of structs
+
+A parameter typed `Vec<S>`, with `S` an `extern struct`, is a C `S *`: the
+call lays the records out one after another in the struct's C layout, as a
+C array `S[n]`, and passes its address. Pass the count as another argument,
+as C APIs take it. When C writes into the array, the elements it changed come
+back into the `Vec` after the call.
+
+```c
+typedef struct { int32_t x; int32_t y; } Point;
+int64_t points_sum(const Point *p, int64_t n);
+void points_shift(Point *p, int64_t n, int32_t dx);
+```
+
+```coil ignore
+use io::sync::{println};
+use string::{format};
+
+extern struct Point {
+    x: int32,
+    y: int32,
+};
+
+extern "geom" {
+    fn points_sum(Vec<Point> p, int n) -> int;
+    fn points_shift(Vec<Point> p, int n, int32 dx);
+}
+
+fn main() {
+    let ps: Vec<Point> = [{ x: 1, y: 2 }, { x: 3, y: 4 }];
+    points_shift(ps, ps.len(), 10);
+    let _ = println(format("%i %i", ps[0].x, points_sum(ps, ps.len()))); // 11 30
+}
+```
+
+The array is a copy made for the call: C must not keep its pointer. A result
+cannot be an array of structs.
 
 ## Loading at run time
 
