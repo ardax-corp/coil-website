@@ -66,7 +66,7 @@ fn double(int x) -> int {
 ````
 
 - A fence opened with ```` ``` ```` or ```` ```coil ```` is an example. ```` ```text ```` (or any other language) is not run.
-- Tags after the fence, comma-separated: ```` ```ignore ```` is not compiled, ```` ```no_run ```` is compiled but not run, ```` ```should_panic ```` passes only when the example panics.
+- Tags after the fence, comma-separated: ```` ```ignore ```` is not compiled, ```` ```no_run ```` is compiled but not run, ```` ```should_panic ```` passes only when the example panics, ```` ```compile_fail ```` passes only when the example does not compile (the misuse an API rejects).
 - Lines starting with `# ` (or a lone `#`) are hidden on hover in the editor but are part of the example, for setup such as `# use tests::assert;`.
 - `use` lines move to the top; an example without its own `fn main` is wrapped in `fn main() { … }`.
 - An example passes when it compiles and runs without a panic. An `Err` that reaches the end of `main` panics, so a failed `assert!` or an uncaught `raise` fails it.

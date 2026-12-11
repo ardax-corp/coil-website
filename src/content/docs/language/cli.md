@@ -25,6 +25,7 @@ subcommand they go after it: `coil compile --root ../coil-stdlib/src app.coil`.
 | `coil verify <file.coil>` | Prove `requires` / `ensures` [contracts](/docs/language/contracts) with an SMT solver. |
 | `coil mutate` | Mutation testing: which small edits to your code no test notices. Runs on the [MIR interpreter](/docs/language/native-code#the-mir-interpreter), where a step budget stops an edit that makes a test run forever. |
 | `coil fmt [--check] <file\|dir>…` | Format sources in place; `--check` only reports. Keeps `//` and `///` comments. A legacy `.hy` file is written to its `.coil` name and the `.hy` removed. |
+| `coil doc [path…]` | Generate documentation from `///` and `//!` comments: HTML (default), Markdown, man pages or JSON; `coil doc show <name>` and `coil doc search <words>` read docs in the terminal. See [Documentation](/docs/language/documentation). |
 | `coil lsp` | Start the language server on stdin/stdout, for editors. |
 | `coil debug <file.coil>` | Interactive debugger, on the [MIR interpreter](/docs/language/native-code#the-mir-interpreter) (`--dap` for IDEs, `-x script --batch` for scripts). |
 | `coil dissect <file.coil> [--fn name]` | Print a symbol index and the MIR of the matching functions. `--hir`, `--effects` and `--ast` add those sections; `--expand` prints the file after macro expansion instead. |
@@ -123,6 +124,7 @@ commands. Keep them in the same directory.
 |--------|---------|
 | `coil-test` | `coil test`, `coil mutate` |
 | `coil-fmt` | `coil fmt` |
+| `coil-doc` | `coil doc` |
 | `coil-lsp` | `coil lsp` |
 | `coil-debug` | `coil debug` |
 | `coil-dissect` | `coil dissect` |
