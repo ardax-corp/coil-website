@@ -484,8 +484,8 @@ extern "engine" {
 }
 
 fn main() {
-    let names = ["main", "lights"];
-    let code = [119734787, 65536];
+    let names: Vec<string> = ["main", "lights"];
+    let code: Vec<int> = [119734787, 65536];
     let _ = setup_run({ names: names, count: names.len(), code: code, words: code.len() });
 }
 ```
