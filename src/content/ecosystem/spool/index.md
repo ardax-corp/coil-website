@@ -1,7 +1,7 @@
 ---
 title: "spool"
 description: "Project and dependency manager for Coil: the high-level front end over the coil toolchain, shipped as one standalone executable."
-source: "https://github.com/ardax-corp/spool/blob/af12e63e4413f0a0a43d09da1a6a0bbd682b1aca/README.md"
+source: "https://github.com/ardax-corp/spool/blob/3a104c690f8cc62e333a2fc61925c842b4e54298/README.md"
 ---
 # spool
 
@@ -31,81 +31,126 @@ project declares it as a dependency (see [The stdlib](#the-stdlib)).
 
 The [`edge` pre-release](https://github.com/ardax-corp/spool/releases/tag/edge)
 is rebuilt from `main` after every green CI run. It is a snapshot, not a
-stable release. It currently has:
+stable release. Download the one `spool` file for your machine:
 
-| Platform | Archive |
+| Platform | File |
 |---|---|
-| Linux x86-64 (glibc) | `spool-x86_64-unknown-linux-gnu.tar.gz` |
-| Linux ARM64 (glibc) | `spool-aarch64-unknown-linux-gnu.tar.gz` |
-| Linux x86-64 (musl) | `spool-x86_64-unknown-linux-musl.tar.gz` |
-| macOS, Apple silicon | `spool-aarch64-apple-darwin.tar.gz` |
-| macOS, Intel | `spool-x86_64-apple-darwin.tar.gz` |
-| Windows x86-64 (Git Bash or MSYS2) | `spool-x86_64-pc-windows-gnu.tar.gz` |
+| Linux x86-64 (glibc) | `spool-x86_64-unknown-linux-gnu` |
+| Linux ARM64 (glibc) | `spool-aarch64-unknown-linux-gnu` |
+| Linux x86-64 (musl) | `spool-x86_64-unknown-linux-musl` |
+| macOS, Apple silicon | `spool-aarch64-apple-darwin` |
 
-plus a `SHA256SUMS` file. A pushed `v*` tag publishes the same archives in a
-release of its own. Each archive holds a single `spool` executable
-(`spool.exe` on Windows, which runs from a POSIX shell: see
-[Windows](/packages/spool/install#windows)).
-
-**1. spool.** Download, verify and install it (set `TRIPLE` to your row
-above):
+and let it install the rest:
 
 ```bash
-TRIPLE=x86_64-unknown-linux-gnu    # or aarch64-unknown-linux-gnu, x86_64-unknown-linux-musl, aarch64-apple-darwin
-BASE=https://github.com/ardax-corp/spool/releases/download/edge
-mkdir -p ~/.local/bin && cd "$(mktemp -d)"
-curl -fLO "$BASE/spool-$TRIPLE.tar.gz" -O "$BASE/SHA256SUMS"
-grep " spool-$TRIPLE.tar.gz\$" SHA256SUMS | sha256sum -c -    # macOS: shasum -a 256 -c -
-tar xzf "spool-$TRIPLE.tar.gz" -C ~/.local/bin
+chmod +x spool-x86_64-unknown-linux-gnu
+./spool-x86_64-unknown-linux-gnu setup --channel edge --path --completions
 ```
 
-**2. coil.** Let spool fetch it into `~/.coil`, where it looks for it:
+That is the whole install. `spool setup`:
 
-```bash
-~/.local/bin/spool setup --channel edge   # or stable (default), or a release tag
-```
+- downloads `coil-<triple>.tar.gz` (the musl archive on a musl host) from
+  the coil-lang release of the channel, with a progress bar, and checks its
+  sha256 against the release's `SHA256SUMS` while it arrives (a release
+  without one, or a mismatch, is refused);
+- unpacks the toolkit into `~/.coil/bin` (`coil` and its helpers,
+  `coil-fmt`, `coil-test`, `coil-lsp`, …), swapped in only once complete;
+- copies itself to `~/.coil/bin/spool` (`--bin-dir DIR` puts it elsewhere,
+  `--coil-only` skips it);
+- installs [wire](https://github.com/ardax-corp/wire), the build tool, as
+  `~/.coil/bin/wire` from wire's release on the same channel (stable, then
+  edge, when wire has no release there; a coil tag wire does not have falls
+  back the same way), checked against wire's `SHA256SUMS`. A failure only
+  warns. `--no-wire` (or `--coil-only`) skips it, `--wire-only` installs
+  just wire;
+- with `--path`, adds `~/.coil/bin` to `PATH` in your shell's start-up
+  file; without it, prints the line to add, in your shell's syntax;
+- writes tab-completion scripts for `coil`, `spool` and (bash, zsh, fish)
+  `wire` into
+  `~/.coil/completions`, and with `--completions` loads them from the same
+  start-up file; without it, prints the lines to add.
 
-Without `--channel` (or `COIL_CHANNEL`), `stable` falls back to `edge`
-with a note while coil-lang has no tagged release; an explicit
-`--channel stable` does not.
+The shell is the one `$SHELL` names (`--shell NAME` picks another):
 
-`spool setup` downloads `coil-<triple>.tar.gz` (the musl archive on a
-musl host) from the coil-lang release of
-that channel, checks it against the release's `SHA256SUMS` (a release without
-one, or a mismatch, is refused), and unpacks the toolkit into `~/.coil/bin`
-with its helper binaries (`coil-fmt`, `coil-test`, `coil-lsp`, …) next to
-`coil`. Run it again to update; the toolkit is swapped in only once it is
-complete. `COIL_HOME=DIR` installs into `DIR` instead; spool itself only
-looks in `~/.coil`, so then set `COIL` as it tells you. `COIL_LANG_URL`
-points it at another repository. It does not install a stdlib: projects
-declare their own (an old `~/.coil/stdlib` is unused and can be deleted).
+| Shell | Start-up file | PATH line | Completions |
+|---|---|---|---|
+| bash | `~/.bashrc` (`~/.bash_profile` on macOS) | `export PATH=…` | yes |
+| zsh | `$ZDOTDIR/.zshrc` or `~/.zshrc` | `export PATH=…` | yes |
+| fish | `~/.config/fish/conf.d/coil.fish` | `fish_add_path -g …` | yes |
+| nushell | `~/.config/nushell/config.nu` | `$env.PATH = ($env.PATH \| prepend …)` | yes |
+| elvish | `~/.config/elvish/rc.elv` | `set paths = [… $@paths]` | yes |
+| PowerShell (`pwsh`) | `~/.config/powershell/Microsoft.PowerShell_profile.ps1` | `$env:PATH = … + [IO.Path]::PathSeparator + $env:PATH` | yes |
+| tcsh, csh | `~/.tcshrc` | `set path = (… $path)` | no |
+| sh and others | `~/.profile` | `export PATH=…` | no |
 
-**3. Check.** Put `~/.local/bin` (and, if you like, `~/.coil/bin`) on your
-`PATH` and run:
+`~/.config` is `$XDG_CONFIG_HOME` when that is set. `spool self-update`
+rewrites the completion scripts in `~/.coil/completions` after an update, so
+new commands and flags complete.
 
-```bash
-spool doctor
-```
+**Tab completion by hand.** `spool completions SHELL` and `coil completions
+SHELL` print the scripts for bash, zsh, fish, `powershell`, elvish,
+`nushell` and `clink` (Windows `cmd` with [Clink](https://chrisant996.github.io/clink/)).
+coil renders spool's too (spool hands it a description of its command line),
+so `spool test`, `infect`, `debug` and `dissect` complete coil's own flags.
 
-To do step 2 by hand instead, unpack the coil-lang
-[`edge` release](https://github.com/ardax-corp/coil-lang/releases/tag/edge)
-archive into `~/.coil/bin` (verify it against `SHA256SUMS` the same way as
-spool).
+spool does all of this itself (its own https client, sha256 and tar.gz
+reader): no `curl`, `tar` or `sha256sum` needed. Without `--channel` (or
+`COIL_CHANNEL`), `stable` falls back to `edge` with a note while coil-lang
+has no tagged release; an explicit `--channel stable` does not.
+`COIL_HOME=DIR` installs into `DIR` instead (spool finds coil there while
+`COIL_HOME` is set); `COIL_LANG_URL`, `SPOOL_URL` and `WIRE_URL` point at other
+repositories. It does not install a stdlib: projects declare their own (an
+old `~/.coil/stdlib` is unused and can be deleted).
+
+**Updating.** `spool self-update` brings coil and spool to the newest build
+of the channel setup used (kept in `~/.coil/install.toml`; `--channel`
+switches it). It checks the release's `SHA256SUMS` first and downloads only
+what changed; `--coil-only` / `--spool-only` / `--wire-only` limit it,
+`--no-wire` leaves wire alone, `--force` reinstalls. wire is updated with
+the rest once setup installed it.
+spool replaces its own executable in place.
+
+**Checking.** `spool doctor` shows the toolchain, system, install, shell
+and project as panels (`--plain` for plain lines, `--json` for scripts,
+`--online` to also ask the releases whether an update is out). The Shell
+panel names your shell and says whether coil's and spool's directories are
+on `PATH` and whether completions load; under the report, spool prints the
+exact line that fixes what is missing, for that shell.
+
+The release also has `spool-<triple>.tar.gz` (the same executable in an
+archive, which `self-update` takes) and `SHA256SUMS`; a pushed `v*` tag
+publishes the same files in a release of its own. There is no build for
+macOS on Intel or for Windows (spool needs a POSIX `sh`; use WSL); on those,
+use `bootstrap.sh` below where the platform is supported.
+
+### Downloads
+
+`spool setup`, `self-update` and `spool download` use spool's own https
+client (coil-http with coil-tls, linked into the executable). It follows
+redirects (never from https to http), honours `HTTPS_PROXY` / `NO_PROXY`,
+and trusts the bundled Mozilla roots plus `SPOOL_CA_FILE` (or
+`SSL_CERT_FILE`), for a proxy that inspects TLS. Files of 8 MiB or more come
+in parallel byte ranges when the server allows it (`SPOOL_DOWNLOAD_JOBS`,
+default 4; 1 turns it off). A progress bar shows on a terminal
+(`SPOOL_PROGRESS=0` hides it). `SPOOL_DOWNLOADER=curl` hands every download
+to `curl` instead, for a network the built-in client cannot get through.
 
 ### What spool needs
 
-spool finds coil in this order: `$COIL`, `coil` on `PATH`, then
-`~/.coil/bin/coil`. The stdlib is not looked up anywhere: it is the
+spool finds coil in this order: `$COIL`, `coil` on `PATH`,
+`$COIL_HOME/bin/coil`, then `~/.coil/bin/coil`. The stdlib is not looked up anywhere: it is the
 `stdlib` dependency of the project, fetched and locked like any other.
 Plain `coil` does not look for modules on its own; `--root` is how a compile
 is told where modules live, and spool passes it for you.
 
-Runtime requirements: host `git` and `sh`. `curl` is needed for `download`.
+Runtime requirements: host `git` and `sh` (and `chmod`, which every POSIX system has).
 
 ### With bootstrap.sh
 
 `bootstrap.sh` builds spool from this checkout and can fetch everything
-else in one go. It needs `git`, `sh` and `curl`:
+else in one go. It needs `git`, `sh`, `curl` and `tar` (spool itself does
+not); it links coil-tls's `libtls.a` from that library's edge release, or
+builds it with `cargo` when there is none for the host:
 
 ```bash
 git clone https://github.com/ardax-corp/spool.git && cd spool
@@ -117,6 +162,12 @@ git clone https://github.com/ardax-corp/spool.git && cd spool
 
 Without a coil release for your platform (or with `--from-source`), it
 builds coil from source, which needs `cargo`, libffi and pcre2 dev files.
+`spool build` makes an AOT executable, which needs coil's native runtime,
+`libcoil.a`. A release ships it beside coil (and inside it); a source build
+also builds it
+(`scripts/build_runtime.sh`, which wants `rustup component add rust-src`, and
+falls back to a plain build); `--install` copies it next to `~/.coil/bin/coil`.
+A coil without it still bootstraps spool as the JIT runner (`--no-aot`).
 
 `bootstrap.sh` does this:
 
@@ -129,7 +180,7 @@ builds coil from source, which needs `cargo`, libffi and pcre2 dev files.
 2. If none qualifies, it downloads the coil-lang GitHub release asset
    `coil-<triple>.tar.gz` of the chosen channel (see below), when one exists.
    When the release lists a `SHA256SUMS`, the archive is checked against it.
-3. If there is no release either, it builds coil-lang `main` from source into
+3. If there is no release either, it builds coil-lang `$COIL_LANG_REF` (`main` by default) from source into
    `.bootstrap/coil-lang` (needs `cargo`, libffi and pcre2 dev files).
 4. Fetches coil-stdlib, coil-toml and coil-json (at the `rev`s
    pinned in this repo's `coil.toml`) into `.bootstrap/`. Pass `--use-siblings`
@@ -190,16 +241,18 @@ way the library resolves them itself.
 | Command | What it does |
 |---|---|
 | `new <name> [--lib] [--no-git]` / `init` | scaffold `coil.toml`, `src/`, `tests/`, `.gitignore` (and `git init`) |
-| `build [-o PATH] [-O LEVEL]` | `coil package` of `[entry].file` (default `src/main.coil`) into `target/<name>`; the natives it pins go into the natives cache |
-| `run [-O LEVEL] [-- ARGS]` | build, then exec `target/<name>` with ARGS and its exit code |
+| `build [-o PATH] [-O LEVEL] [--jit \| --native] [--target TRIPLE]` | `coil package` of `[entry].file` (default `src/main.coil`) into `target/<name>`: a native executable, or the JIT runner with `--jit` (see [Packaging mode](#packaging-mode)); the shared natives it pins go into the natives cache. `--target` builds for another OS or CPU into `target/<triple>/<name>` (see [Cross builds](#cross-builds)). A `lib` or `module` project builds for a host instead (see [Embedding](#embedding)) |
+| `run [-O LEVEL] [--jit \| --native] [-- ARGS]` | build, then exec `target/<name>` with ARGS and its exit code |
 | `check` | `coil compile` without packaging |
 | `clean [--all]` | remove `target/` (`--all`: also `.spool/`) |
+| `flags [--json] [--for build\|test\|run\|check] [--target TRIPLE]` | print the flags spool gives coil for this project (module roots, grants, and with `--for build` the `coil package` flags), for tools that run coil themselves; `--json` adds the project's root, name, kind, entry and the coil spool uses |
+| `wire [ARGS]` | run [wire](https://github.com/ardax-corp/wire), the build tool for `wire.toml` recipes (`$WIRE`, else `wire` on `PATH`, else `~/.coil/bin/wire`), with `SPOOL` set to this spool |
 | `test [PATH] [FLAGS]` | `coil test` (default `./tests`): `--coverage`, `--seed N`, `-j N`, `--fail-fast`, … |
 | `coverage [PATH] [FLAGS]` | `test --coverage`: per-file coverage table and `target/coverage/lcov.info` (`--coverage-out F`, `--coverage-per-test F`) |
 | `infect [PATH] [FLAGS]` | mutation testing (`coil mutate`): `--files GLOB`, `--operators`, `--min-score P`, `--json`, … |
 | `fmt [--check] [PATHS]` | `coil fmt` (default `src tests`) |
 | `debug [FILE] [FLAGS]` | `coil debug` on `[entry].file` (`--dap` for an IDE adapter) |
-| `dissect [FILE] [FLAGS]` | `coil dissect` of `[entry].file` (`--fn`, `--il`, `--ast`, …) |
+| `dissect [FILE] [FLAGS]` | `coil dissect` of `[entry].file` (`--fn`, `--hir`, `--ast`, …) |
 | `lsp` | `coil lsp` on stdio, started from the project root |
 | `coil [ARGS]` | plain `coil ARGS` from the project root (no flags added) |
 | `install [--locked] [--with-natives]` | fetch, resolve, prune and link dependencies |
@@ -209,12 +262,16 @@ way the library resolves them itself.
 | `update [name]` | re-resolve to the newest allowed versions (moves `rev` branches and `latest`) |
 | `tree` | print the dependency graph |
 | `outdated` | locked vs newest compatible vs newest tag (`latest`: locked sha vs the current tip) |
-| `download [EXE]` | fetch FFI natives for the project or a packaged EXE |
+| `download [EXE] [--target TRIPLE]` | fetch FFI natives for the project (shared libraries and prebuilt static archives; `--target`: the static archives for that target) or a packaged EXE |
 | `allow-include <name>` | allow a dependency's include-hook |
 | `allow-comptime <name>` | let a dependency's compile-time code use its own `[comptime]` grants |
-| `doctor` | check coil, stdlib, git, sh, curl, cache and project roots |
+| `target add\|list\|remove TRIPLE...` | install, list or delete the link kits cross builds need (see [Cross builds](#cross-builds)) |
+| `doctor [--plain\|--json] [--online]` | check coil, its native runtime (`libcoil.a`), `cc`, git, sh, downloads, the install, cross-build targets (lld, installed kits), your shell (`PATH`, completions), stdlib and project roots |
+| `setup [--channel C] [--path] [--completions] [--shell S]` | install coil (and spool itself) into `~/.coil/bin`; put it on `PATH` and load tab completion in your shell |
+| `completions SHELL` | print spool's tab-completion script (bash, zsh, fish, powershell, elvish, nushell, clink) |
+| `self-update [--coil-only\|--spool-only]` | update coil and spool to the newest build of their channel |
 | `cache dir` / `cache clean` | show or clear the shared git cache |
-| `cache gc [--dry-run]` | remove cached checkouts and clones no known project's `coil.lock` uses (see [Cache](#cache)) |
+| `cache gc [--dry-run]` | remove cached checkouts and clones no known project's `coil.lock` uses, and prebuilt static natives none declares (see [Cache](#cache)) |
 
 Commands that compile (`build`, `run`, `check`, `test`, `infect`, `debug`,
 `dissect`) run `install` first when dependencies are declared but
@@ -272,10 +329,12 @@ spool runs `coil` from the project root with:
 - `--root <checkout>/src` for each linked dependency, after the stdlib (see
   [Linking](#linking))
 - grants the manifest records: `[permissions]` (`read`, `write`, `net`,
-  `env`, `exec`, `exit`, `attach` set to `true` give `--allow-<name>`, and
+  `env`, `exec`, `exit` set to `true` give `--allow-<name>`, and
   `all = true` gives `--allow-all`), the older `[env]
-  allow_exit/allow_ffi_exec` and `[ffi] allow_attach`, `[ffi]
-  allow` (`--allow-dload`), and `[ffi] search_paths` (`--ffi-search-path`)
+  allow_exit/allow_ffi_exec`, `[ffi] allow` (`--allow-dload`), and `[ffi]
+  search_paths` (`--ffi-search-path`). `[permissions] attach` and `[ffi]
+  allow_attach` are accepted and ignored with a note: `Stream.attach` is gone,
+  and streams are `io::Read` / `io::Write` values
 - `--ffi-search-path` for each linked dependency's own `[ffi] search_paths`,
   after the project's (see [Dependency natives](#dependency-natives))
 - `dload` integrity, which coil no longer reads from `coil.toml` /
@@ -286,6 +345,12 @@ spool runs `coil` from the project root with:
   - `--dload-trusted STEM` for each `trusted = true` dependency: its name,
     the name without `coil-` (`coil-crypto` → `crypto`), and the lock's
     native stems for it
+  - for the project's own `[[ffi.native]]` rows (no lock row exists for
+    them): `--dload-trusted NAME` when the row sets `trusted = true`, else
+    `--dload-pin NAME=SHA256` of the library file spool finds under the row's
+    `path` (a file, or a directory holding `lib<name>.so` / `.dylib` /
+    `<name>.dll`), hashed on every run, so a rebuild never leaves a stale
+    pin. A library that is not built yet adds nothing.
 - compile-time grants (see [Compile-time grants](#compile-time-grants)):
   `--comptime-read/-write/-env/-net` for the project's `[comptime]`
   keys, `--comptime-cache <project>/.comptime` (or `[comptime] cache`), and
@@ -293,10 +358,13 @@ spool runs `coil` from the project root with:
   modules (`--comptime-env gen=TOKEN`)
 - `coil package` (`spool build` / `run`) and `coil natives dump` also get
   one `--ffi-native name=…,version=…,path=…[,package=…][,requires=a;b][,requires-hint=…]`
-  per `[[ffi.native]]` row (`path` made absolute, `,` in a value escaped as
-  `\,`). `coil package` also gets each linked dependency's rows (see
+  per `[[ffi.native]]` row with a `path` (made absolute, `,` in a value
+  escaped as `\,`). `coil package` also gets each linked dependency's rows (see
   [Dependency natives](#dependency-natives)); `coil natives dump` gets the
-  project's only
+  project's only. A native build passes a row with `static` as
+  `--link-static STEM=PATH` (plus one `--link-arg` per `link_args` item)
+  instead of `--ffi-native`; a `jit` build passes `--no-aot` (see
+  [Packaging mode](#packaging-mode))
 
 `coil.toml.example` lists every key spool reads.
 
@@ -455,6 +523,10 @@ behind `.spool/deps/<name>`), never against the consumer:
   where a packaged exe looks first. `target/<name>` then runs from any
   directory with no `spool download` and no URL. An entry already there with
   the right sha256 is left alone.
+- a native (AOT) build also copies each shared native into `lib/` beside the
+  exe (`target/lib/`): coil links an AOT exe's shared natives by name, and the
+  loader looks beside the exe and in its `lib/`, not in the natives cache.
+  Copy `target/` as a whole to move the exe.
 
 These paths only locate files. Loading one still needs the consumer's
 `[ffi] allow` and a pin or `trusted = true`.
@@ -464,6 +536,150 @@ tree id ignores untracked files (`make -C "$(dirname "$(readlink -f
 .spool/deps/tls)")/native" artifact` for coil-tls), or point the project's own
 `[ffi] search_paths` at a sibling build. Until then, `spool build` fails with
 coil's `expected library at <checkout>/native/libtls.so`.
+
+## Packaging mode
+
+`spool build` and `spool run` make one of two kinds of executable:
+
+- **native** (the default): `coil package` compiles the program to machine
+  code and links it with coil's runtime (`libcoil.a`, beside `coil`) using
+  the host C compiler (`cc`, or `$CC`). When the host cannot link one, coil
+  warns and packages the JIT runner instead. `--target` builds for another
+  OS or CPU (see [Cross builds](#cross-builds)).
+- **jit**: the JIT runner with the compiled program inside (`coil package
+  --no-aot`). It compiles to machine code when it starts and needs no linker.
+
+`[build] mode = "native"` or `"jit"` in `coil.toml` sets the project's mode;
+`--native` or `--jit` on `spool build` / `spool run` overrides it for one
+build. `spool doctor` reports whether the runtime and `cc` are there.
+
+### Static natives
+
+A native executable can link a native library into itself instead of
+loading a shared library at run time. Give the `[[ffi.native]]` row a
+`static` archive, relative to the package that declares it (the project, or
+the dependency's checkout):
+
+```toml
+[[ffi.native]]
+name = "sdl"                     # the extern "sdl" block's stem
+version = "0.1.0"
+path = "./native"                # libsdl.so, for `jit` builds and spool test
+static = "./native/libsdl.a"     # linked into native builds
+link_args = ["-lSDL2", "-lm"]    # the archive's own libraries, after it
+```
+
+- A native build passes `--link-static sdl=<abs>/native/libsdl.a` and each
+  `link_args` item as `--link-arg`, and no `--ffi-native` for that stem: its
+  functions resolve from the executable, with nothing in the natives cache
+  and no file to ship. `[ffi] allow` (the `--allow-dload` grant) is still
+  needed.
+- A JIT build ignores `static` and `link_args` and loads the shared library at
+  `path`. A row with `static` and no `path` builds natively only; a `jit` build
+  of it fails and says so.
+- coil links only the functions an `extern "STEM"` block declares. A library
+  reached only through `dload("STEM")` is not linked statically; keep it
+  shared.
+- The archive comes from one of two places, prebuilt first:
+  - `static_url = "https://…/{target}/libsdl.a"` with its `static_sha256`
+    (required: coil pins no linked archive, so this hash is its only check).
+    `{target}` is the triple of the build: the host's
+    (`x86_64-unknown-linux-gnu`, `x86_64-unknown-linux-musl`,
+    `aarch64-apple-darwin`, …), or the one `spool build --target` names. spool fetches it
+    once into `~/.coil/natives/static/<package>/<version>/<sha256_16>/lib<name>.a`
+    and links it from there. One `{target}` URL serves several targets
+    with a different archive each, so `static_sha256` may also be a table
+    of one hash per triple, `static_sha256 = { x86_64-unknown-linux-gnu =
+    "…", aarch64-apple-darwin = "…" }`; a build for a triple the table does
+    not list fails and names it. `spool download` (and `spool install
+    --with-natives`) fetches every one the project and its dependencies
+    declare ahead of time, so the build needs no network; otherwise the
+    build fetches it. An entry whose sha256 no longer matches is fetched
+    again, never linked. `spool cache gc` removes the ones no project declares
+    (see [Cache](#cache)).
+  - `static`, a file in the declaring checkout that its build script (or
+    `make`) produces, as for shared natives below. spool checks it exists
+    before running coil.
+- A native build for the host still links libc, libdl and pthread
+  dynamically; a cross build links what its target kit says (static musl on
+  Linux).
+
+### Cross builds
+
+`spool build --target TRIPLE` packages the program for another OS or CPU
+from any machine, with no C compiler, zig or SDK: coil compiles it for that
+target and links it with lld and the target's *link kit* (coil's runtime for
+that target, its startup objects, C library or stubs and import libraries).
+
+```bash
+spool target add x86_64-pc-windows-gnu aarch64-apple-darwin
+spool build --target x86_64-pc-windows-gnu    # target/x86_64-pc-windows-gnu/<name>.exe
+spool build --target aarch64-apple-darwin     # target/aarch64-apple-darwin/<name>
+```
+
+The cross targets are `x86_64-unknown-linux-musl` and
+`aarch64-unknown-linux-musl` (fully static, any distro),
+`x86_64-pc-windows-gnu`, `aarch64-apple-darwin` and `x86_64-apple-darwin`
+(ad-hoc signed), plus `wasm32-wasip1` (`target/wasm32-wasip1/<name>.wasm`,
+coil's interpreter with the program inside, for wasmtime or Node; no native
+libraries); `spool target list --available` shows which of them the
+release has kits for. glibc Linux and `windows-msvc` build only on their own
+machines. `--target host` (or the host's own triple) is a normal build.
+
+- `spool target add TRIPLE...` downloads `coil-target-<triple>.tar.gz` from
+  the coil-lang release of the channel `spool setup` installed coil from
+  (`--channel` picks another), checks it against the release's `SHA256SUMS`
+  and unpacks it into `~/.coil/targets/<triple>` (`$COIL_HOME/targets`). A kit
+  links only with the coil build it was made with (`coil targets
+  --build-id`), so `add` refuses one from another build and says to run
+  `spool self-update`, which brings coil to the channel's newest build and
+  downloads every installed kit again. `--force` downloads again and skips
+  that check.
+- `spool target list` shows the host triple, the lld coil links with and each
+  installed kit (and whether this coil can use it); `--available` adds the
+  kits the release has. `spool target remove TRIPLE...` deletes kits.
+  `spool doctor` shows the same in its Targets panel.
+- lld comes with coil (`targets/lld/` beside it in the release archive);
+  `COIL_LLD` names another. coil also reads kits from `COIL_TARGETS_DIR`
+  and `targets/` beside it.
+- Natives go into a cross build statically: each `[[ffi.native]]` row needs a
+  `static_url` with `{target}` and a `static_sha256` entry for that triple
+  (see [Static natives](#static-natives)); `spool download --target TRIPLE`
+  fetches them ahead of time. A shared library spool has is the host's, so a
+  row with only `path`, or a `static` archive built on this machine, makes a
+  cross build fail and names the row. coil-tls, coil-crypto and coil-regex
+  publish archives for every target.
+- `[package] kind = "lib"` takes `--target` too (`target/<triple>/lib<name>.a`);
+  a `module` (`.ccoil`) runs on any target and takes none. `spool run` runs on
+  this machine only.
+
+## Embedding
+
+`[package] kind` says what `spool build` makes:
+
+| `kind` | `spool build` writes | For |
+|---|---|---|
+| `"app"` (default) | `target/<name>`, an executable | running it |
+| `"lib"` | `target/lib<name>.a` and `target/<name>.h` (`coil package --emit lib`) | a C or C++ host that links Coil into itself |
+| `"module"` | `target/<name>.ccoil` (`coil compile`) | a host that loads the program on the JIT (`coil_runtime_load`) and reloads it after a rebuild |
+
+```toml
+[package]
+name = "game"
+version = "0.1.0"
+kind = "lib"
+
+[entry]
+file = "src/game.coil"   # its `extern fn`s are the C API; no `main` needed
+```
+
+A `lib` has the runtime inside the archive. `spool build` prints the host's
+link line (the archive and the system libraries it needs); a static native is
+linked into the archive, and the `link_args` of its row are printed for the
+host's link. Shared natives are copied to `target/lib`. A `module` loads no
+native library yet. Neither has a program for `spool run`, and neither takes
+`--jit` / `--native`. The C API is in the coil docs' "Embedding Coil" page
+(`/docs/language/host-natives`).
 
 ## Engine range
 
@@ -752,6 +968,13 @@ clone whose lock is held is kept, so an install in progress is safe. A
 project spool has not run in since recording began is unknown to gc; if its
 checkouts go, `spool install` there fetches them again. `spool cache clean`
 removes everything, including checkouts other projects link to.
+
+gc also prunes prebuilt static natives (`~/.coil/natives/static`, see
+[Static natives](#static-natives)): it keeps each entry a recorded project or
+its linked dependencies declare with `static_url`, plus anything inside the
+grace period, and removes the rest. When a recorded project's natives cannot
+be read (a broken `coil.toml`, or dependencies not installed), it keeps every
+static entry and says which project stopped it.
 
 ## Private git
 

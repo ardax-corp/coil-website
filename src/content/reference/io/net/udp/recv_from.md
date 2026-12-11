@@ -8,7 +8,7 @@ name: "recv_from"
 signature: "fn recv_from(Stream s, Vec<byte> buf) -> Result<(int, string, int), IoError>"
 import: "use io::net::udp::{recv_from};"
 origin: "builtin"
-source: "https://github.com/ardax-corp/coil-lang/blob/556df92a915bd58d39fe7e4a93775bb352214252/compiler/src/builtin_docs/io/net/udp.coil#L126"
+source: "https://github.com/ardax-corp/coil-lang/blob/1d196bfe67ac47c237b2f374aee786059c3eb800/compiler/src/builtin_docs/io/net/udp.coil#L126"
 order: 3
 ---
 

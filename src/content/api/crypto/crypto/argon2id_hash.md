@@ -9,7 +9,7 @@ name: "argon2id_hash"
 signature: "fn argon2id_hash(Vec<byte> password, Vec<byte> salt) -> Result<string, CryptoError>"
 import: "use crypto::{argon2id_hash};"
 origin: "package"
-source: "https://github.com/ardax-corp/coil-crypto/blob/0f059437ce1964f08ad14012792b3c7852d57b79/src/crypto.coil#L734"
+source: "https://github.com/ardax-corp/coil-crypto/blob/1eac96d16b2ad3d3c170cf76952e837e80f938cf/src/crypto.coil#L649"
 order: 22
 ---
 

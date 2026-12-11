@@ -8,7 +8,7 @@ name: "find"
 signature: "fn find<K>(Vec<int> table, Vec<int> hashes, Vec<K> keys, int h, K k, int mode) -> int"
 import: "use key_index::{find};"
 origin: "builtin"
-source: "https://github.com/ardax-corp/coil-lang/blob/556df92a915bd58d39fe7e4a93775bb352214252/compiler/src/builtin_docs/key_index.coil#L53"
+source: "https://github.com/ardax-corp/coil-lang/blob/1d196bfe67ac47c237b2f374aee786059c3eb800/compiler/src/builtin_docs/key_index.coil#L53"
 order: 8
 ---
 

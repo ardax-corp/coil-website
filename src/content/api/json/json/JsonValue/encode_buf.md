@@ -10,8 +10,8 @@ parent: "JsonValue"
 signature: "pub fn encode_buf() -> Result<Vec<byte>, JsonError>"
 import: "use json::{JsonValue};"
 origin: "package"
-source: "https://github.com/ardax-corp/coil-json/blob/7656cabca9b22bca27c2968e9781a6eb6b45132a/src/json.coil#L731"
-order: 22
+source: "https://github.com/ardax-corp/coil-json/blob/69be575a87881375d5d3bcdd0cf9c02a19e454fc/src/json.coil#L637"
+order: 23
 ---
 
 The compact encoding of this value, as [`Json::encode`](/packages/json/reference/json/Json/encode) returns it.

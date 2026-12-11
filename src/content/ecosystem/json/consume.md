@@ -1,7 +1,7 @@
 ---
 title: "Consuming coil-json"
 description: "This package is json. use json::{Json, JsonValue, JsonError} resolves from src/json.coil. Strict one-shot encode/decode ships here. coil-stdlib is not a dependency of this…"
-source: "https://github.com/ardax-corp/coil-json/blob/7656cabca9b22bca27c2968e9781a6eb6b45132a/docs/consume.md"
+source: "https://github.com/ardax-corp/coil-json/blob/69be575a87881375d5d3bcdd0cf9c02a19e454fc/docs/consume.md"
 ---
 # Consuming coil-json
 
@@ -25,7 +25,7 @@ coil --root ../coil-json/src main.coil
 
 ## Call Json::strict()
 
-Signatures are in [`src/json.coil`](https://github.com/ardax-corp/coil-json/blob/7656cabca9b22bca27c2968e9781a6eb6b45132a/src/json.coil). Call patterns are in [`tests/strict.coil`](https://github.com/ardax-corp/coil-json/blob/7656cabca9b22bca27c2968e9781a6eb6b45132a/tests/strict.coil). `Json::strict()` is RFC 8259 one-shot.
+Signatures are in [`src/json.coil`](https://github.com/ardax-corp/coil-json/blob/69be575a87881375d5d3bcdd0cf9c02a19e454fc/src/json.coil). Call patterns are in [`tests/strict.coil`](https://github.com/ardax-corp/coil-json/blob/69be575a87881375d5d3bcdd0cf9c02a19e454fc/tests/strict.coil). `Json::strict()` is RFC 8259 one-shot.
 
 `Json::jsonc()` is parse-only sugar: comments and trailing commas on decode. Encode stays RFC 8259. Not JSON5.
 
@@ -55,7 +55,7 @@ let encoded = j.encode(v)?;
 
 ### JsonValue
 
-`JsonValue` is a class plus arena handle, not an enum. The tree is an arena of primitive vecs. A `JsonValue` is a `(store, idx)` handle. Named-module recursive `Vec<JsonValue>` does not unify (`JsonValue` vs `json::JsonValue`).
+`JsonValue` is a class, not an enum. Each value owns its children: arrays hold a `Vec<JsonValue>`, objects hold key and value vecs, and objects with 32 or more members also get a hash index, so `get` stays fast on wide objects.
 
 Scalar constructors:
 

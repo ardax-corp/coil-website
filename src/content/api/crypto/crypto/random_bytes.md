@@ -9,7 +9,7 @@ name: "random_bytes"
 signature: "fn random_bytes(int n) -> Result<Vec<byte>, CryptoError>"
 import: "use crypto::{random_bytes};"
 origin: "package"
-source: "https://github.com/ardax-corp/coil-crypto/blob/0f059437ce1964f08ad14012792b3c7852d57b79/src/crypto.coil#L461"
+source: "https://github.com/ardax-corp/coil-crypto/blob/1eac96d16b2ad3d3c170cf76952e837e80f938cf/src/crypto.coil#L384"
 order: 11
 ---
 

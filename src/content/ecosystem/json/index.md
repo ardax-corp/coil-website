@@ -1,7 +1,7 @@
 ---
 title: "coil-json"
 description: "Userland JSON for coil. Package name is json, so use json::{Json, JsonValue, JsonError} resolves here."
-source: "https://github.com/ardax-corp/coil-json/blob/7656cabca9b22bca27c2968e9781a6eb6b45132a/README.md"
+source: "https://github.com/ardax-corp/coil-json/blob/69be575a87881375d5d3bcdd0cf9c02a19e454fc/README.md"
 ---
 # coil-json
 
@@ -54,11 +54,12 @@ Reading a decoded value:
 | `is_null()` … `is_object()` | type checks |
 | `get(key)` | object member (first match) or `None` |
 | `at(i)` | array element or `None` |
+| `items()` | array elements, or object member values, in order |
 | `keys()` | object member names in order |
 | `as_str()` / `as_int()` / `as_float()` / `as_bool()` | the value when it has that type, else `None` |
 | `array_len()` / `object_len()` | child counts |
 
-`JsonValue` is a class (not an enum). Coil named modules do not unify recursive `Vec<JsonValue>` (`JsonValue` vs `json::JsonValue`), and `FFIType` already owns `Bool`/`Int`/`Float`/`String`. The tree is an arena of primitive vecs; a `JsonValue` is a `(store, idx)` handle.
+`JsonValue` is a class (not an enum), since `FFIType` already owns `Bool`/`Int`/`Float`/`String`. Each value owns its children: arrays hold a `Vec<JsonValue>`, objects hold key and value vecs, and objects with 32 or more members also get a hash index for `get`.
 
 Object representation: ordered children. Each object member is a child node whose `keys[child]` is the member name. Duplicates are kept in encounter order. Not a HashMap.
 
@@ -89,4 +90,4 @@ This runs `tests/` and the examples in the `///` docs of `src/json.coil`.
 
 ## License
 
-MIT. See [LICENSE](https://github.com/ardax-corp/coil-json/tree/7656cabca9b22bca27c2968e9781a6eb6b45132a/LICENSE).
+MIT. See [LICENSE](https://github.com/ardax-corp/coil-json/tree/69be575a87881375d5d3bcdd0cf9c02a19e454fc/LICENSE).

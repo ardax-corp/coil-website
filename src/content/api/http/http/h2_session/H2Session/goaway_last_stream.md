@@ -10,7 +10,7 @@ parent: "H2Session"
 signature: "pub fn goaway_last_stream() -> int"
 import: "use http::h2_session::{H2Session};"
 origin: "package"
-source: "https://github.com/ardax-corp/coil-http/blob/ff451cfa7e0dc940487a1ab88a8e84412cc71127/src/http/h2_session.coil#L1433"
+source: "https://github.com/ardax-corp/coil-http/blob/aa2ead6d2fd3e827f5346ed3a4f2d6b95f78db2a/src/http/h2_session.coil#L1433"
 order: 36
 ---
 

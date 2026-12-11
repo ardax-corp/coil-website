@@ -9,7 +9,7 @@ name: "push_promise_frame"
 signature: "fn push_promise_frame(int stream_id, int promised_id, Headers h) -> H2Frame"
 import: "use http::h2::{push_promise_frame};"
 origin: "package"
-source: "https://github.com/ardax-corp/coil-http/blob/ff451cfa7e0dc940487a1ab88a8e84412cc71127/src/http/h2.coil#L608"
+source: "https://github.com/ardax-corp/coil-http/blob/aa2ead6d2fd3e827f5346ed3a4f2d6b95f78db2a/src/http/h2.coil#L608"
 order: 57
 ---
 

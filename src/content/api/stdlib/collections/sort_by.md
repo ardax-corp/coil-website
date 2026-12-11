@@ -9,7 +9,7 @@ name: "sort_by"
 signature: "fn sort_by<T, K: Ord>(Vec<T> arr, T -> K key) -> Vec<T>"
 import: "use collections::{sort_by};"
 origin: "stdlib"
-source: "https://github.com/ardax-corp/coil-stdlib/blob/88dc9dc329c75d41081b17f35d2886415a2b7cd1/src/collections.coil#L149"
+source: "https://github.com/ardax-corp/coil-stdlib/blob/cff44bb0c41ef887bbc5b4d15974e0e9642a5042/src/collections.coil#L202"
 order: 1
 ---
 

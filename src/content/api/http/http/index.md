@@ -8,7 +8,7 @@ kind: "module"
 name: "http"
 origin: "package"
 auto: false
-order: 14
+order: 17
 ---
 
 Start with [`http::client`](/packages/http/reference/http/client) to make requests and [`http::server`](/packages/http/reference/http/server) to serve them; the other submodules are the wire layers they are built on.
@@ -27,9 +27,12 @@ Part of the [http](/packages/http) package ([coil-http](https://github.com/ardax
 | [`http::h3`](/packages/http/reference/http/h3) |  |
 | [`http::hpack`](/packages/http/reference/http/hpack) | HPACK header compression (RFC 7541): static and dynamic tables, Huffman coding. |
 | [`http::pool`](/packages/http/reference/http/pool) |  |
+| [`http::proxy`](/packages/http/reference/http/proxy) |  |
+| [`http::redirect`](/packages/http/reference/http/redirect) |  |
 | [`http::request`](/packages/http/reference/http/request) | Request builders and the client-side Request type. |
 | [`http::response`](/packages/http/reference/http/response) | Parsing and building HTTP/1.1 responses. |
 | [`http::server`](/packages/http/reference/http/server) | HTTP/1.1 and HTTP/2 servers, cleartext or TLS. |
 | [`http::sha1`](/packages/http/reference/http/sha1) | SHA-1 (RFC 3174) for the WebSocket handshake only. |
+| [`http::stream`](/packages/http/reference/http/stream) |  |
 | [`http::url`](/packages/http/reference/http/url) | URL parsing, headers, HttpError and shared HTTP helpers. |
 | [`http::ws`](/packages/http/reference/http/ws) | WebSockets (RFC 6455) over an HTTP/1.1 upgrade: handshake and framing. |

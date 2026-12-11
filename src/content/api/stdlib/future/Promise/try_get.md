@@ -10,7 +10,7 @@ parent: "Promise"
 signature: "pub fn try_get() -> Option<T>"
 import: "use future::{Promise};"
 origin: "stdlib"
-source: "https://github.com/ardax-corp/coil-stdlib/blob/88dc9dc329c75d41081b17f35d2886415a2b7cd1/src/future.coil#L127"
+source: "https://github.com/ardax-corp/coil-stdlib/blob/cff44bb0c41ef887bbc5b4d15974e0e9642a5042/src/future.coil#L127"
 order: 6
 ---
 

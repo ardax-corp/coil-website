@@ -9,7 +9,7 @@ name: "enable"
 signature: "fn enable(Stream s, ServerOpts opts) -> Result<TlsStream, TlsError>"
 import: "use tls::server::{enable};"
 origin: "package"
-source: "https://github.com/ardax-corp/coil-tls/blob/914a8d971d312c9aabf60aa84bc9e6aac15a859b/src/tls/server.coil#L85"
+source: "https://github.com/ardax-corp/coil-tls/blob/5cea25cbef0ae08ad1b70fb0e1e8dd3d74d08a36/src/tls/server.coil#L85"
 order: 1
 ---
 

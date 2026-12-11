@@ -10,7 +10,7 @@ parent: "KeyHints"
 signature: "pub fn add(string key, string description) -> KeyHints"
 import: "use tui::widgets::status::{KeyHints};"
 origin: "package"
-source: "https://github.com/ardax-corp/coil-tui/blob/611cfd9b4c061de7df4a8352a34580911bde46b9/src/tui/widgets/status.coil#L211"
+source: "https://github.com/ardax-corp/coil-tui/blob/f56a1ab057717d0abac9c125e296911dc2ac61f2/src/tui/widgets/status.coil#L211"
 order: 0
 ---
 

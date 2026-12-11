@@ -9,7 +9,7 @@ parent: "Option"
 signature: "pub fn ok_or<E>(E err) -> Result<T, E>"
 origin: "builtin"
 auto: true
-source: "https://github.com/ardax-corp/coil-lang/blob/556df92a915bd58d39fe7e4a93775bb352214252/compiler/src/prelude/core.coil#L118"
+source: "https://github.com/ardax-corp/coil-lang/blob/1d196bfe67ac47c237b2f374aee786059c3eb800/compiler/src/prelude/core.coil#L118"
 order: 10
 ---
 

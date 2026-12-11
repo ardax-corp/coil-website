@@ -1,7 +1,7 @@
 ---
 title: "coil-tui"
 description: "A component framework for terminal user interfaces in Coil, built on the cli package (coil-cli). Package name: tui."
-source: "https://github.com/ardax-corp/coil-tui/blob/611cfd9b4c061de7df4a8352a34580911bde46b9/README.md"
+source: "https://github.com/ardax-corp/coil-tui/blob/f56a1ab057717d0abac9c125e296911dc2ac61f2/README.md"
 ---
 # coil-tui
 
@@ -35,7 +35,7 @@ fn main() {
 }
 ```
 
-This is [examples/hello.coil](https://github.com/ardax-corp/coil-tui/blob/611cfd9b4c061de7df4a8352a34580911bde46b9/examples/hello.coil); [examples/todo.coil](https://github.com/ardax-corp/coil-tui/blob/611cfd9b4c061de7df4a8352a34580911bde46b9/examples/todo.coil) is a bigger one (list, dialogs, key hints). Run it from a checkout with coil-stdlib and coil-cli next to it (`run` reads the colour settings, hence `--allow-env`):
+This is [examples/hello.coil](https://github.com/ardax-corp/coil-tui/blob/f56a1ab057717d0abac9c125e296911dc2ac61f2/examples/hello.coil); [examples/todo.coil](https://github.com/ardax-corp/coil-tui/blob/f56a1ab057717d0abac9c125e296911dc2ac61f2/examples/todo.coil) is a bigger one (list, dialogs, key hints). Run it from a checkout with coil-stdlib and coil-cli next to it (`run` reads the colour settings, hence `--allow-env`):
 
 ```bash
 coil --allow-env --root ../coil-stdlib/src --root ../coil-cli/src --root src examples/hello.coil
@@ -59,6 +59,7 @@ There are no tags yet, so pin a commit with `--rev`. spool also fetches the `cli
 | `tui::app` | `App`: layout and paint, event routing, focus, layers, timers, key bindings |
 | `tui::run` | the terminal loop (alternate screen, raw mode, mouse, paste) |
 | `tui::testing` | headless `Harness`: send keys, text, clicks and time; read the screen as text |
+| `tui::print` | `render_inline`: lay a tree out once and print it as command output, no event loop |
 | `tui::layout`, `tui::geom`, `tui::canvas` | constraint solver, rects, clipped drawing |
 | `tui::theme` | `Theme`, the named styles widgets draw with, and `default_theme` |
 | `tui::widgets::layout` | `row`, `column`, `flex`, `stack`, `block`, `pad`, `center`, `align`, `spacer` |
@@ -97,4 +98,4 @@ examples drive a UI through `tui::testing`.
 
 ## License
 
-MIT — see [LICENSE](https://github.com/ardax-corp/coil-tui/tree/611cfd9b4c061de7df4a8352a34580911bde46b9/LICENSE).
+MIT — see [LICENSE](https://github.com/ardax-corp/coil-tui/tree/f56a1ab057717d0abac9c125e296911dc2ac61f2/LICENSE).

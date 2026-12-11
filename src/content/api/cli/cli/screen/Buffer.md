@@ -9,7 +9,7 @@ name: "Buffer"
 signature: "shared class Buffer"
 import: "use cli::screen::{Buffer};"
 origin: "package"
-source: "https://github.com/ardax-corp/coil-cli/blob/05669fce32782c1a5cb55fb2ecff2e1215cd0bfc/src/cli/screen.coil#L97"
+source: "https://github.com/ardax-corp/coil-cli/blob/5755dcbef3011e222d011175bd1a5d6ddf9cbbe6/src/cli/screen.coil#L98"
 order: 2
 ---
 
@@ -44,6 +44,7 @@ A grid of styled cells, `cols` by `rows`, addressed by 0-based column `x` and ro
 use cli::screen::{buffer, light_box};
 use cli::style::plain;
 use tests::assert;
+use text::Searchable;
 let b = buffer(8, 3);
 b.draw_box(0, 0, 8, 3, light_box(), plain());
 b.put(2, 1, "hi", plain());

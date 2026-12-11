@@ -1,7 +1,7 @@
 ---
 title: "coil-deflate"
 description: "Userland RFC 1951 DEFLATE for coil. Package name is deflate, so use deflate::{compress, decompress, Deflate, DeflateError} resolves here."
-source: "https://github.com/ardax-corp/coil-deflate/blob/03a5fb90cfb42ef1c20403939890cf4995f32e32/README.md"
+source: "https://github.com/ardax-corp/coil-deflate/blob/af98427aa6044ce39666ced7f53d627838b6772b/README.md"
 ---
 # coil-deflate
 
@@ -58,4 +58,4 @@ No tags yet, so pin a commit. Without spool, clone this repo next to your projec
 
 ## License
 
-MIT. See [LICENSE](https://github.com/ardax-corp/coil-deflate/tree/03a5fb90cfb42ef1c20403939890cf4995f32e32/LICENSE).
+MIT. See [LICENSE](https://github.com/ardax-corp/coil-deflate/tree/af98427aa6044ce39666ced7f53d627838b6772b/LICENSE).

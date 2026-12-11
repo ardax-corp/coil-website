@@ -9,7 +9,7 @@ name: "build_request_head"
 signature: "fn build_request_head(string method, Url u, Headers headers, int body_len) -> Result<Vec<byte>, HttpError>"
 import: "use http::request::{build_request_head};"
 origin: "package"
-source: "https://github.com/ardax-corp/coil-http/blob/ff451cfa7e0dc940487a1ab88a8e84412cc71127/src/http/request.coil#L430"
+source: "https://github.com/ardax-corp/coil-http/blob/aa2ead6d2fd3e827f5346ed3a4f2d6b95f78db2a/src/http/request.coil#L430"
 order: 1
 ---
 

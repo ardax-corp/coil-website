@@ -9,7 +9,7 @@ name: "multi_select"
 signature: "fn multi_select(string question, Vec<string> items) -> Result<Option<Vec<int>>, TtyError>"
 import: "use cli::prompt::{multi_select};"
 origin: "package"
-source: "https://github.com/ardax-corp/coil-cli/blob/05669fce32782c1a5cb55fb2ecff2e1215cd0bfc/src/cli/prompt.coil#L700"
+source: "https://github.com/ardax-corp/coil-cli/blob/5755dcbef3011e222d011175bd1a5d6ddf9cbbe6/src/cli/prompt.coil#L700"
 order: 16
 ---
 

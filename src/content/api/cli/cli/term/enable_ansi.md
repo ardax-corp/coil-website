@@ -9,7 +9,7 @@ name: "enable_ansi"
 signature: "fn enable_ansi(Stream s) -> bool"
 import: "use cli::term::{enable_ansi};"
 origin: "package"
-source: "https://github.com/ardax-corp/coil-cli/blob/05669fce32782c1a5cb55fb2ecff2e1215cd0bfc/src/cli/term.coil#L80"
+source: "https://github.com/ardax-corp/coil-cli/blob/5755dcbef3011e222d011175bd1a5d6ddf9cbbe6/src/cli/term.coil#L80"
 order: 8
 ---
 

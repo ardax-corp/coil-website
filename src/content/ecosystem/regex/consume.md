@@ -1,7 +1,7 @@
 ---
 title: "Consuming coil-regex"
 description: "Package name is regex. Put this package's src/ on --root and use regex::{…} resolves here. extern \"libpcre2-8.so.0\" in src/regex.coil loads the system libpcre2-8 (dload stem…"
-source: "https://github.com/ardax-corp/coil-regex/blob/119a25d1b292c155b98f63b5b83ee577f85439b4/docs/consume.md"
+source: "https://github.com/ardax-corp/coil-regex/blob/7784fa152b27854d4e2655649f0efa571f245dd8/docs/consume.md"
 ---
 # Consuming coil-regex
 
@@ -53,6 +53,41 @@ and pin it with a native row under the `regex` package in `coil.lock` (spool pas
 stem = 'pcre2-8'
 sha256 = '<sha256 of libpcre2-8.so.0>'
 ```
+
+## Link PCRE2 into an executable
+
+An AOT executable can carry PCRE2 itself instead of loading the system libpcre2-8 at run time. `make -C native` builds `native/libpcre2-8.a` from the pinned PCRE2 release tarball (curl, a C compiler and make; MSYS2 MINGW64 on Windows). The `--link-static` stem is the dload stem, `pcre2-8`:
+
+```bash
+make -C ../coil-regex/native
+coil package --root ../coil-regex/src --allow-dload pcre2-8 --dload-trusted pcre2-8 \
+  --link-static pcre2-8=../coil-regex/native/libpcre2-8.a -o app main.coil
+```
+
+The interpreter (`coil run`, `coil test`) and JIT builds still load the shared library as above. PCRE2 is BSD-licensed: ship `native/PCRE2-LICENCE.md` with an executable that links it.
+
+## Prebuilt libraries
+
+Every green build of `main` replaces the assets of the [`edge` release](https://github.com/ardax-corp/coil-regex/releases/tag/edge); a `v*` tag gets a release of its own with the same assets. Each covers six targets: `x86_64-unknown-linux-gnu`, `x86_64-unknown-linux-musl`, `aarch64-unknown-linux-gnu`, `aarch64-apple-darwin`, `x86_64-apple-darwin` and `x86_64-pc-windows-gnu`.
+
+| Asset | Holds |
+|-------|-------|
+| `coil-regex-native-<triple>.tar.gz` | `native/libpcre2-8.a` and `native/PCRE2-LICENCE.md`. Unpack it in a checkout of this repo instead of running `make -C native`. |
+| `libpcre2-8-<triple>.a` | The static library alone, for a spool `static_url`. |
+| `SHA256SUMS` | The sha256 of every asset. |
+
+With spool, a `[[ffi.native]]` row in the consumer `coil.toml` links the prebuilt archive into native builds. `{target}` is the triple spool builds for, and `static_sha256` pins each target's archive (take the hashes from `SHA256SUMS`):
+
+```toml
+[[ffi.native]]
+name = "pcre2-8"
+package = "regex"
+version = "10.49"
+static_url = "https://github.com/ardax-corp/coil-regex/releases/download/<tag>/libpcre2-8-{target}.a"
+static_sha256 = { x86_64-unknown-linux-gnu = "<sha256>", aarch64-apple-darwin = "<sha256>" }
+```
+
+A row with no `path` builds natively only; add `path` (the directory of the system libpcre2-8) to keep `jit` builds and `spool test` working. A target missing from `static_sha256` fails the build and names the target. The `edge` assets are rebuilt on every push to `main`, so their hashes change with them: pin a tagged release, or expect to update the hashes when you move to a newer edge.
 
 ## Lifecycle
 

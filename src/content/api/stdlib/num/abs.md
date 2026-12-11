@@ -7,10 +7,10 @@ module: "num"
 kind: "fn"
 name: "abs"
 signature: "fn abs(int x) -> int"
-signatures: ["fn abs(int x) -> int","fn abs(float x) -> float"]
+signatures: ["fn abs(int x) -> int","fn abs(float x) -> float","fn abs(float32 x) -> float32"]
 import: "use num::{abs};"
 origin: "stdlib"
-source: "https://github.com/ardax-corp/coil-stdlib/blob/88dc9dc329c75d41081b17f35d2886415a2b7cd1/src/num.coil#L32"
+source: "https://github.com/ardax-corp/coil-stdlib/blob/cff44bb0c41ef887bbc5b4d15974e0e9642a5042/src/num.coil#L32"
 order: 3
 ---
 
@@ -43,6 +43,20 @@ Returns the absolute value of `x`; `-0.0` becomes `0.0`.
 #### Returns
 
 `float`
+
+### `fn abs(float32 x) -> float32`
+
+Returns the absolute value of `x`; `-0.0` becomes `0.0`.
+
+#### Parameters
+
+| Name | Type |
+|------|------|
+| `x` | `float32` |
+
+#### Returns
+
+`float32`
 
 ## Examples
 

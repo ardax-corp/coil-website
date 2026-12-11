@@ -9,7 +9,7 @@ name: "settings_id_initial_window"
 signature: "fn settings_id_initial_window() -> int"
 import: "use http::h2::{settings_id_initial_window};"
 origin: "package"
-source: "https://github.com/ardax-corp/coil-http/blob/ff451cfa7e0dc940487a1ab88a8e84412cc71127/src/http/h2.coil#L173"
+source: "https://github.com/ardax-corp/coil-http/blob/aa2ead6d2fd3e827f5346ed3a4f2d6b95f78db2a/src/http/h2.coil#L173"
 order: 17
 ---
 

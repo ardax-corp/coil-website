@@ -9,7 +9,7 @@ name: "KeyIndex"
 signature: "class KeyIndex<K>"
 import: "use collections::index::{KeyIndex};"
 origin: "stdlib"
-source: "https://github.com/ardax-corp/coil-stdlib/blob/88dc9dc329c75d41081b17f35d2886415a2b7cd1/src/collections/index.coil#L38"
+source: "https://github.com/ardax-corp/coil-stdlib/blob/cff44bb0c41ef887bbc5b4d15974e0e9642a5042/src/collections/index.coil#L40"
 order: 0
 ---
 
@@ -58,15 +58,6 @@ doing.
 | [`push_hashed`](/packages/stdlib/reference/collections/index/KeyIndex/push_hashed) | Adds `k`, which `find_hashed(k, h)` did not find, at the next slot and returns it. |
 | [`remove`](/packages/stdlib/reference/collections/index/KeyIndex/remove) | Removes `k` and returns the slot it had, or `-1` when it was not in the index. |
 | [`remove_slot`](/packages/stdlib/reference/collections/index/KeyIndex/remove_slot) | Removes the key in `slot`. |
-
-## Invariants
-
-Checked according to `--contracts` (see [Contracts](/docs/language/contracts)).
-
-```coil
-invariant self.len >= 0 && self.len <= self.keys.len()
-invariant self.hashes.len() == self.keys.len() && self.live.len() == self.keys.len()
-```
 
 ## Examples
 

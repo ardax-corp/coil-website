@@ -10,7 +10,7 @@ parent: "Canvas"
 signature: "pub fn draw_box(int x, int y, int w, int h, BoxChars bc, Style style)"
 import: "use tui::canvas::{Canvas};"
 origin: "package"
-source: "https://github.com/ardax-corp/coil-tui/blob/611cfd9b4c061de7df4a8352a34580911bde46b9/src/tui/canvas.coil#L217"
+source: "https://github.com/ardax-corp/coil-tui/blob/f56a1ab057717d0abac9c125e296911dc2ac61f2/src/tui/canvas.coil#L217"
 order: 14
 ---
 
