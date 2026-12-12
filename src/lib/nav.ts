@@ -109,7 +109,6 @@ export const groups: NavGroup[] = [
       { id: "language/signals", label: "Signals", hint: "Ctrl+C, `SIGTERM` and other signals: a handler, a clean stop with every `defer` run, and child processes." },
       { id: "language/native-code", label: "Native code", hint: "The JIT, compiled archives, native executables from `coil package` and the MIR interpreter." },
       { id: "language/cross-compiling", label: "Cross-compiling", hint: "`--target`: Windows, macOS and static Linux executables from any machine." },
-      { id: "tools/wire", label: "wire build tool", hint: "Build from a `wire.toml`: recipes, built-in coil steps, caching by content, parallel runs." },
       { id: "language/memory", label: "Memory", hint: "The collector, the nursery, early freeing and `region` blocks." },
       { id: "language/permissions", label: "Permissions", hint: "`--allow-read`, `--allow-net` and the reachability check." },
       { id: "language/panic", label: "Panics", hint: "`panic` and what aborts a program." },
@@ -120,6 +119,20 @@ export const groups: NavGroup[] = [
       { id: "language/error-codes", label: "Error codes", hint: "Stable `E####` diagnostics." },
       { id: "language/host-natives", label: "Embedding Coil", hint: "`extern fn`: a C, C++ or Rust host calls Coil." },
       { id: "language/not-builtins", label: "What is not built in", hint: "Where the compiler stops and userland starts." },
+    ],
+  },
+  {
+    key: "tools",
+    title: "Build tool: wire",
+    track: "reference",
+    blurb: "Build projects with more than one step from a `wire.toml`: generated code, several programs, C hosts, assets, tests and cross builds.",
+    items: [
+      { id: "tools/wire", label: "wire", hint: "What wire is for, installing it, and a first project." },
+      { id: "tools/wire/wire-toml", label: "wire.toml", hint: "Every table and key: variables, profiles, the environment, recipes and built-in steps." },
+      { id: "tools/wire/commands", label: "Command line", hint: "Every flag, the graph, `--why`, cleaning, exit status and tab completion." },
+      { id: "tools/wire/caching", label: "Caching", hint: "When a recipe runs, early cutoff, `.wire/` and the output store." },
+      { id: "tools/wire/running", label: "Running and watching", hint: "Parallel runs, Ctrl+C, `--strict`, `--watch` and cross builds." },
+      { id: "tools/wire/ci", label: "wire in CI", hint: "Install on a runner, build with `--strict`, keep `.wire/` between runs." },
     ],
   },
 ];
