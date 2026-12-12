@@ -52,7 +52,7 @@ Each entry is an inline table keyed by the name you `use` it under. Values must 
 
 | Form | Keys | Notes |
 |------|------|-------|
-| Git | `git` + `version` or `rev` | `git` is any URL host `git` can clone (HTTPS, SSH, private remotes via your credentials). `version` is a [version requirement](#version-requirements) matched against the repository's tags, or [`latest`](#latest) for the tip of the default branch. `rev` pins a branch, tag or commit instead; `update` moves a branch pin. |
+| Git | `git` + `version` or `rev` | `git` is any URL host `git` can clone (HTTPS, SSH, private remotes via your credentials). `version` is a [version requirement](#version-requirements) matched against the repository's tags, or [`latest`](#latest) for the tip of the default branch. `rev` pins a branch, tag or commit instead; `update` moves a [branch pin](#tracking-a-branch). |
 | Path | `path` | A local checkout, relative to the project root. No `version` or `rev`. Not written to the lockfile. |
 
 Either form may add `trusted = true` (a bool): that dependency's `dload` stems skip the sha256 pin (spool passes `--dload-trusted STEM`). The stem still needs `[ffi] allow`.
@@ -63,6 +63,7 @@ spool rejects a dependency that:
 - is a git dependency without `version` or `rev` — `git dependency <name> needs version or rev`
 - sets `version` or `rev` on a path dependency — `path dependency cannot set version or rev`
 - combines `version = "latest"` with `rev` — `git dependency <name>: version = "latest" cannot be combined with rev`
+- sets `version` to something that is not a version requirement or `latest`, such as a branch name — `git dependency <name>: version = "dev" is not a version range; to track a branch, write rev = "dev"`
 - uses any other key — `unknown dependency key <key>`
 - sets `trusted` to a non-bool — `dependency <name> key trusted must be a bool`
 - repeats a name — `duplicate dependency <name>`
@@ -118,6 +119,19 @@ It is locked like a branch pin: the lockfile records the resolved commit with `r
 ```text
 diamond conflict for msgpack: app requires ^0.1, wrap requires latest
 ```
+
+### Tracking a branch
+
+`rev` set to a branch name follows that branch the same way `latest` follows the default branch:
+
+```toml
+[dependencies]
+toml = { git = "https://github.com/ardax-corp/coil-toml.git", rev = "dev" }
+```
+
+The lockfile records the branch's commit at the time, with `ref = 'dev'`. `install` and `install --locked` check out that commit however far the branch has moved, so every machine with the same `coil.lock` builds the same code. `update` (or `update toml`) moves it to the branch's newest commit and rewrites `coil.lock`; `outdated` shows the locked commit next to the branch tip. Changing `rev` to another branch re-resolves on the next `install`. A `rev` that is a commit sha never moves.
+
+A branch name belongs in `rev`, not `version`: `version = "dev"` is not a version range and is refused with `git dependency toml: version = "dev" is not a version range; to track a branch, write rev = "dev"`.
 
 ---
 
