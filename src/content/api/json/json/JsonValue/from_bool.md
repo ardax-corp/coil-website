@@ -10,7 +10,7 @@ parent: "JsonValue"
 signature: "pub static fn from_bool(bool flag) -> JsonValue"
 import: "use json::{JsonValue};"
 origin: "package"
-source: "https://github.com/ardax-corp/coil-json/blob/69be575a87881375d5d3bcdd0cf9c02a19e454fc/src/json.coil#L145"
+source: "https://github.com/ardax-corp/coil-json/blob/4e91f651d6353097e92662352265a8a1cfdce54b/src/json.coil#L145"
 order: 1
 ---
 

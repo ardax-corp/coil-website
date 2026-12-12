@@ -8,7 +8,7 @@ name: "cross"
 signature: "fn cross<V>(V a, V b) -> V"
 origin: "builtin"
 auto: true
-source: "https://github.com/ardax-corp/coil-lang/blob/9b3e6afee4e9d2b47b7ffc2bf8db5d105b967abe/compiler/src/builtin_docs/prelude/math.coil#L32"
+source: "https://github.com/ardax-corp/coil-lang/blob/345d88e9c92d94501ac1982a9c61df704e950103/compiler/src/builtin_docs/prelude/math.coil#L32"
 order: 2
 ---
 
