@@ -282,7 +282,7 @@ Declares library dependencies for **`spool`**. Each key is the short package nam
 
 | Form | Keys | Description |
 |------|------|-------------|
-| Git | `git` (string URL). Optional `version`, optional `rev`. Optional `trusted` (bool, default `false`). | `{ git = "…" }` is valid. `version` is optional schema, not a resolved tag. `rev` is stored only. The pin is `coil.lock` (`rev` + `content_hash`) for now; git tag resolution is not implemented yet. |
+| Git | `git` (string URL) and one of `version` or `rev`. Optional `trusted` (bool, default `false`). | `version` is a semver range matched against the repository's tags, or `latest` for the tip of the default branch. `rev` pins a branch, tag or commit. `coil.lock` records the resolved commit (see [spool's manifest page](/packages/spool/manifest)). |
 | Path | `path` (string). Optional `trusted` (bool, default `false`). | Local checkout relative to the project root. |
 
 Optional **`trusted`** is per dep row. Omitted / `false` is the default. `true` skips native `sha256` for that dependency's `dload` stem, and only when the stem is also on `[ffi] allow`. It is **not** git `content_hash`, not hooks, not engine, and never `extern "c"`. Spool passes it as `--dload-trusted STEM`, which the `dload` gate honors. Trusted without allow is `LibraryDenied`. `crypto` / `tls` / `regex` / `time` use the same skip.
@@ -293,20 +293,23 @@ Example:
 
 ```toml
 [dependencies]
-http = { git = "https://github.com/coil-lang/http.git" }
+http = { git = "https://github.com/coil-lang/http.git", version = "^0.2" }
 local_http = { path = "../local-http" }
-crypto = { git = "https://github.com/ardax-corp/coil-crypto.git", trusted = true }
+crypto = { git = "https://github.com/ardax-corp/coil-crypto.git", version = "^0.1", trusted = true }
 ```
 
-`version` and `rev` may appear on a git entry; both are optional:
+A git entry sets exactly one of `version` or `rev`:
 
 ```toml
-http = { git = "https://github.com/coil-lang/http.git", version = "^0.2" }
-http = { git = "https://github.com/coil-lang/http.git", rev = "abc123" }
-http = { git = "https://github.com/coil-lang/http.git", version = "^0.2", rev = "abc123" }
+http = { git = "https://github.com/coil-lang/http.git", version = "^0.2" }   # newest matching tag
+http = { git = "https://github.com/coil-lang/http.git", version = "latest" } # default-branch tip
+http = { git = "https://github.com/coil-lang/http.git", rev = "dev" }        # tip of branch dev
+http = { git = "https://github.com/coil-lang/http.git", rev = "abc123…" }    # exact commit
 ```
 
-**Compiler role:** none — `coil` does not read this table. Git tag resolution is not implemented yet; until then `coil.lock` (`rev` + `content_hash`) remains the pin. **`spool`** (`install` / `add` / `update`) resolves deps, writes that lock, and maintains a project-local managed root (e.g. `.spool/deps/<name>`) that should appear in `[module].roots`. Spool turns `coil.lock` `[[package.native]] sha256` rows into `--dload-pin` flags (see [`[ffi]`](#ffi)). It does **not** auto-inject `[module].roots`.
+`latest` and branch `rev`s are locked to the commit they resolved to: `spool install` keeps it, `spool update` moves it to the current tip and rewrites `coil.lock`.
+
+**Compiler role:** none — `coil` does not read this table. **`spool`** (`install` / `add` / `update`) resolves deps, writes that lock, and maintains a project-local managed root (e.g. `.spool/deps/<name>`) that should appear in `[module].roots`. Spool turns `coil.lock` `[[package.native]] sha256` rows into `--dload-pin` flags (see [`[ffi]`](#ffi)). It does **not** auto-inject `[module].roots`.
 
 When a managed root is on disk:
 
@@ -344,7 +347,6 @@ roots = ["./src", "./vendor", "../coil-stdlib/src"]
 # file = "./src/main.coil"
 
 # [dependencies]
-# http = { git = "https://github.com/coil-lang/http.git" }
 # http = { git = "https://github.com/coil-lang/http.git", version = "^0.2" }
 # http = { git = "https://github.com/coil-lang/http.git", rev = "abc123" }
 # local_http = { path = "../local-http" }

@@ -100,7 +100,7 @@ Re-resolve requirements to the newest allowed versions and rewrite `coil.lock`, 
 
 ## `spool tree` / `spool outdated`
 
-`tree` prints the dependency graph. `outdated` compares the locked version with the newest compatible and the newest tag; for a `latest` dependency it compares the locked commit with the current tip.
+`tree` prints the dependency graph. `outdated` compares the locked version with the newest compatible and the newest tag; for a `latest` dependency, or a `rev` that names a branch, it compares the locked commit with the current tip.
 
 ## `spool download`
 
