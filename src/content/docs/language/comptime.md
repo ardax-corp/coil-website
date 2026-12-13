@@ -16,6 +16,7 @@ program as if you had written it out: a value for a `const` or a
 | `comptime e` | while compiling | the value of `e` |
 | `comptime { … }` inside a function | while compiling | the value the block returns |
 | `comptime { … }` at the top level | while compiling, before typechecking | the items in the `Code` it returns |
+| `comptime if COND { … } else { … }` | while compiling, right after parsing | the branch for the build target |
 | a macro, derive or attribute | while compiling, before typechecking | the code it returns |
 
 Compile-time code is ordinary Coil, run by the
@@ -130,6 +131,75 @@ comptime {
   in a later round.
 - A block is compiled and its result reused until the block or a module it
   uses changes. An edit elsewhere in the file reuses it.
+
+## Code for one target: `comptime if` {#comptime-if}
+
+`comptime if` keeps one branch and drops the others, depending on the
+target the program is built for: its operating system, CPU, or names you
+define on the command line. Use it for code that only exists on some
+systems, such as a call into a macOS framework or a Windows DLL:
+
+```coil
+use io::sync::{println};
+use target;
+
+comptime if target::family() == "windows" {
+    fn separator() -> string {
+        return "\\";
+    }
+} else {
+    fn separator() -> string {
+        return "/";
+    }
+}
+
+fn main() {
+    comptime if target::defined("verbose") {
+        let level = 2;
+    } else {
+        let level = 0;
+    }
+    println("src" + separator() + "main.coil")?;
+    println(level.show())?;
+}
+```
+
+Output:
+
+```text
+src/main.coil
+0
+```
+
+At the top level the branches hold declarations (functions, classes,
+`use`, `extern` blocks); inside a function they hold statements. The kept
+branch takes the `comptime if`'s place, with no scope of its own, so the
+`let level` above is visible after it. `else if` chains work as usual.
+
+The other branches must parse, but nothing in them is resolved or
+typechecked: they may call functions, import modules or name libraries that
+only exist on another system. That is what makes one source file build
+for every target.
+
+The condition may use only these, combined with `==`, `!=`, `&&`, `||`, `!`
+and parentheses (anything else is error `E0156`):
+
+| Call | Gives | Examples |
+|------|-------|----------|
+| `target::os()` | the operating system | `"linux"`, `"macos"`, `"windows"`, `"wasi"` |
+| `target::family()` | the system family | `"unix"`, `"windows"`, `"wasm"` |
+| `target::arch()` | the CPU | `"x86_64"`, `"aarch64"`, `"wasm32"` |
+| `target::env()` | the C environment | `"gnu"`, `"musl"`, `"msvc"`, `""` |
+| `target::pointer_width()` | pointer size in bits | `64`, `32` |
+| `target::endian()` | byte order | `"little"`, `"big"` |
+| `target::defined("name")` | whether `--define name` was given | `true`, `false` |
+| `target::value("name")` | the value of `--define name=value`, or `""` | |
+
+The target is the machine `coil` runs on, or the one `coil package --target`
+names ([Cross-compiling](/docs/language/cross-compiling#code-for-one-target)).
+`--define name` and `--define name=value` set the names for
+`target::defined` and `target::value`. Changing the target or a define
+rebuilds, since both are part of the build cache key.
 
 ## Values in macros
 
@@ -274,5 +344,6 @@ call that ran out of steps gets the E0138 info.
 ## Related
 
 - [Macros](/docs/language/macros)
+- [Calling C](/docs/manual/tutorial/16-ffi#the-c-library-and-system-libraries): `comptime if` around system libraries
 - [Permissions](/docs/language/permissions): what the program may do when it runs
 - [Error codes](/docs/language/error-codes): `E0134`, `E0135`

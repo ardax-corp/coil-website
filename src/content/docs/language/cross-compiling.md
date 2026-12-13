@@ -46,6 +46,30 @@ another CPU level (see [Native code](/docs/language/native-code)).
 `--target-cpu native` describes the machine you build on, so coil refuses it
 with another target.
 
+## Code for one target {#code-for-one-target}
+
+When part of a program only makes sense on some systems, wrap it in
+[`comptime if`](/docs/language/comptime#comptime-if). With `--target`, the
+conditions read the target, not the machine you build on, and only the
+branch for the target is typechecked:
+
+```coil ignore
+use target;
+
+comptime if target::os() == "macos" {
+    extern "CoreServices" {
+        // FSEvents functions
+    }
+} else if target::os() == "linux" {
+    extern "c" {
+        fn inotify_init1(int flags) -> int;
+    }
+}
+```
+
+To check that another target's branch compiles without linking it, build
+an object file: `coil package --target x86_64-pc-windows-gnu --emit obj`.
+
 ## With spool
 
 [spool](https://github.com/ardax-corp/spool) installs kits and passes the

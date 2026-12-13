@@ -29,13 +29,25 @@ $ coil --allow-read load.coil
 | `--allow-exec` | Run other programs | `process::exec`, `Command.spawn` / `status` / `output` (error `E0406`) |
 | `--allow-exit` | End the process early | `env::exit` (error `E0407`) |
 | `--allow-ffi-exec` | Process-exec symbols through FFI | `system`, `execve`, … |
+| `--allow-libc` | The C library and the OS's own system libraries | `extern "c"`, `extern "CoreFoundation"` / `"CoreServices"` (macOS), `extern "kernel32"` (Windows) blocks (error `E0410`) |
 | `-A`, `--allow-all` | All of the above | |
 
 Read, write, net and env report `E0414`. Only starting a program needs
 `--allow-exec`: waiting on, reading from or signalling a child you already
 started does not. `dload` is separate: each library
 needs `--allow-dload STEM` (see [FFI](/docs/reference/ffi)), and `-A` does
-not grant it. At run time the stem also needs `--dload-pin STEM=SHA256` or
+not grant it.
+
+`--allow-libc` is not part of `-A` either. A C function can open any file,
+socket or program, past every other grant, so a build that uses one says so
+on its own. It covers `extern` blocks only: the C library the process
+already has, and the system libraries the OS ships (macOS frameworks from
+`/System/Library/Frameworks`, Windows DLLs from `System32`). No pin is
+needed, since nothing is loaded from a path you choose. `ffi::dload` can
+never open them, whatever the flags. Process-exec symbols (`system`,
+`execve`, `fork`, `syscall`, `dlopen`, `dlsym`, `WinExec`,
+`CreateProcessW`, `LoadLibraryW`, …) still need `--allow-ffi-exec` as
+well, so `--allow-libc` does not bypass `--allow-exec`. At run time the stem also needs `--dload-pin STEM=SHA256` or
 `--dload-trusted STEM`, or the load is denied.
 
 `io::open` needs what its mode needs when the mode is a string literal:
@@ -83,6 +95,7 @@ write = true
 net = true
 # env, exec, exit: also true / false
 # all = true   # everything, like -A
+# libc = true  # extern "c" and system libraries; not part of all
 ```
 
 A key left out is denied. spool also passes `[ffi] allow`, the `coil.lock`
