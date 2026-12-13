@@ -304,6 +304,42 @@ jan.txt
 The stdlib's [`Path`](/packages/stdlib/reference/path/Path) class wraps a path string
 with methods such as `join`, `dirname`, `basename` and `extension`.
 
+## Watching for changes
+
+The stdlib's [`io::watch`](/packages/stdlib/reference/io/watch) tells you
+when files change, with the operating system's own notifications, so
+nothing is polled. `add` a directory (with `true` to include everything
+below it), then wait with `next(timeout_ms)` for the next events, or
+`next_batch(quiet_ms)` to collect a burst of changes (an editor's save is
+often several) into one list:
+
+```coil ignore
+use io::sync::{println};
+use io::watch::{Watcher, Change};
+
+fn main() {
+    let w = Watcher::new()?;
+    w.add("src", true)?;
+    while true {
+        for e in w.next_batch(100)? {
+            let what = match e.change {
+                Change::Created => "created",
+                Change::Modified => "changed",
+                Change::Removed => "removed",
+                Change::Renamed => "renamed",
+                Change::Rescan => "look again",
+            };
+            println(what + " " + e.path)?;
+        }
+    }
+}
+```
+
+The watcher calls the system through C, so it needs `--allow-libc` as well
+as `--allow-read` (`-A` does not include `--allow-libc`). Inside a task the
+wait parks only that task; elsewhere Ctrl+C ends it. `Change::Rescan` means
+the system dropped events: look at everything under that path again.
+
 ## Arguments and environment
 
 [`env`](/docs/reference/env) gives you the command-line arguments,

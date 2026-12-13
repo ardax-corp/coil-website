@@ -116,9 +116,13 @@ that is `true` into the matching `coil` flag on every compile, run and test.
 | `env` | bool | `--allow-env` |
 | `exec` | bool | `--allow-exec` |
 | `exit` | bool | `--allow-exit` |
+| `libc` | bool | `--allow-libc` |
 | `all` | bool | `--allow-all` |
 
-Every key defaults to `false`. spool accepts `attach` (and `[ffi] allow_attach`)
+Every key defaults to `false`. `all` does not include `libc`, as `-A` does
+not include `--allow-libc`. A dependency's own `libc = true` grants nothing
+to the project: `spool add` notes it, and the project sets `libc` itself.
+spool accepts `attach` (and `[ffi] allow_attach`)
 from older manifests, prints a note and ignores it: `Stream.attach` is gone.
 
 ```toml

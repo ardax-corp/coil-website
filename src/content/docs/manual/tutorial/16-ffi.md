@@ -97,9 +97,86 @@ coil --root ~/coil-stdlib/src --ffi-search-path . \
 
 Without them, the compiler stops with
 ``E0410: `dload` of `geom` requires `--allow-dload geom` ``. The C library
-itself (`"c"`) can never be loaded this way. In a spool project, these
+itself (`"c"`) is never loaded this way: it has a grant of its own, below. In a spool project, these
 settings live in `coil.toml` under `[ffi]` and in `coil.lock`; see
 [coil.toml](/docs/language/project-config#ffi).
+
+## The C library and system libraries
+
+`extern "c"` calls the C library the process already has: `strlen`,
+`getpid`, Linux's `inotify_init1`, macOS's `kqueue`. Nothing is loaded from
+a file, so there is no stem to allow and no hash to pin. Instead the build
+needs `--allow-libc`, because a C function can open any file, socket or
+program, past every other permission. `-A` does not include it.
+
+The same grant covers the libraries the operating system ships:
+`extern "CoreFoundation"` and `extern "CoreServices"` on macOS (from
+`/System/Library/Frameworks`) and `extern "kernel32"` on Windows (from
+`System32`). A block for another system's library fails when the program
+starts, so put it in a [`comptime if`](/docs/language/comptime#comptime-if),
+which keeps only the branch for the system you build for:
+
+```coil ignore
+use io::sync::{println};
+use target;
+
+extern "c" {
+    fn strlen(string s) -> int;
+}
+
+comptime if target::family() == "windows" {
+    extern "kernel32" {
+        fn GetCurrentProcessId() -> uint32;
+    }
+    fn process_id() -> int {
+        return GetCurrentProcessId() as int;
+    }
+} else {
+    extern "c" {
+        fn getpid() -> int32;
+    }
+    fn process_id() -> int {
+        return getpid() as int;
+    }
+}
+
+fn main() {
+    println(strlen("nautilus").show())?;
+    println((process_id() > 0).show())?;
+}
+```
+
+```bash
+coil --root ~/coil-stdlib/src --allow-libc main.coil
+```
+
+Output:
+
+```text
+8
+true
+```
+
+Functions that start programs or load code (`system`, `execve`, `fork`,
+`syscall`, `dlopen`, `dlsym`, `WinExec`, `CreateProcessW`, `LoadLibraryW`,
+…) need `--allow-ffi-exec` on top, so `--allow-libc` alone cannot get
+around `--allow-exec`. In a spool project the grant is `libc = true` under
+`[permissions]`.
+
+### Waiting on a descriptor
+
+Some C APIs hand back a descriptor to wait on: an inotify or kqueue
+descriptor, a pipe. Blocking in a C call such as `read` or `poll` holds the
+whole thread and does not stop on Ctrl+C. `io::wait_fd(fd, timeout_ms)`
+waits through Coil's own event loop instead: inside a task only that task
+waits while the others run, and a `signal` stop ends the wait. It returns
+`Err(IoError::TimedOut)` after `timeout_ms` (a negative timeout waits
+without a limit). On Windows, `io::wait_handle(handle, timeout_ms)` waits
+for an event or other waitable `HANDLE` the same way.
+
+The stdlib's [`io::watch`](/packages/stdlib/reference/io/watch) is written
+this way: inotify on Linux, FSEvents on macOS and `ReadDirectoryChangesW`
+on Windows, all in Coil (see [chapter 10](/docs/manual/tutorial/10-files-and-io#watching-for-changes)).
 
 ## Types across the boundary
 
