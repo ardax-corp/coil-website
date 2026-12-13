@@ -8,7 +8,7 @@ name: "on_each"
 signature: "fn on_each(Vec<Signal> sigs, fn(Signal) -> Action handler) -> Result<Vec<Handler>, SignalError>"
 import: "use signal::{on_each};"
 origin: "embedded"
-source: "https://github.com/ardax-corp/coil-lang/blob/9b3e6afee4e9d2b47b7ffc2bf8db5d105b967abe/compiler/src/prelude/signal.coil#L207"
+source: "https://github.com/ardax-corp/coil-lang/blob/345d88e9c92d94501ac1982a9c61df704e950103/compiler/src/prelude/signal.coil#L207"
 order: 6
 ---
 

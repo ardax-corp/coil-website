@@ -1,7 +1,7 @@
 ---
 title: "coil-crypto"
 description: "Userland cryptography for coil. RustCrypto lives in a cdylib (libcrypto.so / .dylib / .dll) plus Coil wrappers. use crypto::{…} is this package, not a compiler builtin."
-source: "https://github.com/ardax-corp/coil-crypto/blob/0f059437ce1964f08ad14012792b3c7852d57b79/README.md"
+source: "https://github.com/ardax-corp/coil-crypto/blob/1eac96d16b2ad3d3c170cf76952e837e80f938cf/README.md"
 ---
 # coil-crypto
 
@@ -45,14 +45,16 @@ coil --root ../coil-crypto/src --root ../coil-stdlib/src \
 
 `extern "crypto"` / `dload("crypto")` resolves to `libcrypto.so` in `native/` (`--ffi-search-path ./native`; spool passes it from `[ffi] search_paths`). Hasher state is an opaque pointer in the `.so` (`Object::CryptoHasher` is gone). `Hasher.drop` calls `coil_crypto_hasher_free`.
 
-The wrappers bind every native that takes or fills a buffer with `declare` and pass each `Vec<byte>` (or the Argon2id PHC `string`) as `ffi::types::ConstBytes` for input and `Bytes` for output, so the VM lends the bytes to C instead of copying them through native heap helpers; `libcrypto` exports none. `native/crypto.h` lists the exported C ABI.
+Every native is declared in one `extern "crypto"` block. Buffer parameters are `ffi::types::ConstBytes` for input and `Bytes` for output, so each `Vec<byte>` (or the Argon2id PHC `string`) is lent to C in place instead of copied through native heap helpers; `libcrypto` exports none (CI checks with `nm`). The calls are direct C calls in native code; an AOT `coil package` links `libcrypto.so` by name on Linux. `native/crypto.h` lists the exported C ABI.
 
 ## Build
 
 ```bash
-make          # native/libcrypto.{so,dylib,dll}
+make          # native/libcrypto.{so,dylib,dll} and native/libcrypto.a
 make test     # cargo test in native/
 ```
+
+Prebuilt libraries for Linux (x86-64 glibc and musl, ARM64), macOS (ARM64 and Intel x86-64) and Windows (gnu) are on the [`edge` release](https://github.com/ardax-corp/coil-crypto/releases/tag/edge): see [docs/consume.md](/packages/crypto/consume#prebuilt-libraries).
 
 Or:
 
@@ -67,4 +69,4 @@ Consume with `spool add crypto --git https://github.com/ardax-corp/coil-crypto.g
 
 ## License
 
-MIT. See [LICENSE](https://github.com/ardax-corp/coil-crypto/tree/0f059437ce1964f08ad14012792b3c7852d57b79/LICENSE).
+MIT. See [LICENSE](https://github.com/ardax-corp/coil-crypto/tree/1eac96d16b2ad3d3c170cf76952e837e80f938cf/LICENSE).

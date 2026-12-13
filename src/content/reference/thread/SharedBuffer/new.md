@@ -9,7 +9,7 @@ parent: "SharedBuffer"
 signature: "pub static fn new(int n) -> SharedBuffer<T>"
 import: "use thread::{SharedBuffer};"
 origin: "builtin"
-source: "https://github.com/ardax-corp/coil-lang/blob/9b3e6afee4e9d2b47b7ffc2bf8db5d105b967abe/compiler/src/builtin_docs/thread.coil#L248"
+source: "https://github.com/ardax-corp/coil-lang/blob/345d88e9c92d94501ac1982a9c61df704e950103/compiler/src/builtin_docs/thread.coil#L248"
 order: 0
 ---
 

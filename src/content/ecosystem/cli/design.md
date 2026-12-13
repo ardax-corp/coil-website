@@ -1,7 +1,7 @@
 ---
 title: "coil-cli design"
 description: "coil-cli is the terminal foundation for Coil programs: everything a command-line tool needs to talk to a terminal well, and the lower layer a full TUI package builds on.…"
-source: "https://github.com/ardax-corp/coil-cli/blob/05669fce32782c1a5cb55fb2ecff2e1215cd0bfc/docs/design.md"
+source: "https://github.com/ardax-corp/coil-cli/blob/5755dcbef3011e222d011175bd1a5d6ddf9cbbe6/docs/design.md"
 ---
 # coil-cli design
 
