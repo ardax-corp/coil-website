@@ -1714,7 +1714,14 @@ fn main() {
 
 ## Coroutines
 
-Stackful coroutines via `gen fn`, `yield`, and `resume`. Phase 2 adds send/receive and `yield from`. See [Tutorial: Coroutines](/docs/manual/tutorial/12-generators).
+See [Generators](/docs/manual/tutorial/12-generators) for iteration, sending
+replies and delegation.
+
+### `examples/generator_steps.coil`
+
+Run `coil examples/generator_steps.coil` to see a generator yield a string,
+receive an integer and return a boolean. It prints `Continue?` and then
+`accepted`.
 
 ### `examples/coro.coil`
 

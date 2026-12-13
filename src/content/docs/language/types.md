@@ -693,59 +693,51 @@ Bare `[T]` (no `; N`) is rejected at typecheck (`E0119`).
 
 ---
 
-## Coroutine types (`coroutine<Y, S>`)
+## Coroutine types (`coroutine<Y, S, R>`)
 
-`gen fn` bodies return a handle typed as `coroutine<Y, S>`:
+Calling a `gen fn` creates a suspended handle. Its three type parameters
+describe separate parts of the conversation.
 
-| Parameter | Meaning |
-|-----------|---------|
-| `Y` | Type **yielded out** on each `yield expr` |
-| `S` | Type **sent in** on `resume h with v` and received by `let x = yield e` |
+| Type | Meaning |
+| --- | --- |
+| `Y` | Each item the generator yields |
+| `S` | A value the caller can send back |
+| `R` | The final result of the generator |
 
-When no binding-yield or send sites exist, `S` defaults to `unit` and diagnostics print `coroutine<Y>`.
+The short forms `coroutine<Y>` and `coroutine<Y, S>` fill omitted trailing
+types with `unit`. Omit the whole annotation on a generator definition to
+infer all three. To migrate a generator annotated `-> int` that yields
+integers and returns one last integer, write `-> coroutine<int, unit, int>`.
+
+Both `resume h` and `resume h with x` produce a `GeneratorStep<Y, R>`.
+The compiler wraps an item in `Yielded` and the final result in `Returned`.
+A bare return or falling off the end completes with `Returned(())`.
+A `for` loop binds only the yielded items and sends nothing.
 
 ```coil
-gen fn counter() -> coroutine<int> {
-    yield 0;
-    yield 1;
-}
-
-gen fn ping() -> coroutine<string, string> {
-    let msg = yield "ready";
-    yield msg;
-}
-```
-
-Resume expression type: if `h : coroutine<Y, S>`, then `resume h` has type `Y`, and `resume h with v` requires `v : S`.
-
-`resume` has a single static result type (`Y`) covering BOTH the value
-yielded by each `yield expr;` AND the value produced when the body
-completes (`return expr;`, or falling off the end). A `return expr;`
-inside a `gen fn` therefore unifies `expr`'s type against the SAME
-`Y` as every `yield` in that body — not `unit` — so the returned value
-is not discarded:
-
-```coil fail
-gen fn counter() {
-    yield 1;
-    yield 2;
-    return 42; // completion value, type unifies with the `yield`s above
+gen fn prompt() -> coroutine<string, int, bool> {
+    let reply = yield "Continue?";
+    return match reply {
+        Some(n) => n > 0,
+        None => false,
+    };
 }
 
 fn main() {
-    let h = counter();
-    resume h; // 1
-    resume h; // 2
-    resume h; // 42 (the `return` value)
-    resume h; // panics: resumed after completion (see below)
+    let h = prompt();
+    let question = (resume h).expect_yield();
+    let accepted = (resume h with 1).expect_return();
 }
 ```
 
-Resuming an already-`Done` coroutine panics with `resumed after
-completion`. Check [`done(h)`](/docs/language/done) first when a loop may
-outrun the body.
+The suspended `yield` expression has type `Option<S>`. It receives
+`Some(x)` for a send and `None` if the caller simply resumes. Even when
+`S` itself is optional, sending `None` produces `Some(None)`.
 
----
+The two extraction methods panic on an unexpected step. Use a
+[match on both variants](/docs/manual/tutorial/12-generators#resuming-by-hand)
+when either step is possible. Sending before the first yield or resuming
+after [completion](/docs/language/done) panics.
 
 ## Generics and traits
 
