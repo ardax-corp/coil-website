@@ -156,17 +156,22 @@ gen fn steps() -> coroutine<string, unit, int> {
 
 fn main() {
     let recipe = steps();
-    while !done(recipe) {
+    while true {
         match resume recipe {
             GeneratorStep::Yielded(step) => { let _ = println(step); },
-            GeneratorStep::Returned(count) => { let _ = println(count.show()); },
+            GeneratorStep::Returned(count) => {
+                let _ = println(count.show());
+                break;
+            },
         }
     }
 }
 ```
 
-This prints `mix`, `bake` and `2` on separate lines. The handle is done
-as soon as the last step arrives. Resuming again panics.
+This prints `mix`, `bake` and `2` on separate lines. The `Returned` arm
+gets the final result and exits the loop. You only need `done(recipe)`
+if you want to check the handle without advancing it. Resuming after
+completion panics.
 
 The [handle type](/docs/language/types#coroutine-types-coroutiney-s-r)
 lists the item, send and return types in order. A bare return or falling
