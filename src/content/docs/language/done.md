@@ -15,7 +15,7 @@ done(handle_expr)
 
 | Argument | Type | Description |
 |----------|------|-------------|
-| `handle_expr` | `coroutine<Y, S>` | Handle from calling an `gen fn` |
+| `handle_expr` | `coroutine<Y, S, R>` | Handle from calling a `gen fn` |
 
 ### Returns
 
@@ -23,15 +23,18 @@ done(handle_expr)
 
 ### Example
 
-```coil ignore
-use io::{stdout};
-use io::sync::{write_all};
-use string::{format, to_bytes};
-let h = counter();
-write_all(stdout(), to_bytes(format("%z", done(h)))); // false
-resume h;
-resume h;            // completes
-write_all(stdout(), to_bytes(format("%z", done(h)))); // true
+```coil
+gen fn once() {
+    yield 1;
+}
+
+fn main() {
+    let h = once();
+    let item = (resume h).expect_yield();
+    let suspended = !done(h);
+    let result = (resume h).expect_return();
+    let finished = done(h);
+}
 ```
 
 ---

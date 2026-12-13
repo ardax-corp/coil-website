@@ -141,42 +141,45 @@ Output:
 
 ## Resuming by hand
 
-`for` is the usual way to use a generator, but you can also drive one
-yourself. `resume g` runs it to its next `yield` and returns the value, and
-`done(g)` says whether it has finished:
+A `for` loop gives you each item. Drive a generator by hand when you
+also need its final result. Each `resume` produces a `GeneratorStep`.
+Match both variants to distinguish another item from completion.
 
 ```coil
-use io::sync::{println};
-use string::{format};
+use io::sync::println;
 
-gen fn steps() {
+gen fn steps() -> coroutine<string, unit, int> {
     yield "mix";
     yield "bake";
-    yield "serve";
+    return 2;
 }
 
 fn main() {
     let recipe = steps();
-    let first = resume recipe;
-    let second = resume recipe;
-    println(format("%s, then %s, finished: %z", first, second, done(recipe)))?;
+    while !done(recipe) {
+        match resume recipe {
+            GeneratorStep::Yielded(step) => { let _ = println(step); },
+            GeneratorStep::Returned(count) => { let _ = println(count.show()); },
+        }
+    }
 }
 ```
 
-Output:
+This prints `mix`, `bake` and `2` on separate lines. The handle is done
+as soon as the last step arrives. Resuming again panics.
 
-```text
-mix, then bake, finished: false
-```
-
-Resuming a generator that has finished is a panic, so check `done` first
-when you are not sure.
+The [handle type](/docs/language/types#coroutine-types-coroutiney-s-r)
+lists the item, send and return types in order. A bare return or falling
+off the end completes with `Returned(())`. When you know which step to
+expect, use `expect_yield()` or `expect_return()`. Each panics if it gets
+the other variant.
 
 ## Sending values in
 
-`resume g with value` passes a value into the generator, where it becomes the
-result of the `yield` that paused it. That turns a generator into a small
-state machine that reacts to input:
+Start the generator with a plain `resume`. Sending before the first yield
+panics. At a suspended yield, `resume g with value` makes the expression
+evaluate to `Some(value)`. A plain resume gives it `None`. This running
+average stops when the caller resumes without a number.
 
 ```coil
 use io::sync::{println};
@@ -186,7 +189,11 @@ gen fn running_average() {
     let total = 0.0;
     let count = 0.0;
     while true {
-        let x = yield total / count;
+        let reply = yield total / count;
+        let x = match reply {
+            Some(value) => value,
+            None => { return; },
+        };
         total += x;
         count += 1.0;
     }
@@ -196,7 +203,7 @@ fn main() {
     let avg = running_average();
     resume avg;                        // run to the first yield
     resume avg with 10.0;
-    let now = resume avg with 20.0;
+    let now = (resume avg with 20.0).expect_yield();
     println(format("average %f", now))?;
 }
 ```
@@ -208,12 +215,13 @@ average 15.0
 ```
 
 The first `resume` starts the generator and runs it to its first `yield`;
-values sent after that arrive one per `yield`.
+the next two sends produce averages of 10 and 15.
 
 ## yield from
 
-`yield from other` passes on every value of another generator before
-continuing:
+`yield from other` forwards each yielded item and sends replies back to the
+child. The expression evaluates to the child's final result, so you can
+write `let result = yield from other;` to use it. Here we discard it.
 
 ```coil
 use io::sync::{println};
@@ -382,8 +390,8 @@ already in an object.
    use string::{format};
    use collections::set::{HashSet};
 
-   gen fn distinct_words() {
-       // Receive words with `let w = yield …;` and yield how many distinct
+   gen fn distinct_words() -> coroutine<int, string> {
+       // Match the optional word from `let w = yield …;` and yield how many distinct
        // words came in so far.
        yield 0;
    }
@@ -393,7 +401,7 @@ already in an object.
        resume d;
        resume d with "a";
        resume d with "b";
-       let n = resume d with "a";
+       let n = (resume d with "a").expect_yield();
        println(format("%i distinct", n))?;
    }
    ```
@@ -405,9 +413,9 @@ already in an object.
    test("a, b, a are two distinct words") {
        let d = distinct_words();
        resume d;
-       let one = resume d with "a";
-       let two = resume d with "b";
-       let still_two = resume d with "a";
+       let one = (resume d with "a").expect_yield();
+       let two = (resume d with "b").expect_yield();
+       let still_two = (resume d with "a").expect_yield();
        assert!(one == 1 && two == 2 && still_two == 2, "got " + (one, two, still_two).show());
    }
 
@@ -417,7 +425,7 @@ already in an object.
        resume d;
        resume e;
        resume d with "x";
-       let n = resume e with "y";
+       let n = (resume e with "y").expect_yield();
        assert!(n == 1);
    }
    ```
@@ -472,7 +480,11 @@ already in an object.
        let total = 0.0;
        let count = 0.0;
        while true {
-           let x = yield total / count;
+           let reply = yield total / count;
+           let x = match reply {
+               Some(value) => value,
+               None => { return; },
+           };
            total += x;
            count += 1.0;
        }
@@ -480,7 +492,7 @@ already in an object.
 
    fn main() {
        let avg = running_average();
-       let first = resume avg;
+       let first = (resume avg).expect_yield();
        println(format("first %f", first))?;
    }
    ```
@@ -491,7 +503,7 @@ already in an object.
 
    test("the first resume gives 0.0") {
        let avg = running_average();
-       let first = resume avg;
+       let first = (resume avg).expect_yield();
        assert!(first == 0.0, "got " + first.show());
    }
 
@@ -499,7 +511,7 @@ already in an object.
        let avg = running_average();
        resume avg;
        resume avg with 10.0;
-       let now = resume avg with 20.0;
+       let now = (resume avg with 20.0).expect_yield();
        assert!(now == 15.0, "got " + now.show());
    }
    ```

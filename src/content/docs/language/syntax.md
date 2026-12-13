@@ -586,9 +586,9 @@ Primitive casts use postfix `expr as T` (`int` / `float` / `byte` / `bool`). `fl
 | Match | `match expr '{' arm (',' arm)* '}'` | See patterns below |
 | Index | `expr '[' expr ']'` | Postfix |
 | Access | `expr '.' IDENT` | Postfix field access |
-| Resume | `resume expr ('with' expr)?` | Continue coroutine; optional send value |
-| Yield | `yield expr` | Suspend with yielded value |
-| Yield from | `yield from expr` | Delegate to sub-coroutine handle |
+| Resume | `resume expr ('with' expr)?` | Return a `GeneratorStep<Y, R>` |
+| Yield | `yield expr` | Suspend with an item and receive `Option<S>` |
+| Yield from | `yield from expr` | Forward items and sends, then evaluate to the child’s return value |
 
 ### Coroutines
 
@@ -605,9 +605,9 @@ Examples:
 use io::{stdout};
 use io::sync::{write_all};
 use string::{format, to_bytes};
-gen fn ping() {
+gen fn ping() -> coroutine<string, string> {
     let msg = yield "ready";
-    write_all(stdout(), to_bytes(format("%s", msg)));
+    let _ = write_all(stdout(), to_bytes(format("%s", msg.unwrap_or("no reply"))));
 }
 
 fn main() {
