@@ -239,9 +239,9 @@ Dropping it would be warning `E0136`.
 
 ### Sending a function to a worker
 
-A worker can take different jobs on one channel. Pass a top-level function
-by name to `send` or `try_send`. Each job must take the same arguments and
-return the same type. This worker applies two jobs to the number 7.
+A worker can take different jobs on one channel. Pass a named function
+or a closure to `send` or `try_send`. Each job must take the same arguments
+and return the same type. This worker applies two jobs to the number 7.
 
 ```coil
 use tests::assert;
@@ -251,8 +251,8 @@ fn double(int n) -> int {
     return n * 2;
 }
 
-fn square(int n) -> int {
-    return n * n;
+fn apply(fn(int) -> int job) -> int {
+    return job(7);
 }
 
 fn worker(Receiver<fn(int) -> int> jobs) -> Result<int, ChannelError> {
@@ -263,19 +263,31 @@ fn worker(Receiver<fn(int) -> int> jobs) -> Result<int, ChannelError> {
 
 test("one worker runs two jobs") {
     let (tx, rx) = channel()?;
-    send(tx, double)?;
-    send(tx, square)?;
     let t = spawn(worker, rx)?;
+    let factor = 7;
+    let scale = fn (int n) use (factor) => n * factor;
+    send(tx, fn (int n) => n * 2)?;
+    send(tx, scale)?;
     assert!((join(t)?)? == 63);
+    let u = spawn(apply, double)?;
+    assert!(join(u)? == 14);
 }
 ```
 
 You can also pass a function directly as the argument in
-`spawn(worker, double)` when the worker takes a `fn(int) -> int`.
-Use a non-generic function with a fixed number of arguments.
-The compiler checks the declaration at the point of transfer. A local
-variable of the same type could hold a closure, so the compiler rejects
-it as a job. Closures can still be workers themselves.
+`spawn(apply, double)` when the worker takes a `fn(int) -> int`.
+Here `double` is a non-generic top-level function. All jobs take a fixed
+number of arguments.
+
+The first closure needs only its argument. The second keeps the value of
+`factor` from when you created it. Every `use` capture must be sendable.
+Ordinary data crosses by value, and handles such as channel senders still
+refer to the same channel. A job cannot borrow a variable with `use (mut x)`.
+
+You can pass the closure directly or give it a local name like `scale`.
+Use a fresh binding for another job. Reassigning the local would prevent
+the compiler from knowing which captures cross the thread boundary.
+A plain `fn(int) -> int` parameter alone gives no such guarantee.
 
 ## Mutex
 
