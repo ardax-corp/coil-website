@@ -237,6 +237,46 @@ instead. `squarer` uses `?` too, so it returns a `Result` of its own: `join`
 gives back that `Result`, and `done?` passes on an error the thread hit.
 Dropping it would be warning `E0136`.
 
+### Sending a function to a worker
+
+A worker can take different jobs on one channel. Pass a top-level function
+by name to `send` or `try_send`. Each job must take the same arguments and
+return the same type. This worker applies two jobs to the number 7.
+
+```coil
+use tests::assert;
+use thread::{channel, send, recv, spawn, join, Receiver, ChannelError};
+
+fn double(int n) -> int {
+    return n * 2;
+}
+
+fn square(int n) -> int {
+    return n * n;
+}
+
+fn worker(Receiver<fn(int) -> int> jobs) -> Result<int, ChannelError> {
+    let first = recv(jobs)?;
+    let second = recv(jobs)?;
+    return first(7) + second(7);
+}
+
+test("one worker runs two jobs") {
+    let (tx, rx) = channel()?;
+    send(tx, double)?;
+    send(tx, square)?;
+    let t = spawn(worker, rx)?;
+    assert!((join(t)?)? == 63);
+}
+```
+
+You can also pass a function directly as the argument in
+`spawn(worker, double)` when the worker takes a `fn(int) -> int`.
+Use a non-generic function with a fixed number of arguments.
+The compiler checks the declaration at the point of transfer. A local
+variable of the same type could hold a closure, so the compiler rejects
+it as a job. Closures can still be workers themselves.
+
 ## Mutex
 
 When several threads must update one value, put it in a mutex.
