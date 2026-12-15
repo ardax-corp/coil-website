@@ -5,7 +5,7 @@ description: "How Coil manages memory: copy-on-write values, reference counts th
 
 # Memory management
 
-Coil programs never free memory by hand. Three layers share the work:
+With the default Counting strategy, three mechanisms reclaim memory automatically.
 
 1. **The compiler frees early.** Objects it can prove dead are freed where
    they die, whole: at the end of their scope, right after a call, or when
@@ -18,13 +18,113 @@ Coil programs never free memory by hand. Three layers share the work:
    them never runs it.
 
 None of these layers changes what a program computes. They change when
-memory comes back. Nothing ever moves an object, and nothing stops the
-program to scan its memory.
+memory comes back. Counting keeps object addresses stable.
 
 What a program computes depends on one rule that sits above all three:
 class instances, vectors and maps are values, shared until written and
 copied on write. That rule is what lets the compiler know when an object
 has a single owner, and so when it can free it.
+
+## Choosing a memory strategy
+
+Memory strategy selection is available on the `feature/memory-strategy` branch.
+Choose one policy for the program when compiling it. For example, run
+`coil --memory gc main.coil` or put `#[allocator(MarkSweep)]` on its
+`fn main`. If you supply both, they must select the same strategy.
+`#[memory(MarkSweep)]` also works. Compiled archives keep the selection.
+
+| Class | CLI name | When ordinary objects are reclaimed |
+| --- | --- | --- |
+| `Counting` | `rc` (default) | On last release, with a collector for cycles |
+| `Arena` | `arena` | At region or heap teardown |
+| `MarkSweep` | `gc` | When the tracing collector finds them unreachable |
+| `NoFree` | `none` | At heap teardown, for experiments |
+
+### Registering a class
+
+`#[memory_strategy(batch)]` registers the class for `--memory batch` in
+programs that load its module. The name must be unique. The entry point
+can select and configure the class with a separate attribute.
+
+```coil
+use mem::Strategy;
+use io::sync::println;
+
+#[memory_strategy(batch)]
+class Batch {
+    pub static size: int = 1,
+}
+
+impl Strategy for Batch {
+    #[no_alloc]
+    pub static fn counts() -> bool {
+        return true;
+    }
+
+    #[no_alloc]
+    pub static fn counts_all() -> bool {
+        return false;
+    }
+
+    #[no_alloc]
+    pub static fn frees() -> bool {
+        return false;
+    }
+
+    #[no_alloc]
+    pub static fn collects() -> bool {
+        return false;
+    }
+
+    #[no_alloc]
+    pub static fn traces() -> bool {
+        return false;
+    }
+}
+
+#[allocator(Batch, size = 2, arena_size = 1048576)]
+fn main() {
+    let words = ["one", "two", "three"];
+    let _ = println(words[Batch::size - 1]);
+}
+```
+
+Save this program as `main.coil` and run
+`coil --allow-memory --memory batch main.coil`. It prints `two`.
+The compiler replaces the initializer for `Batch::size` with the integer
+literal `2`. Remove the entry-point attribute and run the same command
+to see the default value select `one`. Use `--allow-memory=policy` to
+limit raw memory access to a separate `policy` module and its children.
+Only grant this access to code you trust.
+
+The five static methods must return compile-time booleans and carry
+`#[no_alloc]`. This example uses Arena's ownership rules. The compiler
+currently accepts the four supported combinations in the table above.
+Defining a policy does not give a class control of individual object
+addresses or permission to call arbitrary foreign functions inside a hook.
+
+### Configuring an allocator
+
+A named argument first looks for a static field on the selected class.
+The literal must match its declared type (`int`, `float`, `bool` or
+`string`). A field such as `size` has the meaning the class gives it.
+Runtime expressions and unknown names are rejected.
+
+The following settings apply when there is no matching class field.
+
+| Setting | Applies to | Meaning |
+| --- | --- | --- |
+| `capacity` | All | Per-heap byte limit checked at safepoints. A stricter host limit still applies. |
+| `arena_size` | Arena | Alias for `capacity`. It does not preallocate a block. |
+| `gc_threshold` | Counting and MarkSweep | Initial collection threshold in bytes |
+| `growth_factor` | Counting and MarkSweep | Integer multiplier of at least two for the next threshold |
+| `max_depth` | Counting | Limit for trial deletion of cycles. Objects beyond the limit stay live. |
+
+Use positive integers. For example, `#[allocator(Counting, max_depth = 64)]`
+limits the cycle collector's search. It does not limit tracing or call depth.
+
+At a debugger stop, `info memory` shows the class, its registered name,
+the effective policy, live objects, bytes and collection counts.
 
 ## Values and objects
 
