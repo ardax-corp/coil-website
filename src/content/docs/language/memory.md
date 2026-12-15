@@ -21,6 +21,11 @@ None of these layers changes what a program computes. They change when
 memory comes back. Nothing ever moves an object, and nothing stops the
 program to scan its memory.
 
+This is the default *memory strategy*, `Counting`. A program can choose
+another at compile time, an arena or a tracing collector, and a block can
+put its objects in an arena of its own: see
+[Memory strategies](/docs/language/memory-strategies).
+
 What a program computes depends on one rule that sits above all three:
 class instances, vectors and maps are values, shared until written and
 copied on write. That rule is what lets the compiler know when an object
