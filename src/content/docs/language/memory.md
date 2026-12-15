@@ -126,6 +126,52 @@ limits the cycle collector's search. It does not limit tracing or call depth.
 At a debugger stop, `info memory` shows the class, its registered name,
 the effective policy, live objects, bytes and collection counts.
 
+### Using Spool
+
+In a project using a compatible version of Spool, put the selection in
+the root `coil.toml`. This example registers the project's choice and
+grants access only to the `policy` module and its children.
+
+```toml
+[memory]
+strategy = "policy::Batch"
+allow = ["policy"]
+```
+
+The program must load that module. You can also use a registered CLI
+name such as `batch` or a built-in name such as `gc`. Omit `allow` when
+using a built-in strategy without raw memory operations.
+
+### Calling a host allocator
+
+An embedding can supply byte storage through `coil_set_buffer_allocator`
+before the first runtime starts. Register allocation, resize and free
+together. The callbacks must work on every thread and must never re-enter
+Coil. Use the generated C header for the function signatures.
+
+With a memory grant, a strategy can use these operations in
+`#[no_alloc]` functions. They operate on raw bytes outside the Coil
+object heap.
+
+| Operation | Contract |
+| --- | --- |
+| `mem::host::available()` | Reports whether the embedding installed callbacks |
+| `mem::host::alloc(n)` | Requests a positive byte count with eight-byte alignment. Zero indicates failure. |
+| `mem::host::resize(p, old, n)` | Keeps the common prefix. If it returns zero, the original block remains live. |
+| `mem::host::free(p, n)` | Releases a live block once, with its exact current byte count |
+
+With no callbacks installed, direct calls use the system allocator.
+Managed array, map and string buffers use the installed callbacks when
+available. The host supplies object heap pages separately through
+`coil_set_chunk_allocator`. The runtime still handles stack protection,
+root scanning and collection.
+
+For a complete example, run
+`coil --allow-memory --memory scratch examples/host_allocator.coil`
+in the Coil repository with the standard library available. It prints
+`42`. The example grows a scratch block, checks for failure and frees
+the live address. Its ordinary objects follow Arena's ownership rules.
+
 ## Values and objects
 
 Most values never touch the heap. An `int`, `float`, `bool` or `byte`, a
