@@ -13,7 +13,7 @@ cargo run -- --root ../coil-stdlib/src examples/<file>.coil
 
 The examples import the userland stdlib (`io::sync`, `string`, …), so every run needs `--root` pointing at a [coil-stdlib](https://github.com/ardax-corp/coil-stdlib) checkout (here a sibling `../coil-stdlib`). The **Run** rows below omit it for brevity. The default run compiles in memory, so there is no `out.ccoil` to delete after editing source.
 
-> **Note:** The CLI uses multi-file discovery (`Pipeline::compile_src_from_file`) over its `--root` search roots, so `use` / `mod` examples such as `modules.coil` work from `cargo run` with `--root examples/src`. `coil` reads no `coil.toml` or `coil.lock`; the workspace `coil.toml` is for spool, which turns it into flags. FFI examples need **libffi** and sometimes a built shared library (`libsum.so` / `libsum.dylib` / `sum.dll`).
+> **Note:** The CLI uses multi-file discovery (`Pipeline::compile_src_from_file`) over its `--root` search roots, so `use` / `mod` examples such as `modules.coil` work from `cargo run` with `--root examples/src`. `coil` reads no `coil.toml` or `coil.lock`; the workspace `coil.toml` is for spool, which turns it into flags. FFI examples sometimes need a built shared library (`libsum.so` / `libsum.dylib` / `sum.dll`).
 
 ---
 
@@ -1465,7 +1465,7 @@ fn sadge() {
 
 ## FFI (foreign function interface)
 
-Calling C from coil. Requires **libffi**.
+Calling C from coil. Coil makes the calls itself, without libffi.
 
 ### `examples/ffi_extern.coil`
 
@@ -1582,7 +1582,7 @@ int sum(int a, int b) { return a + b; }
 
 ### `examples/ffi_callback.coil` / `examples/ffi_array.coil`
 
-**Demonstrates:** Callback trampolines and pointer/array FFI shapes (see source). Require the platform `libsum` shared library / libffi.
+**Demonstrates:** Callback trampolines and pointer/array FFI shapes (see source). Require the platform `libsum` shared library.
 
 ---
 

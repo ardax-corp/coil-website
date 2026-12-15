@@ -94,8 +94,8 @@ That builds spool, downloads the prebuilt coil from the edge release, and
 installs `coil` to `~/.coil/bin` and `spool` to `~/.local/bin`. Then set `PATH` and run `spool doctor` as in step 3.
 
 Without `--channel edge`, or on a platform without a prebuilt coil, the
-script builds coil from source, which needs a Rust toolchain, libffi and
-PCRE2 headers.
+script builds coil from source, which needs a Rust toolchain and PCRE2
+headers.
 
 ## Your first program
 

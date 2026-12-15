@@ -167,9 +167,9 @@ cd spool
 That builds spool, downloads coil from the coil-lang `edge`
 release when there is an archive for your machine, and installs `spool`
 to `~/.local/bin` and coil to `~/.coil/bin`. Where there is no coil archive (or with `--from-source`),
-it builds coil from source, which needs a Rust toolchain plus libffi and
-PCRE2 development files (`libffi-dev libpcre2-dev` on Debian and Ubuntu,
-`brew install libffi pcre2 pkg-config` on macOS). `./bootstrap.sh` without
+it builds coil from source, which needs a Rust toolchain plus the
+PCRE2 development files (`libpcre2-dev` on Debian and Ubuntu,
+`brew install pcre2 pkg-config` on macOS). `./bootstrap.sh` without
 `--install` only builds `target/spool`.
 
 ## PATH
