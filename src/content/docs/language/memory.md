@@ -164,7 +164,7 @@ With no callbacks installed, direct calls use the system allocator.
 Managed array, map and string buffers use the installed callbacks when
 available. The host supplies object heap pages separately through
 `coil_set_chunk_allocator`. The runtime still handles stack protection,
-root scanning and collection.
+root enumeration and finalization.
 
 For a complete example, run
 `coil --allow-memory --memory scratch examples/host_allocator.coil`
@@ -528,13 +528,31 @@ drops run.
 
 ### Cycles
 
-A write to a shared value copies it, so values cannot point at
-themselves. Only objects with an identity can close a cycle: a
-`shared class` or a class with a `fn drop()` whose fields can lead back to
-its own type, or one that holds a function or a generator. For those
-types, and only those, the runtime runs a cycle collector as the heap
-grows: it finds groups whose owners are all inside the group and frees
-them, running their `drop`s. [`gc::collect`](/docs/reference/gc/collect)
+Under Counting, two objects can keep each other alive after the last
+outside owner lets go. For example, suppose `a` holds `b` and `b` holds
+`a`. Both counts stay at one. If a local variable also holds `a`, its
+count is two and the pair must survive.
+
+The compiler identifies classes that can close a cycle. These include
+`shared class` and classes with a `drop` method whose fields lead back to
+the class, including through functions or generators. The runtime starts
+from instances of these classes and records which objects own which
+others. It also supplies roots such as statics and handles.
+
+The Counting strategy runs **trial deletion** in Coil. It subtracts each
+internal reference from a temporary copy of the counts. In the example,
+the pair is collectible if both trial counts reach zero and no root
+reaches either object. With the extra local variable, `a` still has a
+count of one, so the strategy keeps both `a` and `b`. The real counts
+stay intact during this check.
+
+The runtime runs any pending `drop` methods and closes suspended generators
+before reclaiming the group. It checks reachability again after user code
+runs, since a `drop` can store a reference somewhere live. Counting uses
+the references owned by frames and explicit roots. MarkSweep also scans
+stack and register words for possible pointers.
+
+Collection normally runs as the heap grows. [`gc::collect`](/docs/reference/gc/collect)
 runs it on demand, and
 [`gc::set_auto_collect(false)`](/docs/reference/gc/set_auto_collect) stops
 its automatic runs on the calling thread's heap, for code that must not
