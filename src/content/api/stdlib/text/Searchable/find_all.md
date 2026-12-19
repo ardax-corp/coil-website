@@ -10,7 +10,7 @@ parent: "Searchable"
 signature: "fn find_all<P: Pattern>(T hay, P pat) -> Vec<Span>"
 import: "use text::{Searchable};"
 origin: "stdlib"
-source: "https://github.com/ardax-corp/coil-stdlib/blob/cff44bb0c41ef887bbc5b4d15974e0e9642a5042/src/text.coil#L752"
+source: "https://github.com/ardax-corp/coil-stdlib/blob/859519b750b0a81ce538e3a88aac4e2e55cda7bd/src/text.coil#L752"
 order: 4
 ---
 

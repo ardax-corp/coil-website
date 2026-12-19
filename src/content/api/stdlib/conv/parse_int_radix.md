@@ -9,7 +9,7 @@ name: "parse_int_radix"
 signature: "fn parse_int_radix(string s, int radix) -> Result<int, string>"
 import: "use conv::{parse_int_radix};"
 origin: "stdlib"
-source: "https://github.com/ardax-corp/coil-stdlib/blob/cff44bb0c41ef887bbc5b4d15974e0e9642a5042/src/conv.coil#L123"
+source: "https://github.com/ardax-corp/coil-stdlib/blob/859519b750b0a81ce538e3a88aac4e2e55cda7bd/src/conv.coil#L139"
 order: 4
 ---
 

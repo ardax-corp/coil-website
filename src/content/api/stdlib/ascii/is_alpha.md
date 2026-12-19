@@ -9,7 +9,7 @@ name: "is_alpha"
 signature: "fn is_alpha(byte c) -> bool"
 import: "use ascii::{is_alpha};"
 origin: "stdlib"
-source: "https://github.com/ardax-corp/coil-stdlib/blob/cff44bb0c41ef887bbc5b4d15974e0e9642a5042/src/ascii.coil#L25"
+source: "https://github.com/ardax-corp/coil-stdlib/blob/859519b750b0a81ce538e3a88aac4e2e55cda7bd/src/ascii.coil#L25"
 order: 3
 ---
 

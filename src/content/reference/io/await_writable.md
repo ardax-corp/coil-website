@@ -8,8 +8,8 @@ name: "await_writable"
 signature: "fn await_writable(Stream s) -> Result<unit, IoError>"
 import: "use io::{await_writable};"
 origin: "builtin"
-source: "https://github.com/ardax-corp/coil-lang/blob/345d88e9c92d94501ac1982a9c61df704e950103/compiler/src/builtin_docs/io.coil#L595"
-order: 18
+source: "https://github.com/ardax-corp/coil-lang/blob/b5f774227e27c89aa3d624fe003830300368b143/compiler/src/builtin_docs/io.coil#L657"
+order: 20
 ---
 
 Older name of [`wait_writable`](/docs/reference/io/wait_writable); behaves exactly the same.

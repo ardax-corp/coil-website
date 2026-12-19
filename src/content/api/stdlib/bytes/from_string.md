@@ -9,7 +9,7 @@ name: "from_string"
 signature: "fn from_string(string s) -> Vec<byte>"
 import: "use bytes::{from_string};"
 origin: "stdlib"
-source: "https://github.com/ardax-corp/coil-stdlib/blob/cff44bb0c41ef887bbc5b4d15974e0e9642a5042/src/bytes.coil#L447"
+source: "https://github.com/ardax-corp/coil-stdlib/blob/859519b750b0a81ce538e3a88aac4e2e55cda7bd/src/bytes.coil#L447"
 order: 19
 ---
 

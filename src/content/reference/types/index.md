@@ -7,7 +7,7 @@ kind: "module"
 name: "types"
 origin: "builtin"
 auto: true
-order: 30
+order: 39
 ---
 
 The primitive types are always in scope. Arithmetic on [`int`](/docs/reference/types/int) is checked:

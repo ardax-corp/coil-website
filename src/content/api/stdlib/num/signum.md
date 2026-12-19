@@ -10,7 +10,7 @@ signature: "fn signum(int x) -> int"
 signatures: ["fn signum(int x) -> int","fn signum(float x) -> float","fn signum(float32 x) -> float32"]
 import: "use num::{signum};"
 origin: "stdlib"
-source: "https://github.com/ardax-corp/coil-stdlib/blob/cff44bb0c41ef887bbc5b4d15974e0e9642a5042/src/num.coil#L121"
+source: "https://github.com/ardax-corp/coil-stdlib/blob/859519b750b0a81ce538e3a88aac4e2e55cda7bd/src/num.coil#L121"
 order: 8
 ---
 

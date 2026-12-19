@@ -13,7 +13,7 @@ order: 2
 The linear-algebra helpers work on fixed-size arrays (`[float; 3]`,
 `[[float; 2]; 2]`) and check shapes at compile time.
 
-Scalar float functions (`sqrt`, `sin`, `ln`, …) are not here: they are the
+Scalar float functions ([`sqrt`](/docs/reference/prelude/num/sqrt), `sin`, `ln`, …) are not here: they are the
 standard library's [`math`](/packages/stdlib/reference/math) module, imported with
 `use math::{sqrt};`. Powers and remainders are the `**` and `%` operators.
 For integer helpers (`abs`, `gcd`, `clamp`, …) and constants such as `PI`, see

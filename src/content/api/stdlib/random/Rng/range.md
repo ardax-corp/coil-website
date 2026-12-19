@@ -10,7 +10,7 @@ parent: "Rng"
 signature: "pub fn range(int lo, int hi) -> int"
 import: "use random::{Rng};"
 origin: "stdlib"
-source: "https://github.com/ardax-corp/coil-stdlib/blob/cff44bb0c41ef887bbc5b4d15974e0e9642a5042/src/random.coil#L120"
+source: "https://github.com/ardax-corp/coil-stdlib/blob/859519b750b0a81ce538e3a88aac4e2e55cda7bd/src/random.coil#L120"
 order: 4
 ---
 

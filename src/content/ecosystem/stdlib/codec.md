@@ -1,7 +1,7 @@
 ---
 title: "JSON (coil-json)"
 description: "JSON parse/stringify is not in this package. It lives in coil-json (use json::{Json, JsonValue, JsonError};)."
-source: "https://github.com/ardax-corp/coil-stdlib/blob/cff44bb0c41ef887bbc5b4d15974e0e9642a5042/docs/codec.md"
+source: "https://github.com/ardax-corp/coil-stdlib/blob/859519b750b0a81ce538e3a88aac4e2e55cda7bd/docs/codec.md"
 ---
 # JSON (coil-json)
 

@@ -10,7 +10,7 @@ parent: "VecDeque"
 signature: "pub fn is_empty() -> bool"
 import: "use collections::deque::{VecDeque};"
 origin: "stdlib"
-source: "https://github.com/ardax-corp/coil-stdlib/blob/cff44bb0c41ef887bbc5b4d15974e0e9642a5042/src/collections/deque.coil#L62"
+source: "https://github.com/ardax-corp/coil-stdlib/blob/859519b750b0a81ce538e3a88aac4e2e55cda7bd/src/collections/deque.coil#L62"
 order: 3
 ---
 

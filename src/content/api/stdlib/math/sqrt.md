@@ -10,7 +10,7 @@ signature: "fn sqrt(float x) -> float"
 signatures: ["fn sqrt(float x) -> float","fn sqrt(float32 x) -> float32"]
 import: "use math::{sqrt};"
 origin: "stdlib"
-source: "https://github.com/ardax-corp/coil-stdlib/blob/cff44bb0c41ef887bbc5b4d15974e0e9642a5042/src/math.coil#L710"
+source: "https://github.com/ardax-corp/coil-stdlib/blob/859519b750b0a81ce538e3a88aac4e2e55cda7bd/src/math.coil#L713"
 order: 2
 ---
 
@@ -32,7 +32,7 @@ Negative `x` gives NaN; `-0.0` gives `-0.0`.
 
 ### `fn sqrt(float32 x) -> float32`
 
-`sqrt` of a `float32`, rounded to the nearest single.
+[`sqrt`](/docs/reference/prelude/num/sqrt) of a `float32`, rounded to the nearest single.
 
 #### Parameters
 
@@ -56,6 +56,7 @@ assert!(sqrt(-1.0) != sqrt(-1.0));
 
 ## See also
 
+- [`sqrt`](/docs/reference/prelude/num/sqrt)
 - [`floor`](/packages/stdlib/reference/math/floor): Returns the largest whole number not greater than `x`.
 - [`ceil`](/packages/stdlib/reference/math/ceil): Returns the smallest whole number not less than `x`.
 - [`cbrt`](/packages/stdlib/reference/math/cbrt): Returns the cube root of `x`, correctly rounded; negative `x` gives a negative root.
@@ -63,4 +64,3 @@ assert!(sqrt(-1.0) != sqrt(-1.0));
 - [`ln`](/packages/stdlib/reference/math/ln): Returns the natural logarithm of `x`.
 - [`log2`](/packages/stdlib/reference/math/log2): Returns the base-2 logarithm of `x`; exact powers of two give whole numbers.
 - [`log10`](/packages/stdlib/reference/math/log10): Returns the base-10 logarithm of `x`.
-- [`sin`](/packages/stdlib/reference/math/sin): Returns the sine of `x` radians.

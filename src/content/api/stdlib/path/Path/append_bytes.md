@@ -10,7 +10,7 @@ parent: "Path"
 signature: "pub fn append_bytes(Vec<byte> buf) -> Result<int, IoError>"
 import: "use path::{Path};"
 origin: "stdlib"
-source: "https://github.com/ardax-corp/coil-stdlib/blob/cff44bb0c41ef887bbc5b4d15974e0e9642a5042/src/path.coil#L499"
+source: "https://github.com/ardax-corp/coil-stdlib/blob/859519b750b0a81ce538e3a88aac4e2e55cda7bd/src/path.coil#L499"
 order: 24
 ---
 

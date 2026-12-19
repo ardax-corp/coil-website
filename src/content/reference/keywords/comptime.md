@@ -7,7 +7,7 @@ kind: "keyword"
 name: "comptime"
 origin: "builtin"
 auto: true
-source: "https://github.com/ardax-corp/coil-lang/blob/345d88e9c92d94501ac1982a9c61df704e950103/compiler/src/builtin_docs/keywords.md#L409"
+source: "https://github.com/ardax-corp/coil-lang/blob/b5f774227e27c89aa3d624fe003830300368b143/compiler/src/builtin_docs/keywords.md#L409"
 order: 17
 ---
 
@@ -65,13 +65,48 @@ fn main() {
 }
 ```
 
+`comptime if COND { … } else if COND { … } else { … }` compiles only the
+branch whose condition holds for the build target. The condition reads the
+[`target`](/docs/reference/target) module ([`target::os()`](/docs/reference/target/os), [`target::arch()`](/docs/reference/target/arch), [`target::family()`](/docs/reference/target/family),
+[`target::env()`](/docs/reference/target/env), [`target::pointer_width()`](/docs/reference/target/pointer_width), [`target::endian()`](/docs/reference/target/endian),
+`target::defined("name")`, `target::value("name")`) with literals, `==`,
+`!=`, `&&`, `||`, `!` and parentheses. At the top level the branches hold
+declarations; in a body, statements. The taken branch's items take the
+`comptime if`'s place, with no scope of their own; the other branches must
+parse, but nothing in them is resolved or checked, so they may use what only
+another target has. The facts are the compiler's host unless `coil package
+--target` names another triple; `--define name[=value]` sets the names.
+
+```coil
+use target;
+
+comptime if target::family() == "windows" {
+    fn separator() -> string {
+        return "\\";
+    }
+} else {
+    fn separator() -> string {
+        return "/";
+    }
+}
+
+fn main() {
+    comptime if target::defined("verbose") {
+        let level = 2;
+    } else {
+        let level = 0;
+    }
+    let s = separator();
+}
+```
+
 ## See also
 
+- [`target`](/docs/reference/target)
+- [`target::os`](/docs/reference/target/os)
+- [`target::arch`](/docs/reference/target/arch)
+- [`target::family`](/docs/reference/target/family)
+- [`target::env`](/docs/reference/target/env)
+- [`target::pointer_width`](/docs/reference/target/pointer_width)
+- [`target::endian`](/docs/reference/target/endian)
 - [`fn`](/docs/reference/keywords/fn): Declares a function, a method, or (written in an expression) an anonymous function.
-- [`let`](/docs/reference/keywords/let): Declares a mutable local variable.
-- [`mut`](/docs/reference/keywords/mut): Borrows a place instead of copying it: the new name reaches the same object.
-- [`const`](/docs/reference/keywords/const): Declares a binding that cannot be reassigned: a local, a module constant, or a class field that is set only by `new`.
-- [`static`](/docs/reference/keywords/static): Declares a module-level or class-level slot shared by the whole program, or a method without `self`.
-- [`readonly`](/docs/reference/keywords/readonly): A read-only view of a value: nothing reachable through it can be changed.
-- [`if`](/docs/reference/keywords/if): Runs a block when a `bool` condition is true.
-- [`else`](/docs/reference/keywords/else): Introduces the branch of an `if` that runs when its condition is false (or its pattern does not match).

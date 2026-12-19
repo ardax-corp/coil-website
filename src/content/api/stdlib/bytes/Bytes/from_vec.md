@@ -10,7 +10,7 @@ parent: "Bytes"
 signature: "pub static fn from_vec(Vec<byte> buf) -> Bytes"
 import: "use bytes::{Bytes};"
 origin: "stdlib"
-source: "https://github.com/ardax-corp/coil-stdlib/blob/cff44bb0c41ef887bbc5b4d15974e0e9642a5042/src/bytes.coil#L15"
+source: "https://github.com/ardax-corp/coil-stdlib/blob/859519b750b0a81ce538e3a88aac4e2e55cda7bd/src/bytes.coil#L15"
 order: 0
 ---
 

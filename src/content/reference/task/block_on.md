@@ -5,10 +5,10 @@ description: "Resumes the coroutine handle until it is done and returns its comp
 module: "task"
 kind: "fn"
 name: "block_on"
-signature: "fn block_on<Y>(coroutine<Y> handle) -> Y"
+signature: "fn block_on<Y, S, R>(coroutine<Y, S, R> handle) -> R"
 import: "use task::{block_on};"
 origin: "embedded"
-source: "https://github.com/ardax-corp/coil-lang/blob/345d88e9c92d94501ac1982a9c61df704e950103/compiler/src/prelude/task.coil#L448"
+source: "https://github.com/ardax-corp/coil-lang/blob/b5f774227e27c89aa3d624fe003830300368b143/compiler/src/prelude/task.coil#L448"
 order: 12
 ---
 
@@ -20,11 +20,11 @@ Deprecated: call the work directly, or run concurrent work as tasks with [`scope
 
 | Name | Type |
 |------|------|
-| `handle` | `coroutine<Y>` |
+| `handle` | `coroutine<Y, S, R>` |
 
 ## Returns
 
-`Y`
+`R`
 
 ## See also
 

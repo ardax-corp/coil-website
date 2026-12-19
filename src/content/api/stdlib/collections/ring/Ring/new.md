@@ -10,7 +10,7 @@ parent: "Ring"
 signature: "pub static fn new(int capacity) -> Ring<T>"
 import: "use collections::ring::{Ring};"
 origin: "stdlib"
-source: "https://github.com/ardax-corp/coil-stdlib/blob/cff44bb0c41ef887bbc5b4d15974e0e9642a5042/src/collections/ring.coil#L40"
+source: "https://github.com/ardax-corp/coil-stdlib/blob/859519b750b0a81ce538e3a88aac4e2e55cda7bd/src/collections/ring.coil#L40"
 order: 0
 ---
 

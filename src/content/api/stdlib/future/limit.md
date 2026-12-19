@@ -9,7 +9,7 @@ name: "limit"
 signature: "fn limit<T>(int n, Vec<unit -> T> bodies) -> Result<Vec<T>, TaskError>"
 import: "use future::{limit};"
 origin: "stdlib"
-source: "https://github.com/ardax-corp/coil-stdlib/blob/cff44bb0c41ef887bbc5b4d15974e0e9642a5042/src/future.coil#L303"
+source: "https://github.com/ardax-corp/coil-stdlib/blob/859519b750b0a81ce538e3a88aac4e2e55cda7bd/src/future.coil#L303"
 order: 3
 ---
 

@@ -1,32 +1,31 @@
 ---
 slug: "keywords/yield"
 title: "yield"
-description: "Suspends a generator and hands a value to the code that resumed it."
+description: "yield v suspends the generator. Its caller gets GeneratorStep::Yielded(v). When the caller resumes it, the expression evaluates to Some(x) for resume h with x and None for resume h or iteration. A statement yield v; discards that reply."
 module: "keywords"
 kind: "keyword"
 name: "yield"
 origin: "builtin"
 auto: true
-source: "https://github.com/ardax-corp/coil-lang/blob/345d88e9c92d94501ac1982a9c61df704e950103/compiler/src/builtin_docs/keywords.md#L874"
+source: "https://github.com/ardax-corp/coil-lang/blob/b5f774227e27c89aa3d624fe003830300368b143/compiler/src/builtin_docs/keywords.md#L921"
 order: 37
 ---
 
-Suspends a generator and hands a value to the code that resumed it.
-
-`yield v` produces `v` as the result of the `resume`. Used as an expression
-(`let msg = yield v;`) it also receives the value sent with
-`resume h with x`. `yield from other()` delegates to another coroutine.
+`yield v` suspends the generator. Its caller gets `GeneratorStep::Yielded(v)`. When the caller resumes it, the expression evaluates to `Some(x)` for `resume h with x` and `None` for `resume h` or iteration. A statement `yield v;` discards that reply.
 
 ```coil
-gen fn echo() {
-    let msg = yield "ready";
-    yield msg;
+gen fn prompt() -> coroutine<string, int, bool> {
+    let reply = yield "Continue?";
+    return match reply {
+        Some(n) => n > 0,
+        None => false,
+    };
 }
 
 fn main() {
-    let h = echo();
-    let first = resume h; // "ready"
-    let second = resume h with "hello"; // "hello"
+    let h = prompt();
+    let question = (resume h).expect_yield();
+    let accepted = (resume h with 1).expect_return();
 }
 ```
 

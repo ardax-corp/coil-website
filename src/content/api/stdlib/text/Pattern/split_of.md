@@ -10,7 +10,7 @@ parent: "Pattern"
 signature: "fn split_of(P pat, string hay) -> Vec<string>"
 import: "use text::{Pattern};"
 origin: "stdlib"
-source: "https://github.com/ardax-corp/coil-stdlib/blob/cff44bb0c41ef887bbc5b4d15974e0e9642a5042/src/text.coil#L598"
+source: "https://github.com/ardax-corp/coil-stdlib/blob/859519b750b0a81ce538e3a88aac4e2e55cda7bd/src/text.coil#L598"
 order: 3
 ---
 

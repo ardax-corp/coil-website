@@ -9,7 +9,7 @@ name: "rem_euclid"
 signature: "fn rem_euclid(int a, int b) -> int"
 import: "use num::{rem_euclid};"
 origin: "stdlib"
-source: "https://github.com/ardax-corp/coil-stdlib/blob/cff44bb0c41ef887bbc5b4d15974e0e9642a5042/src/num.coil#L240"
+source: "https://github.com/ardax-corp/coil-stdlib/blob/859519b750b0a81ce538e3a88aac4e2e55cda7bd/src/num.coil#L240"
 order: 16
 ---
 
