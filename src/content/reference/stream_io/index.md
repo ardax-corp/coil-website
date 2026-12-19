@@ -7,7 +7,7 @@ kind: "module"
 name: "stream_io"
 origin: "embedded"
 auto: false
-order: 28
+order: 36
 ---
 
 Written in Coil and shipped inside the compiler.

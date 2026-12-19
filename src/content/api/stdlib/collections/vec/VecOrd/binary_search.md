@@ -10,7 +10,7 @@ parent: "VecOrd"
 signature: "fn binary_search(V xs, Item needle) -> Option<int>"
 import: "use collections::vec::{VecOrd};"
 origin: "stdlib"
-source: "https://github.com/ardax-corp/coil-stdlib/blob/cff44bb0c41ef887bbc5b4d15974e0e9642a5042/src/collections/vec.coil#L405"
+source: "https://github.com/ardax-corp/coil-stdlib/blob/859519b750b0a81ce538e3a88aac4e2e55cda7bd/src/collections/vec.coil#L405"
 order: 2
 ---
 

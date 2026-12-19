@@ -8,7 +8,7 @@ name: "Atomic"
 signature: "readonly class Atomic"
 import: "use thread_locks::{Atomic};"
 origin: "embedded"
-source: "https://github.com/ardax-corp/coil-lang/blob/345d88e9c92d94501ac1982a9c61df704e950103/compiler/src/prelude/thread_locks.coil#L52"
+source: "https://github.com/ardax-corp/coil-lang/blob/b5f774227e27c89aa3d624fe003830300368b143/compiler/src/prelude/thread_locks.coil#L52"
 order: 1
 ---
 

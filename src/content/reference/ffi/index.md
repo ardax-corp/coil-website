@@ -7,7 +7,7 @@ kind: "module"
 name: "ffi"
 origin: "builtin"
 auto: false
-order: 19
+order: 26
 ---
 
 C functions are called through an `extern "lib" { … }` block; see the

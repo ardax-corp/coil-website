@@ -8,7 +8,7 @@ name: "try_read"
 signature: "fn try_read<A, B>(RwLock<A> lock, A -> B f) -> Result<B, LockError>"
 import: "use thread::{try_read};"
 origin: "builtin"
-source: "https://github.com/ardax-corp/coil-lang/blob/345d88e9c92d94501ac1982a9c61df704e950103/compiler/src/builtin_docs/thread.coil#L839"
+source: "https://github.com/ardax-corp/coil-lang/blob/b5f774227e27c89aa3d624fe003830300368b143/compiler/src/builtin_docs/thread.coil#L849"
 order: 28
 ---
 

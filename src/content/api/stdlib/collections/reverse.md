@@ -9,7 +9,7 @@ name: "reverse"
 signature: "fn reverse<T>(Vec<T> arr) -> Vec<T>"
 import: "use collections::{reverse};"
 origin: "stdlib"
-source: "https://github.com/ardax-corp/coil-stdlib/blob/cff44bb0c41ef887bbc5b4d15974e0e9642a5042/src/collections.coil#L252"
+source: "https://github.com/ardax-corp/coil-stdlib/blob/859519b750b0a81ce538e3a88aac4e2e55cda7bd/src/collections.coil#L252"
 order: 2
 ---
 

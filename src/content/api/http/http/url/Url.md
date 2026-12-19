@@ -32,7 +32,7 @@ Built by [`parse_url`](/packages/http/reference/http/url/parse_url). The query s
 | Name | Description |
 |------|-------------|
 | [`scheme_val`](/packages/http/reference/http/url/Url/scheme_val) | The scheme (same as the `scheme` field). |
-| [`host_val`](/packages/http/reference/http/url/Url/host_val) | The host (same as the `host` field). |
+| [`host_val`](/packages/http/reference/http/url/Url/host_val) | The host (same as the [`host`](/docs/reference/mem/host) field). |
 | [`port_val`](/packages/http/reference/http/url/Url/port_val) | The port (same as the `port` field). |
 | [`path_val`](/packages/http/reference/http/url/Url/path_val) | The path and query (same as the [`path`](/packages/stdlib/reference/path) field). |
 

@@ -9,7 +9,7 @@ name: "from_codepoints"
 signature: "fn from_codepoints(Vec<int> cps) -> string"
 import: "use text::{from_codepoints};"
 origin: "stdlib"
-source: "https://github.com/ardax-corp/coil-stdlib/blob/cff44bb0c41ef887bbc5b4d15974e0e9642a5042/src/text.coil#L223"
+source: "https://github.com/ardax-corp/coil-stdlib/blob/859519b750b0a81ce538e3a88aac4e2e55cda7bd/src/text.coil#L223"
 order: 6
 ---
 

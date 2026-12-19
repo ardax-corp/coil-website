@@ -7,7 +7,7 @@ kind: "keyword"
 name: "extern"
 origin: "builtin"
 auto: true
-source: "https://github.com/ardax-corp/coil-lang/blob/345d88e9c92d94501ac1982a9c61df704e950103/compiler/src/builtin_docs/keywords.md#L600"
+source: "https://github.com/ardax-corp/coil-lang/blob/b5f774227e27c89aa3d624fe003830300368b143/compiler/src/builtin_docs/keywords.md#L635"
 order: 25
 ---
 
@@ -18,7 +18,15 @@ function. The compiler loads the library and declares the functions for you,
 panicking with a clear message if that fails. A trailing bare `...` marks C
 varargs. The library stem is gated: the build needs
 `--allow-dload STEM`, and the run a `--dload-pin` or `--dload-trusted` for
-it; `extern "c"` (libc) is always denied. `extern struct Name { … };`
+it. `extern "c"` binds the C library the process already has (no file,
+no pin) and needs `--allow-libc` instead: C functions reach past every
+other grant. The same grant covers the system libraries the OS ships:
+macOS frameworks (`extern "CoreFoundation"`, `extern "CoreServices"`) and
+Windows system DLLs (`extern "kernel32"`), loaded from the system's own
+directory. A block for another system's library fails when the program
+starts, so gate it with `comptime if`. Process-exec symbols (`system`,
+`execve`, `syscall`, `fork`, `dlsym`, `WinExec`, `LSOpen…`, …) still need
+`--allow-ffi-exec`. `extern struct Name { … };`
 declares a C struct passed by value.
 
 ```coil

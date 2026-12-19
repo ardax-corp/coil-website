@@ -9,7 +9,7 @@ name: "parse_float32"
 signature: "fn parse_float32(string s) -> Result<float32, string>"
 import: "use conv::{parse_float32};"
 origin: "stdlib"
-source: "https://github.com/ardax-corp/coil-stdlib/blob/cff44bb0c41ef887bbc5b4d15974e0e9642a5042/src/conv.coil#L629"
+source: "https://github.com/ardax-corp/coil-stdlib/blob/859519b750b0a81ce538e3a88aac4e2e55cda7bd/src/conv.coil#L645"
 order: 7
 ---
 

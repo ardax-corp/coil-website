@@ -9,7 +9,7 @@ name: "first_ok"
 signature: "fn first_ok<T, E>(Vec<unit -> Result<T, E>> bodies) -> Result<T, Vec<E>>"
 import: "use future::{first_ok};"
 origin: "stdlib"
-source: "https://github.com/ardax-corp/coil-stdlib/blob/cff44bb0c41ef887bbc5b4d15974e0e9642a5042/src/future.coil#L474"
+source: "https://github.com/ardax-corp/coil-stdlib/blob/859519b750b0a81ce538e3a88aac4e2e55cda7bd/src/future.coil#L474"
 order: 6
 ---
 

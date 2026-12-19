@@ -8,7 +8,7 @@ name: "is_file"
 signature: "fn is_file(string path) -> Result<bool, IoError>"
 import: "use io::fs::{is_file};"
 origin: "builtin"
-source: "https://github.com/ardax-corp/coil-lang/blob/345d88e9c92d94501ac1982a9c61df704e950103/compiler/src/builtin_docs/io/fs.coil#L147"
+source: "https://github.com/ardax-corp/coil-lang/blob/b5f774227e27c89aa3d624fe003830300368b143/compiler/src/builtin_docs/io/fs.coil#L147"
 order: 5
 ---
 

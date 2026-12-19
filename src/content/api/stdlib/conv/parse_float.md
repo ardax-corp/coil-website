@@ -9,7 +9,7 @@ name: "parse_float"
 signature: "fn parse_float(string s) -> Result<float, string>"
 import: "use conv::{parse_float};"
 origin: "stdlib"
-source: "https://github.com/ardax-corp/coil-stdlib/blob/cff44bb0c41ef887bbc5b4d15974e0e9642a5042/src/conv.coil#L608"
+source: "https://github.com/ardax-corp/coil-stdlib/blob/859519b750b0a81ce538e3a88aac4e2e55cda7bd/src/conv.coil#L624"
 order: 6
 ---
 

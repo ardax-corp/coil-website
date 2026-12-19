@@ -7,7 +7,7 @@ kind: "module"
 name: "signal"
 origin: "embedded"
 auto: false
-order: 24
+order: 31
 ---
 
 `signal::on(Signal::Interrupt, handler)` runs `handler` each time the

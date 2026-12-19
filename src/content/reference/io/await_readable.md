@@ -8,8 +8,8 @@ name: "await_readable"
 signature: "fn await_readable(Stream s) -> Result<unit, IoError>"
 import: "use io::{await_readable};"
 origin: "builtin"
-source: "https://github.com/ardax-corp/coil-lang/blob/345d88e9c92d94501ac1982a9c61df704e950103/compiler/src/builtin_docs/io.coil#L580"
-order: 17
+source: "https://github.com/ardax-corp/coil-lang/blob/b5f774227e27c89aa3d624fe003830300368b143/compiler/src/builtin_docs/io.coil#L642"
+order: 19
 ---
 
 Older name of [`wait_readable`](/docs/reference/io/wait_readable); behaves exactly the same.

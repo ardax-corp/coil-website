@@ -8,7 +8,7 @@ name: "send"
 signature: "fn send<T>(Sender<T> tx, T value) -> Result<unit, ChannelError>"
 import: "use thread::{send};"
 origin: "builtin"
-source: "https://github.com/ardax-corp/coil-lang/blob/345d88e9c92d94501ac1982a9c61df704e950103/compiler/src/builtin_docs/thread.coil#L533"
+source: "https://github.com/ardax-corp/coil-lang/blob/b5f774227e27c89aa3d624fe003830300368b143/compiler/src/builtin_docs/thread.coil#L543"
 order: 15
 ---
 
@@ -16,7 +16,13 @@ Sends a copy of `value` on the channel.
 
 Never waits, since channels are unbounded. Returns
 `Err(ChannelError::Closed)` once the channel is closed. The value must be
-sendable (see [`spawn`](/docs/reference/thread/spawn)); the typechecker rejects one that is not.
+sendable (see [`spawn`](/docs/reference/thread/spawn)). You can also send a non-generic, fixed-arity
+top-level function by naming it directly in `send(tx, double)` or
+`try_send(tx, double)`. A worker that receives these jobs can take a
+`Receiver<fn(int) -> int>`. A fixed-arity closure can cross directly
+or through a local initialized with the closure and never reassigned.
+Its `use` captures must be sendable. A borrowed capture (`use (mut x)`)
+or a partial application cannot cross as a job.
 
 ## Parameters
 

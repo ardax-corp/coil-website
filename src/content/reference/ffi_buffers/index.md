@@ -7,7 +7,7 @@ kind: "module"
 name: "ffi_buffers"
 origin: "embedded"
 auto: false
-order: 27
+order: 35
 ---
 
 Written in Coil and shipped inside the compiler.

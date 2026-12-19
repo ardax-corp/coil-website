@@ -8,7 +8,7 @@ name: "Bytes"
 signature: "class Bytes"
 import: "use ffi::types::{Bytes};"
 origin: "builtin"
-source: "https://github.com/ardax-corp/coil-lang/blob/345d88e9c92d94501ac1982a9c61df704e950103/compiler/src/builtin_docs/ffi/types.coil#L145"
+source: "https://github.com/ardax-corp/coil-lang/blob/b5f774227e27c89aa3d624fe003830300368b143/compiler/src/builtin_docs/ffi/types.coil#L145"
 order: 15
 ---
 

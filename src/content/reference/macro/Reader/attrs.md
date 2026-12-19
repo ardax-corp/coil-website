@@ -9,7 +9,7 @@ parent: "Reader"
 signature: "pub fn attrs() -> Vec<Attr>"
 import: "use macro::{Reader};"
 origin: "embedded"
-source: "https://github.com/ardax-corp/coil-lang/blob/345d88e9c92d94501ac1982a9c61df704e950103/compiler/src/prelude/macro.coil#L750"
+source: "https://github.com/ardax-corp/coil-lang/blob/b5f774227e27c89aa3d624fe003830300368b143/compiler/src/prelude/macro.coil#L750"
 order: 11
 ---
 

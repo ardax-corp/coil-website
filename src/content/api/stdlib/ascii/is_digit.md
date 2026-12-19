@@ -9,7 +9,7 @@ name: "is_digit"
 signature: "fn is_digit(byte c) -> bool"
 import: "use ascii::{is_digit};"
 origin: "stdlib"
-source: "https://github.com/ardax-corp/coil-stdlib/blob/cff44bb0c41ef887bbc5b4d15974e0e9642a5042/src/ascii.coil#L9"
+source: "https://github.com/ardax-corp/coil-stdlib/blob/859519b750b0a81ce538e3a88aac4e2e55cda7bd/src/ascii.coil#L9"
 order: 1
 ---
 

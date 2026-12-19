@@ -7,7 +7,7 @@ kind: "module"
 name: "keywords"
 origin: "builtin"
 auto: true
-order: 31
+order: 40
 ---
 
 Keywords are recognized by position. Contextual keywords such as `self`,
@@ -58,9 +58,9 @@ Built into the compiler.
 | [`false`](/docs/reference/keywords/false) | The [`bool`](/docs/reference/types/bool) value false. |
 | [`gen`](/docs/reference/keywords/gen) | Declares a generator function (a coroutine): `gen fn name(…) { … }`. |
 | [`async`](/docs/reference/keywords/async) | Removed. |
-| [`yield`](/docs/reference/keywords/yield) | Suspends a generator and hands a value to the code that resumed it. |
-| [`resume`](/docs/reference/keywords/resume) | Runs a coroutine until its next `yield` or its end, and gives the yielded or returned value. |
-| [`with`](/docs/reference/keywords/with) | Sends a value into a coroutine as part of `resume`: `resume h with value`. |
+| [`yield`](/docs/reference/keywords/yield) | `yield v` suspends the generator. |
+| [`resume`](/docs/reference/keywords/resume) | Each resume of a `coroutine<Y, S, R>` produces a [`GeneratorStep<Y, R>`](/docs/reference/prelude/GeneratorStep). |
+| [`with`](/docs/reference/keywords/with) | Start a generator with `resume h`. |
 | [`where`](/docs/reference/keywords/where) | Adds trait constraints to a generic function: `where Trait<A, B>`. |
 | [`pure`](/docs/reference/keywords/pure) | Declares that a function has no effects: `pure fn name(…)`. |
 | [`uses`](/docs/reference/keywords/uses) | Declares the effects a function may have: `uses {read, write}`. |

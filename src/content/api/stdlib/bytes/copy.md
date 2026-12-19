@@ -9,7 +9,7 @@ name: "copy"
 signature: "fn copy(Vec<byte> src) -> Vec<byte>"
 import: "use bytes::{copy};"
 origin: "stdlib"
-source: "https://github.com/ardax-corp/coil-stdlib/blob/cff44bb0c41ef887bbc5b4d15974e0e9642a5042/src/bytes.coil#L309"
+source: "https://github.com/ardax-corp/coil-stdlib/blob/859519b750b0a81ce538e3a88aac4e2e55cda7bd/src/bytes.coil#L309"
 order: 13
 ---
 

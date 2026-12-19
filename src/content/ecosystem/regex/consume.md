@@ -1,7 +1,7 @@
 ---
 title: "Consuming coil-regex"
 description: "Package name is regex. Put this package's src/ on --root and use regex::{…} resolves here. extern \"libpcre2-8.so.0\" in src/regex.coil loads the system libpcre2-8 (dload stem…"
-source: "https://github.com/ardax-corp/coil-regex/blob/7784fa152b27854d4e2655649f0efa571f245dd8/docs/consume.md"
+source: "https://github.com/ardax-corp/coil-regex/blob/b3c33381a428766a53ac390aea59a3c6f62de5d3/docs/consume.md"
 ---
 # Consuming coil-regex
 

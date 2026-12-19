@@ -9,7 +9,7 @@ parent: "Result"
 signature: "pub fn is_ok() -> bool"
 origin: "builtin"
 auto: true
-source: "https://github.com/ardax-corp/coil-lang/blob/345d88e9c92d94501ac1982a9c61df704e950103/compiler/src/prelude/core.coil#L128"
+source: "https://github.com/ardax-corp/coil-lang/blob/b5f774227e27c89aa3d624fe003830300368b143/compiler/src/prelude/core.coil#L153"
 order: 0
 ---
 

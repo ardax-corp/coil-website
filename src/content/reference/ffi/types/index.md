@@ -7,7 +7,7 @@ kind: "module"
 name: "ffi::types"
 origin: "builtin"
 auto: false
-order: 20
+order: 27
 ---
 
 Each tag stands for one C type. In an `extern` block, [`Bytes`](/docs/reference/ffi/types/Bytes) and

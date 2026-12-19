@@ -9,7 +9,7 @@ name: "serve"
 signature: "fn serve(Stream listener, int max, Stream -> unit handler) -> Result<int, IoError>"
 import: "use net::{serve};"
 origin: "stdlib"
-source: "https://github.com/ardax-corp/coil-stdlib/blob/cff44bb0c41ef887bbc5b4d15974e0e9642a5042/src/net.coil#L22"
+source: "https://github.com/ardax-corp/coil-stdlib/blob/859519b750b0a81ce538e3a88aac4e2e55cda7bd/src/net.coil#L22"
 order: 0
 ---
 

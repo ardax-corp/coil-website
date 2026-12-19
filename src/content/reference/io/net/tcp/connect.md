@@ -8,7 +8,7 @@ name: "connect"
 signature: "fn connect(string host, int port) -> Result<Stream, IoError>"
 import: "use io::net::tcp::{connect};"
 origin: "builtin"
-source: "https://github.com/ardax-corp/coil-lang/blob/345d88e9c92d94501ac1982a9c61df704e950103/compiler/src/builtin_docs/io/net/tcp.coil#L76"
+source: "https://github.com/ardax-corp/coil-lang/blob/b5f774227e27c89aa3d624fe003830300368b143/compiler/src/builtin_docs/io/net/tcp.coil#L76"
 order: 1
 ---
 

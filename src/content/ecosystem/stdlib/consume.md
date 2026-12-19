@@ -1,7 +1,7 @@
 ---
 title: "Consume coil-stdlib"
 description: "Every spool project declares the stdlib as a dependency; there is no global copy. spool new and spool init write it for you. spool passes the locked checkout's src/ as a module…"
-source: "https://github.com/ardax-corp/coil-stdlib/blob/cff44bb0c41ef887bbc5b4d15974e0e9642a5042/docs/consume.md"
+source: "https://github.com/ardax-corp/coil-stdlib/blob/859519b750b0a81ce538e3a88aac4e2e55cda7bd/docs/consume.md"
 ---
 # Consume coil-stdlib
 
