@@ -8,25 +8,37 @@ import { categories, demo, packages } from "../../lib/packages";
   <section class="page-hero">
     <div class="wrap">
       <span class="eyebrow">Packages</span>
-      <h1>Small core, userland packages.</h1>
-      <p>
-        The compiler keeps its built-ins to virtual modules for IO, threads, env, FFI and math. Everything else is an
-        ordinary Coil package with an optional native library, added to your project through <code>coil.toml</code>.
-      </p>
+      <h1>Find a Coil package</h1>
+      <p>Browse libraries by task, check native dependencies and find the import you need.</p>
+      <div class="filters" hidden>
+        <label class="query">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path>
+          </svg>
+          <input type="search" aria-label="Filter packages" placeholder="Search packages…" />
+        </label>
+        <select aria-label="Package type">
+          <option value="">All packages</option>
+          <option value="pure">Pure Coil</option>
+          <option value="native">Needs a native library</option>
+        </select>
+        <button type="button" hidden>Clear filters</button>
+        <span role="status"></span>
+      </div>
     </div>
   </section>
 
   <section class="wrap">
     <div class="foundation">
-      <a class="card found" href={STDLIB}>
+      <a class="card found" data-package="core" href={STDLIB}>
         <span class="eyebrow">Foundation</span>
         <h2>coil-stdlib <span class="arrow">→</span></h2>
-        <p>The userland standard library: collections, text and bytes helpers, path, encoding, and the blocking IO adapters such as <code>io::sync::write_all</code>.</p>
+        <p>Collections, text, bytes, paths, encoding and blocking IO adapters for everyday programs.</p>
       </a>
-      <a class="card found found-spool" href={SPOOL}>
+      <a class="card found found-spool" data-package="tool" href={SPOOL}>
         <span class="eyebrow">Tooling</span>
         <h2>spool <span class="arrow">→</span></h2>
-        <p>A git-based dependency manager for Coil libraries. It reads <code>[package]</code> and <code>[dependencies]</code> from <code>coil.toml</code>, then fetches and links them.</p>
+        <p>Create projects and fetch the dependencies listed in <code>coil.toml</code> from Git.</p>
       </a>
     </div>
 
@@ -39,7 +51,7 @@ import { categories, demo, packages } from "../../lib/packages";
           </header>
           <ul class="pkg-list">
             {cat.packages.map((p) => (
-              <li class="card pkg">
+              <li class="card pkg" data-package={p.native ? "native" : "pure"} data-category={cat.title} data-repo={`coil-${p.name}`}>
                 <div class="pkg-top">
                   <code class="pkg-name">{p.name}</code>
                   <span class:list={["badge", { native: p.native }]}>{p.native ? "native library" : "pure Coil"}</span>
@@ -59,7 +71,7 @@ import { categories, demo, packages } from "../../lib/packages";
       ))
     }
 
-    <a class="card demo" href={`/packages/${demo.name}`}>
+    <a class="card demo" data-package="pure" href={`/packages/${demo.name}`}>
       <div>
         <span class="eyebrow">Example package</span>
         <h2><code>{demo.name}</code> <span class="arrow">→</span></h2>
@@ -75,12 +87,110 @@ import { categories, demo, packages } from "../../lib/packages";
   </section>
 </Base>
 
+<script>
+  const filters = document.querySelector<HTMLElement>(".filters")!;
+  const query = filters.querySelector("input")!;
+  const type = filters.querySelector("select")!;
+  const clear = filters.querySelector("button")!;
+  const status = filters.querySelector<HTMLElement>('[role="status"]')!;
+  const cards = [...document.querySelectorAll<HTMLElement>("[data-package]")].map((card) => ({
+    card,
+    text: [card.dataset.category, card.dataset.repo, card.textContent].join(" ").toLowerCase(),
+  }));
+
+  function filter() {
+    const terms = query.value.toLowerCase().trim().split(/\s+/);
+    let count = 0;
+    for (const { card, text } of cards) {
+      card.hidden = Boolean(type.value && card.dataset.package !== type.value) || !terms.every((term) => text.includes(term));
+      if (!card.hidden) count++;
+    }
+    document.querySelectorAll<HTMLElement>(".foundation, .category").forEach((group) => {
+      group.hidden = !group.querySelector("[data-package]:not([hidden])");
+    });
+    clear.hidden = !query.value && !type.value;
+    status.textContent = count ? `${count} ${count === 1 ? "result" : "results"}` : "No matches. Try another name or clear the filters.";
+  }
+
+  query.addEventListener("input", filter);
+  type.addEventListener("change", filter);
+  clear.addEventListener("click", () => {
+    query.value = type.value = "";
+    filter();
+    query.focus();
+  });
+  filters.hidden = false;
+  filter();
+</script>
+
 <style>
+  [hidden] {
+    display: none !important;
+  }
+
+  .filters,
+  .query {
+    align-items: center;
+    display: flex;
+    gap: 0.75rem;
+  }
+
+  .filters {
+    flex-wrap: wrap;
+    margin-top: 1.5rem;
+  }
+
+  .query,
+  .filters select {
+    background: var(--bg-elev);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius);
+    color: var(--fg);
+    font: inherit;
+    min-height: 3rem;
+    padding: 0 0.9rem;
+  }
+
+  .query {
+    flex: 1 1 18rem;
+    max-width: 28rem;
+    color: var(--muted);
+  }
+
+  .query:focus-within {
+    outline: 2px solid var(--accent);
+  }
+
+  .query input {
+    color: var(--fg);
+    font: inherit;
+    flex: 1;
+    min-width: 0;
+    border: 0;
+    outline: none;
+    background: transparent;
+  }
+
+  .filters button {
+    background: none;
+    border: 0;
+    cursor: pointer;
+    font: inherit;
+    color: var(--accent);
+    padding: 0.5rem 0;
+    text-decoration: underline;
+  }
+
+  .filters span {
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+
   .page-hero {
     background: var(--glow);
     border-bottom: 1px solid var(--border);
-    margin-bottom: 3rem;
-    padding: 4.5rem 0 3.5rem;
+    margin-bottom: 2rem;
+    padding: 3rem 0 2.5rem;
   }
 
   .page-hero h1 {
@@ -134,7 +244,7 @@ import { categories, demo, packages } from "../../lib/packages";
   }
 
   .category {
-    margin-top: 3.5rem;
+    margin-top: 2.25rem;
   }
 
   .cat-head {
@@ -173,6 +283,7 @@ import { categories, demo, packages } from "../../lib/packages";
   }
 
   .pkg-top {
+    flex-wrap: wrap;
     align-items: center;
     display: flex;
     gap: 0.75rem;
@@ -247,7 +358,7 @@ import { categories, demo, packages } from "../../lib/packages";
     display: grid;
     gap: 1rem 2.5rem;
     grid-template-columns: 1fr auto;
-    margin-top: 3.5rem;
+    margin-top: 2.25rem;
     padding: 1.6rem 1.75rem;
   }
 
@@ -291,7 +402,7 @@ import { categories, demo, packages } from "../../lib/packages";
       grid-template-columns: 1fr;
     }
     .page-hero {
-      padding: 3rem 0 2.5rem;
+      padding: 2rem 0 1.5rem;
     }
   }
 </style>
