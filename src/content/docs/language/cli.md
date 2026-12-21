@@ -38,7 +38,7 @@ subcommand they go after it: `coil compile --root ../coil-stdlib/src app.coil`.
 
 | Flag | Meaning |
 |------|---------|
-| `--root DIR` | Add a directory that `use` paths resolve against (repeatable). The [stdlib](/docs/reference#ref-stdlib) is one: `--root ~/coil-stdlib/src`. See [Modules](/docs/language/modules). |
+| `--root DIR` | Add a directory that `use` paths resolve against (repeatable). The [stdlib](/packages/stdlib/reference) is one: `--root ~/coil-stdlib/src`. See [Modules](/docs/language/modules). |
 | `-A`, `--allow-read`, `--allow-write`, `--allow-net`, `--allow-env`, `--allow-exit` | Grant host access. A program gets none by default, and the compiler names the flag it is missing. See [Permissions](/docs/language/permissions). |
 | `--allow-dload STEM` with `--dload-pin STEM=SHA256` or `--dload-trusted STEM` | Allow loading a native library at run time. See [Calling C](/docs/manual/tutorial/16-ffi). |
 | `-O0` … `-O3`, `-Os`, `-Og` | Optimization level; `-O2` by default. |

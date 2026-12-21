@@ -306,7 +306,7 @@ with methods such as `join`, `dirname`, `basename` and `extension`.
 
 ## Watching for changes
 
-The stdlib's [`io::watch`](/packages/stdlib/reference/io/watch) tells you
+The stdlib's [`io::watch`](https://github.com/ardax-corp/coil-stdlib/blob/859519b750b0a81ce538e3a88aac4e2e55cda7bd/src/io/watch.coil) tells you
 when files change, with the operating system's own notifications, so
 nothing is polled. `add` a directory (with `true` to include everything
 below it), then wait with `next(timeout_ms)` for the next events, or
