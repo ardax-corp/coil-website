@@ -15,6 +15,7 @@ const packageNames = Object.keys(PLAYGROUND_PACKAGES).join(", ");
   wide
 >
   <div class="pg" data-examples={JSON.stringify(examples)}>
+    <h1 class="sr-only">Coil playground</h1>
     <div class="pg-bar">
       <select class="pg-examples" aria-label="Load an example">
         <option value="">Examples…</option>
@@ -23,7 +24,7 @@ const packageNames = Object.keys(PLAYGROUND_PACKAGES).join(", ");
       <div class="pg-tabs" role="tablist" aria-label="Files"></div>
       <button class="pg-btn pg-add" type="button" title="Add a file">+ File</button>
       <span class="pg-spacer"></span>
-      <button class="pg-btn pg-share" type="button">Share</button>
+      <button class="pg-btn pg-share" aria-live="polite" type="button">Share</button>
       <button class="pg-btn primary pg-run" type="button">
         <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4v16l14-8z"></path></svg>
         <span class="pg-run-label">Run</span>
@@ -35,7 +36,7 @@ const packageNames = Object.keys(PLAYGROUND_PACKAGES).join(", ");
       <div class="pg-side">
         <details class="pg-stdin">
           <summary>Standard input</summary>
-          <textarea spellcheck="false" placeholder="Text the program reads from stdin"></textarea>
+          <textarea aria-label="Standard input" spellcheck="false" placeholder="Text the program reads from stdin"></textarea>
         </details>
         <div class="pg-side-tabs" role="tablist" aria-label="Results">
           <button type="button" role="tab" class="pg-side-tab" data-pane="out" aria-selected="true">Output</button>
@@ -46,9 +47,9 @@ const packageNames = Object.keys(PLAYGROUND_PACKAGES).join(", ");
       </div>
     </div>
     <p class="pg-note">
-      Coil runs in your browser as WebAssembly: nothing is sent to a server. Files live in memory for one run. There is
-      no network, no FFI, and threads take turns on one core. The pure-Coil packages ({packageNames}) are available as
-      if spool had linked them: <code>use json::{"{"}Json{"}"};</code> just works, and a <code>coil.toml</code> file with
+      Coil runs locally in your browser with WebAssembly. Each run uses an in-memory file system.
+      Network access and FFI are unavailable. Threads share one core.
+      The playground includes these pure Coil packages ({packageNames}). For example, <code>use json::{"{"}Json{"}"};</code> just works, and a <code>coil.toml</code> file with
       a <code>[dependencies]</code> table limits the program to the ones it lists.
       <a class="pg-chapter" hidden>From the tutorial</a>
     </p>
@@ -60,7 +61,7 @@ const packageNames = Object.keys(PLAYGROUND_PACKAGES).join(", ");
     display: flex;
     flex-direction: column;
     gap: 0.6rem;
-    height: calc(100vh - var(--header-h));
+    height: calc(100dvh - var(--header-h));
     margin: 0 auto;
     max-width: 90rem;
     min-height: 32rem;
@@ -215,8 +216,18 @@ const packageNames = Object.keys(PLAYGROUND_PACKAGES).join(", ");
     color: var(--fg);
   }
 
-  .pg-out:empty::before {
-    color: var(--faint);
+  .pg-out[data-state=""]:not([hidden]):has(pre:empty) {
+    justify-content: center;
+  }
+
+  .pg-out[data-state=""]:not([hidden]):has(pre:empty)::before {
+    content: "Run your code to see output here.";
+    align-self: center;
+    color: var(--muted);
+    font-family: var(--font-ui);
+    font-size: 0.9rem;
+    padding: 1rem;
+    text-align: center;
   }
 
   .pg-note {
@@ -236,8 +247,24 @@ const packageNames = Object.keys(PLAYGROUND_PACKAGES).join(", ");
     .pg-panes {
       grid-template-columns: minmax(0, 1fr);
     }
+    .pg-tabs {
+      order: 1;
+      width: 100%;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+    }
+    .pg-tabs :global(.pg-tab) {
+      flex: none;
+    }
+    .pg-examples {
+      min-width: 0;
+      flex: 1;
+    }
+    .pg-spacer {
+      display: none;
+    }
     .pg-editor {
-      height: 60vh;
+      height: clamp(15rem, 45svh, 32rem);
     }
     .pg-out,
     .pg-insp {
