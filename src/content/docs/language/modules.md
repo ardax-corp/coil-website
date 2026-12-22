@@ -257,6 +257,12 @@ are an error: give one of them a prefix. A dependency's module that would
 have the name of one of your own modules is an error too, and the fix is the
 same.
 
+A library's macros keep the library's view: when a macro from a dependency
+expands to `io::sync::println(…)`, that is the module the library means,
+whatever prefix you gave the stdlib. What you pass a macro keeps yours. The
+editor (`spool lsp`) and `spool doc` follow your prefixes too: hover, go to
+definition, import fixes and doc links use `stdlib::…` where you do.
+
 ## Errors
 
 | Code | When |
