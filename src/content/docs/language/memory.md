@@ -50,7 +50,7 @@ Choose one policy for the program when compiling it. For example, run
 programs that load its module. The name must be unique. The entry point
 can select and configure the class with a separate attribute.
 
-```coil
+```coil ignore
 use mem::Strategy;
 use io::sync::println;
 
