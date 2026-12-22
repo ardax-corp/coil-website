@@ -81,6 +81,7 @@ export const groups: NavGroup[] = [
     track: "learn",
     blurb: "Runnable programs and larger projects to read after the tutorial.",
     items: [
+      { id: "manual/simd", label: "Using SIMD", hint: "Process numbers and bytes in blocks with the built-in simd module." },
       { id: "manual/examples", label: "Examples catalog", hint: "Every runnable demo in the repository, with expected output." },
       { href: SHOWCASE, label: "Showcase projects", hint: "Multi-file apps with co-located tests." },
       { href: STDLIB, label: "coil-stdlib", hint: "Userland standard library: collections, text, IO adapters." },
