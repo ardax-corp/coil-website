@@ -43,7 +43,7 @@ Spool's parser accepts a minimal TOML-like subset:
 - Key-value lines: `key = value`
 - String values: double-quoted (`"./src"`)
 - Array values: `["a", "b"]`
-- Inline tables: `{ git = "…" }` (used under `[dependencies]`; optional `version` / `rev` / `trusted`)
+- Inline tables: `{ git = "…" }` (used under `[dependencies]`; optional `version` / `rev` / `trusted` / `prefix`)
 - Array-of-tables: `[[ffi.native]]` (one or more native artifact rows for packaging)
 - Comments: `#` to end of line
 - Blank lines are ignored
@@ -289,6 +289,8 @@ Declares library dependencies for **`spool`**. Each key is the short package nam
 | Git | `git` (string URL) and one of `version` or `rev`. Optional `trusted` (bool, default `false`). | `version` is a semver range matched against the repository's tags, or `latest` for the tip of the default branch. `rev` pins a branch, tag or commit. `coil.lock` records the resolved commit (see [spool's manifest page](/packages/spool/manifest)). |
 | Path | `path` (string). Optional `trusted` (bool, default `false`). | Local checkout relative to the project root. |
 
+Either form may add **`prefix`** (one identifier): the project imports that dependency's modules under it, `use PREFIX::module`. Without it they are imported as the dependency names them. The prefix applies to this project only; each library keeps its own. See [Prefixes](/docs/language/modules#prefixes).
+
 Optional **`trusted`** is per dep row. Omitted / `false` is the default. `true` skips native `sha256` for that dependency's `dload` stem, and only when the stem is also on `[ffi] allow`. It is **not** git `content_hash`, not hooks, not engine, and never `extern "c"`. Spool passes it as `--dload-trusted STEM`, which the `dload` gate honors. Trusted without allow is `LibraryDenied`. `crypto` / `tls` / `regex` / `time` use the same skip.
 
 `git` and `path` must not be combined on the same entry. `version` or `rev` without `git` is a parse error. Unknown inline keys are parse errors. Duplicate dependency names are parse errors.
@@ -313,16 +315,9 @@ http = { git = "https://github.com/coil-lang/http.git", rev = "abc123…" }    #
 
 `latest` and branch `rev`s are locked to the commit they resolved to: `spool install` keeps it, `spool update` moves it to the current tip and rewrites `coil.lock`.
 
-**Compiler role:** none — `coil` does not read this table. **`spool`** (`install` / `add` / `update`) resolves deps, writes that lock, and maintains a project-local managed root (e.g. `.spool/deps/<name>`) that should appear in `[module].roots`. Spool turns `coil.lock` `[[package.native]] sha256` rows into `--dload-pin` flags (see [`[ffi]`](#ffi)). It does **not** auto-inject `[module].roots`.
+**Compiler role:** none — `coil` does not read this table. **`spool`** (`install` / `add` / `update`) resolves deps, writes that lock, and links each dependency under `.spool/deps/<name>`. It passes each one to `coil` as a package (`--package NAME=DIR`), with the project's dependencies and their prefixes (`--dep NAME[:PREFIX]`) and each dependency's own (`--dep FROM/NAME[:PREFIX]`); `spool flags` prints them. Spool turns `coil.lock` `[[package.native]] sha256` rows into `--dload-pin` flags (see [`[ffi]`](#ffi)). Nothing needs to go in `[module].roots` for dependencies.
 
-When a managed root is on disk:
-
-```toml
-[module]
-roots = ["./src", "./.spool/deps"]
-```
-
-Then `use greet::hello;` resolves under `./.spool/deps/greet/hello.coil` via the normal discovery algorithm (see [Modules](/docs/language/modules)). For coil-stdlib unprefixed imports, add `.spool/deps/stdlib` as a root ([consume](https://github.com/ardax-corp/coil-stdlib/blob/main/docs/consume.md)).
+Then `use greet::hello;` resolves to `hello.coil` in the `greet` package's `src/greet/` (see [Modules](/docs/language/modules#packages)).
 
 ---
 
@@ -354,6 +349,7 @@ roots = ["./src", "./vendor", "../coil-stdlib/src"]
 # http = { git = "https://github.com/coil-lang/http.git", version = "^0.2" }
 # http = { git = "https://github.com/coil-lang/http.git", rev = "abc123" }
 # local_http = { path = "../local-http" }
+# stdlib = { git = "https://github.com/ardax-corp/coil-stdlib.git", version = "latest", prefix = "stdlib" }
 # crypto = { git = "https://github.com/ardax-corp/coil-crypto.git", trusted = true }
 
 # [permissions]
