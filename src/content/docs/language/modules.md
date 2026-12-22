@@ -35,8 +35,8 @@ Paths are resolved against an ordered list of roots:
 1. `src/` under the current working directory, always first;
 2. each `--root DIR`, in the order given.
 
-[spool](/packages/spool) passes `--root` for the project's `[module] roots`,
-the stdlib, and each dependency's `src/`. When running `coil` yourself, pass
+[spool](/packages/spool) passes `--root` for the project's `[module] roots`
+and each dependency as a package (see [Packages](#packages)). When running `coil` yourself, pass
 the stdlib with `--root ~/coil-stdlib/src` (or wherever it is checked out).
 
 The compiler's built-in modules (`io`, `string`, `env`, `thread`, `gc`,
@@ -214,16 +214,60 @@ trait Eq<T> {
 ## Packages
 
 A package is a directory with modules in `src/`. spool fetches packages
-listed in `coil.toml`, links them under `.spool/deps`, and passes each one's
-`src/` as a root, so `use json::{Json}` resolves inside the `json` package
-exactly as a project module would. The compiler itself never reads
-`coil.toml` or `coil.lock`; see [coil.toml](/docs/language/project-config).
+listed in `coil.toml`, links them under `.spool/deps`, and passes each one to
+the compiler as a package (`--package NAME=DIR`), so `use json::{Json}`
+resolves inside the `json` package exactly as a project module would. The
+compiler itself never reads `coil.toml` or `coil.lock`; see
+[coil.toml](/docs/language/project-config).
+
+Each package resolves `use` on its own:
+
+- The project sees its own modules and the packages it lists under
+  `[dependencies]`. A package's own dependencies are not the project's: list
+  one to import from it.
+- A package sees its own modules, the packages it lists in its own
+  `coil.toml`, and the other packages of the build (a library that never
+  listed the stdlib still finds it).
+
+### Prefixes
+
+A dependency can be imported under a prefix of your choice, so its modules
+cannot collide with yours:
+
+```toml
+[dependencies]
+stdlib = { git = "https://github.com/ardax-corp/coil-stdlib.git", version = "latest", prefix = "stdlib" }
+json = { git = "https://github.com/ardax-corp/coil-json.git", version = "latest" }
+```
+
+```coil ignore
+use stdlib::io::sync::{println};
+use json::{Json};
+```
+
+Without a prefix, a dependency's modules are imported as they are named in
+it (`use io::sync::{println}`), as before. A prefix is one identifier, and it
+is yours alone: a library that imports the stdlib without a prefix (or with
+another) keeps doing so, and it is still one stdlib. A type from it is the
+same type in your code and in every library that uses it. A module-qualified
+path takes the prefix too: `stdlib::io::sync::println("hi")`.
+
+Two dependencies without a prefix that both provide a module under one path
+are an error: give one of them a prefix. A dependency's module that would
+have the name of one of your own modules is an error too, and the fix is the
+same.
+
+A library's macros keep the library's view: when a macro from a dependency
+expands to `io::sync::println(…)`, that is the module the library means,
+whatever prefix you gave the stdlib. What you pass a macro keeps yours. The
+editor (`spool lsp`) and `spool doc` follow your prefixes too: hover, go to
+definition, import fixes and doc links use `stdlib::…` where you do.
 
 ## Errors
 
 | Code | When |
 |------|------|
-| `E0900` | No root has a file for the path: ``Module not found: `use a::b::c` `` |
+| `E0900` | No root has a file for the path: ``Module not found: `use a::b::c` ``. Also: a module that two unprefixed dependencies provide, a prefixed dependency used without its prefix, a module of a dependency the project does not list, and a dependency's module with the name of another module |
 | `E0100`, `E0101` | The module was found but does not declare the name; reported where the name is used |
 | `E0124` | `use path::*` |
 | `E0133` | Two imports bind the same local name, or an import takes the name of an item the module declares |

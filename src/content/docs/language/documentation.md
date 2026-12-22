@@ -103,9 +103,11 @@ source_url = "https://github.com/me/geo/blob/{commit}/{path}#L{line}"
 
 Several `[[library]]` tables document several libraries in one run, with links between them (`deps = ["other"]`); each goes in its own subdirectory (`out`) and can link with absolute URLs (`base_url`) when a theme asks for them. `builtins = true` adds the compiler's modules.
 
+A library that imports a dependency under a [prefix](/docs/language/modules#prefixes) says so in a `prefixes` table (`prefixes = { stdlib = "stdlib" }`, prefix = library key): its docs then link `stdlib::io::sync` into that library, and reach it through the prefix only. On the command line, `--dep NAME:PREFIX` does the same for the project's library and `--dep FROM/NAME:PREFIX` for the `--root` library `FROM`; `coil doc show --dep stdlib:stdlib stdlib::io::sync::println` finds the item under its prefixed name.
+
 ## With spool
 
-`spool doc` runs `coil doc` for the project and documents the builtin modules, the standard library and every package beside it, so the project's docs link into them (`--no-builtins` and `--no-deps` leave them out). `spool doc show <name>` and `spool doc search <words>` read all of them in the terminal.
+`spool doc` runs `coil doc` for the project and documents the builtin modules, the standard library and every package beside it, so the project's docs link into them (`--no-builtins` and `--no-deps` leave them out). Each library's docs name its dependencies the way it imports them, prefixes included; the dependencies' own pages keep their unprefixed names. `spool doc show <name>` and `spool doc search <words>` read all of them in the terminal.
 
 A `[doc]` table in `coil.toml` sets the defaults; options on the command line win:
 

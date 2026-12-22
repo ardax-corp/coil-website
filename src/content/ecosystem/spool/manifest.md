@@ -57,6 +57,12 @@ Each entry is an inline table keyed by the name you `use` it under. Values must 
 
 Either form may add `trusted = true` (a bool): that dependency's `dload` stems skip the sha256 pin (spool passes `--dload-trusted STEM`). The stem still needs `[ffi] allow`.
 
+Either form may add `prefix = "NAME"` (one identifier): the project imports the dependency's modules under it, `use NAME::module`, so they cannot collide with its own. The prefix is the project's alone; a library that uses the same dependency keeps its own spelling, and both share one copy and its types. See [Prefixes](/docs/language/modules#prefixes).
+
+```toml
+stdlib = { git = "https://github.com/ardax-corp/coil-stdlib.git", version = "latest", prefix = "stdlib" }
+```
+
 spool rejects a dependency that:
 
 - combines `git` and `path` — `git and path cannot be combined`
@@ -66,6 +72,7 @@ spool rejects a dependency that:
 - sets `version` to something that is not a version requirement or `latest`, such as a branch name — `git dependency <name>: version = "dev" is not a version range; to track a branch, write rev = "dev"`
 - uses any other key — `unknown dependency key <key>`
 - sets `trusted` to a non-bool — `dependency <name> key trusted must be a bool`
+- sets `prefix` to anything but one identifier — `dependency <name>: prefix must be one identifier, such as "<name>"`
 - repeats a name — `duplicate dependency <name>`
 
 `spool add` edits this table for you and keeps the file's comments:
@@ -137,7 +144,7 @@ A branch name belongs in `rev`, not `version`: `version = "dev"` is not a versio
 
 ## `[module].roots`
 
-spool passes each `[module].roots` entry (default `./src`) to `coil` as `--root`. It links every dependency under `.spool/deps/<name>` (to the package's `src/`) plus `.spool/deps/<name>.coil` when that file exists, and passes `--root .spool/deps` once dependencies are linked, then the stdlib (see [The stdlib](#the-stdlib)), then each dependency's `src/`. `use toml::{Toml}` resolves through the file link and `use greet::hello` through the directory link. The `src/` roots resolve a package's own modules the way it does in its own repo: `use tls::client` (`src/tls/client.coil`), `use http::url`, and second top-level modules such as coil-sdl's `use simd`. They come after the stdlib, so a dependency never shadows a stdlib module.
+spool passes each `[module].roots` entry (default `./src`) to `coil` as `--root`. It links every dependency under `.spool/deps/<name>` (to the package's `src/`) plus `.spool/deps/<name>.coil` when that file exists, and passes each linked dependency to `coil` as a package, `--package <name>=<its src/>`. Each package resolves its modules the way it does in its own repo: `use toml::{Toml}`, `use tls::client` (`src/tls/client.coil`), and second top-level modules such as coil-sdl's `use simd`. spool also passes who imports whom: `--dep <name>[:<prefix>]` for each of the project's `[dependencies]`, and `--dep <from>/<name>[:<prefix>]` for each dependency a package lists in its own `coil.toml`. The project sees only the dependencies it lists; each package also sees the other packages of the build, so a library that never listed the stdlib still finds it. See [Packages](/docs/language/modules#packages). A project with no linked dependencies gets `--root` for its own roots only, as before.
 
 Do not add `.spool/deps/<name>` to `[module].roots` for this; an existing entry like that still works but is no longer needed. spool never edits `coil.toml`.
 
