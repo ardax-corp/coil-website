@@ -654,10 +654,10 @@ Field names in a record literal, constructor, pattern, or enum variant field lis
 
 Which pattern forms are accepted depends on the construct:
 
-- **`match`, `if let` and `while let`**: an identifier, an `int` literal (also negative, also nested: `E::B(3)`), `default`, `Enum::Case`, `Enum::Case(p, q)`, `Enum::Case { f, g: pat }`, and constructors nested in a payload. A top-level tuple pattern (`(a, b) =>`) or record pattern (`{ x, y } =>`), a tuple inside a case's payload (`E::F((a, b))`), a string or `bool` literal (use `if` / `else` on a `bool`), a range (`1..5`), an or-pattern (`1 | 3`) and a guard (`x if …`) are refused (a parse error, `E0001`, in `match`; `if let (a, b) = t` is `E0107`).
+- **`match`, `if let` and `while let`**: an identifier, an `int` literal (also negative, also nested: `E::B(3)`), the name of an `int` `const`, `default`, `Enum::Case`, `Enum::Case(p, q)`, `Enum::Case { f, g: pat }`, and constructors nested in a payload. A top-level tuple pattern (`(a, b) =>`) or record pattern (`{ x, y } =>`), a tuple inside a case's payload (`E::F((a, b))`), a string or `bool` literal (use `if` / `else` on a `bool`), a range (`1..5`), an or-pattern (`1 | 3`) and a guard (`x if …`) are refused (a parse error, `E0001`, in `match`; `if let (a, b) = t` is `E0107`).
 - **`let` and `for`**: an identifier, `_`, tuples (nested), and anonymous records (`{ x, y }`, `{ x: px, y }`). Destructuring a `class` with a record pattern is `E0119`; an enum case (`let E::B(x) = e`) or a literal (`let (1, b) = t`) is an error.
 
-Constructor patterns use `Enum::Variant`, same as expressions. A bare case name works too (`Some(v)`, `Ok(n)`, `Rect { w, h }`, `None`): it names the scrutinee's enum when that enum declares the case, otherwise the one enum in scope that declares it. A name two enums declare, with a scrutinee that picks neither, is ambiguous (`E0201`); a bare `Name(..)` that no enum declares is `E0211`. A bare name with no payload is a unit case only when it starts with an uppercase letter and an enum declares it; any other name (`x`, `other`, a record field shorthand) is a binding.
+Constructor patterns use `Enum::Variant`, same as expressions. A bare case name works too (`Some(v)`, `Ok(n)`, `Rect { w, h }`, `None`): it names the scrutinee's enum when that enum declares the case, otherwise the one enum in scope that declares it. A name two enums declare, with a scrutinee that picks neither, is ambiguous (`E0201`); a bare `Name(..)` that no enum declares is `E0211`. A bare name with no payload is a unit case only when it starts with an uppercase letter and an enum declares it; any other name (`x`, `other`, a record field shorthand) is a binding, unless it names a `const` in scope (see below).
 
 Integer literal patterns match an `int` scrutinee by value. Literal arms can
 never cover every `int`, so the match needs a `default` or binding arm
@@ -668,6 +668,23 @@ let kind = match status {
     200 => "ok",
     404 => "missing",
     default => "other",
+};
+```
+
+A name that names an `int` `const` in scope (a module's or the function's own)
+matches the const's value, as its literal would, at the top of an arm or inside
+a payload (`Some(HIGH)`); it binds nothing. A const that is not an `int` known
+while compiling cannot be named there (`E0134`). When the scrutinee is known
+while compiling too, the match folds to the arm it takes:
+
+```coil ignore
+const LOW: int = 0;
+const HIGH: int = 2;
+
+let name = match op {
+    LOW => "low",
+    HIGH => "high",
+    other => "other " + other.show(),
 };
 ```
 
