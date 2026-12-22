@@ -94,6 +94,9 @@ float), instead of a full word: vertex and sample buffers stay compact, go to C
 as `uint8_t *` / `float *` in place, and native loops over them run on packed
 SIMD lanes.
 
+To process a `Vec<byte>` 16 bytes at a time or load pairs from a
+`Vec<float>` or `Vec<int>`, see [Using SIMD](/docs/manual/simd).
+
 ## Out-of-range index
 
 Runtime `a[i]` / `v[i]` **panics** on a negative or too-large index, or a

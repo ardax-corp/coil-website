@@ -119,7 +119,9 @@ Homogeneous numeric tuples and arrays support the same operators
 `T` must be numeric (`int` / `float` / `byte`, or a `Num`-bounded type
 parameter). A `Vec<T>` supports unary `-` and scalar broadcast (`k * v`),
 returning a new `Vec<T>`; zipping two Vecs is a type error (lengths are not
-known), so use fixed `[T; N]` for that.
+known). Use fixed `[T; N]` for element-wise operators. For two equal-length
+`Vec<float>` values, the [`simd` module](/docs/manual/simd#add-two-vectors)
+provides `add`, `sub`, `mul` and `div`.
 `*` and `**` are element-wise (not dot product / matrix power). Unary `-`
 negates each element. Compound assign (`+=`, `**=`, …) follows the same
 rules with the LHS shape fixed.
