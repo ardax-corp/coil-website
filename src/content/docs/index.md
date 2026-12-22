@@ -60,7 +60,7 @@ Parse → typecheck → typed HIR (inlining, optimization passes) → MIR (every
 | Generics and traits | Supported: generic functions/enums/aliases/classes, higher-kinded type parameters, associated types/GATs, existentials, coherence checks |
 | Modules / namespaces (`use`, `mod`) | Supported (multi-file CLI via `--root`; spool reads `coil.toml`) |
 | Field access (`p.x`, chained `p.x.y`) | Supported |
-| FFI (`extern` blocks, `dload`/`declare`/`invoke`, C varargs `...`, struct/callback returns) | Supported (requires libffi) |
+| FFI (`extern` blocks, `dload`/`declare`/`invoke`, C varargs `...`, struct/callback returns) | Supported, without libffi (the coil-ffi package, for libraries chosen at run time, uses it) |
 | IO streams (`use io::{…};`, `Vec<byte>`, files, sync adapters, TCP, UDP) | Supported (non-blocking L0) |
 | Classes (`class` / `impl` / `new`, fields, methods) | Supported |
 | Coroutines (`gen fn`, `yield`, `resume`, `yield from`, `done`) | Supported |
@@ -122,7 +122,7 @@ coil/
 ├── compiler/        # Typechecker, HIR and MIR optimizations, pipeline
 ├── coil-native/     # MIR to machine code with Cranelift (JIT and AOT)
 ├── coil-mir-interp/ # MIR interpreter
-├── machine/         # Runtime: heap/GC, tasks, FFI (libffi)
+├── machine/         # Runtime: heap/GC, tasks, FFI (C calls through Cranelift stubs)
 ├── coil-rt/         # Runtime library linked into native executables
 ├── coil-simd/       # SIMD kernels (SSE2 / AVX2 / AVX-512 / NEON)
 ├── coil-*/          # CLI helpers: test, fmt, lsp, debug, dissect, verify, embed
@@ -143,7 +143,7 @@ coil/
 | `test [path] [--fail-fast]` | Compile+run all `[path]/**/*.coil` (default `./tests`); continue after failures unless `--fail-fast` |
 | `lsp` | Start the Coil language server over stdin/stdout |
 
-For FFI examples you also need **libffi** (e.g. `libffi-dev` on Debian/Ubuntu, `libffi` on Arch). To build from a checkout, see [Getting Started](/docs/manual/getting-started).
+FFI needs no libffi: `extern` calls are made by Coil itself. To build from a checkout, see [Getting Started](/docs/manual/getting-started).
 
 ## Learn by example
 

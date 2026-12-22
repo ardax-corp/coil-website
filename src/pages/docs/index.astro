@@ -21,17 +21,14 @@ const beyond = [
 
 <Base
   title="Documentation"
-  description="Learn Coil with a sixteen-chapter tutorial, then look up any module, type or function in the reference."
+  description={`Install Coil, follow the ${tutorial.items.length}-chapter tutorial, and find language rules, APIs and package guides.`}
   section="docs"
 >
   <section class="hub-hero">
     <div class="wrap">
       <span class="eyebrow">Documentation</span>
-      <h1>Learn Coil, then look things up.</h1>
-      <p>
-        Two halves: a <strong>tutorial</strong> that builds the language up one chapter at a time, and a
-        <strong>reference</strong> to come back to for exact rules and APIs.
-      </p>
+      <h1>Learn and use Coil</h1>
+      <p>Run your first program, follow the tutorial or find a specific API.</p>
       <button class="hub-search" type="button" data-search-open>
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
           <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path>
@@ -39,6 +36,12 @@ const beyond = [
         <span>Search pages and sections…</span>
         <kbd>/</kbd>
       </button>
+      <nav class="shortcuts" aria-label="Quick links">
+        <a href="/playground">Try Coil online</a>
+        <a href="/docs/manual/getting-started#install">Install Coil</a>
+        <a href="#learn">Tutorial chapters</a>
+        <a href="/docs/language/error-codes">Error codes</a>
+      </nav>
     </div>
   </section>
 
@@ -50,12 +53,9 @@ const beyond = [
         </svg>
       </div>
       <span class="eyebrow">Learn</span>
-      <h2>The tutorial</h2>
-      <p>
-        Start from installation and a first program, then work through {tutorial.items.length} chapters — types,
-        collections, classes, errors, traits, modules, IO, testing, tasks, threads, macros and C.
-      </p>
-      <span class="path-cta">Start with Getting started <span class="arrow">→</span></span>
+      <h2>Get started</h2>
+      <p>Install Coil and run a program. Then work through {tutorial.items.length} chapters with examples and challenges.</p>
+      <span class="path-cta">Run your first program <span class="arrow">→</span></span>
     </a>
 
     <a class="card path path-ref" href="/docs/reference">
@@ -65,12 +65,9 @@ const beyond = [
         </svg>
       </div>
       <span class="eyebrow">Reference</span>
-      <h2>The reference</h2>
-      <p>
-        {refCount} pages of precise lookup: a page for every module, type and function, plus grammar, the type
-        system, operators, keywords and error codes.
-      </p>
-      <span class="path-cta">Open the reference index <span class="arrow">→</span></span>
+      <h2>Language and APIs</h2>
+      <p>Find syntax, operators, types and error codes, or browse {refCount} reference pages by topic.</p>
+      <span class="path-cta">Browse the reference <span class="arrow">→</span></span>
     </a>
 
     <a class="card path path-pkg" href="/packages">
@@ -80,11 +77,8 @@ const beyond = [
         </svg>
       </div>
       <span class="eyebrow">Packages</span>
-      <h2>The ecosystem</h2>
-      <p>
-        Guides and API references for spool, coil-stdlib and every library — JSON, TOML, HTTP, TLS and more — kept
-        apart from the language reference.
-      </p>
+      <h2>Package guides</h2>
+      <p>Set up a project with spool and explore the standard library, JSON, HTTP, TLS and other packages.</p>
       <span class="path-cta">Browse packages <span class="arrow">→</span></span>
     </a>
   </section>
@@ -133,7 +127,7 @@ const beyond = [
         <span class="eyebrow">Reference</span>
         <h2>Look it up</h2>
       </div>
-      <p>Organised by what you are looking for — not the order you learn it.</p>
+      <p>Browse language rules, built-in modules and tools by topic.</p>
     </header>
 
     <div class="ref-grid">
@@ -213,7 +207,7 @@ const beyond = [
   .hub-hero {
     background: var(--glow);
     border-bottom: 1px solid var(--border);
-    padding: 4.5rem 0 3.5rem;
+    padding: 3rem 0 2.5rem;
   }
 
   .hub-hero h1 {
@@ -232,9 +226,26 @@ const beyond = [
     max-width: 40rem;
   }
 
-  .hub-hero strong {
-    color: var(--fg);
-    font-weight: 600;
+  .shortcuts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.25rem;
+    margin-top: 0.85rem;
+    font-size: 0.9rem;
+    font-weight: 500;
+  }
+
+  .shortcuts a {
+    padding-block: 0.3rem;
+    color: var(--fg-soft);
+    text-underline-offset: 0.25em;
+    text-decoration: underline;
+    text-decoration-color: var(--border-strong);
+  }
+
+  .shortcuts a:hover {
+    color: var(--accent);
+    text-decoration-color: currentColor;
   }
 
   .hub-search {
@@ -270,12 +281,15 @@ const beyond = [
     display: grid;
     gap: 1.25rem;
     grid-template-columns: repeat(3, 1fr);
-    margin-top: 3rem;
+    margin-top: 2rem;
   }
 
   .path {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
     overflow: hidden;
-    padding: 2rem;
+    padding: clamp(1.25rem, 2.4vw, 2rem);
     position: relative;
   }
 
@@ -349,6 +363,7 @@ const beyond = [
   }
 
   .path-cta {
+    margin-top: auto;
     color: var(--fg);
     font-weight: 500;
   }
@@ -573,6 +588,14 @@ const beyond = [
     }
   }
 
+  @media (max-width: 480px) {
+    .shortcuts {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 0.75rem;
+    }
+  }
+
   @media (max-width: 720px) {
     .paths,
     .start-row,
@@ -590,7 +613,7 @@ const beyond = [
       padding: 1.5rem;
     }
     .hub-hero {
-      padding: 3rem 0 2.5rem;
+      padding: 2rem 0 1.5rem;
     }
   }
 </style>

@@ -5,9 +5,11 @@ description: Install coil and spool, run your first program, and set up a projec
 
 # Getting started
 
-This page gets Coil onto your machine, runs a first program, and sets up a
-project you can grow. It takes about ten minutes. The
-[tutorial](/docs/manual/tutorial/01-basics) picks up from here.
+Try Coil in the [playground](/playground) without installing anything, or
+spend about ten minutes setting up a local project with tests.
+
+- **New to Coil?** [Install the tools](#install) on Linux or macOS, or follow the [Windows instructions](/packages/spool/install#windows).
+- **Already installed?** [Run your first program](#your-first-program) or start the [tutorial](/docs/manual/tutorial/01-basics).
 
 ## Install
 
@@ -28,11 +30,15 @@ musl Linux and Windows), tagged releases, updating and uninstalling.
 
 ### From the release binaries
 
-Set `TRIPLE` to your platform: `x86_64-unknown-linux-gnu`,
-`aarch64-unknown-linux-gnu`, `x86_64-unknown-linux-musl` (Alpine),
-`aarch64-apple-darwin` or `x86_64-apple-darwin` (Intel Macs). On Windows,
-follow the [Windows](/packages/spool/install#windows) section of Installing
-spool instead.
+Choose the value for `TRIPLE` in the first command below.
+
+| Platform | `TRIPLE` |
+| --- | --- |
+| Linux, x86-64 (glibc) | `x86_64-unknown-linux-gnu` |
+| Linux, ARM64 (glibc) | `aarch64-unknown-linux-gnu` |
+| Alpine Linux, x86-64 (musl) | `x86_64-unknown-linux-musl` |
+| macOS, Apple silicon | `aarch64-apple-darwin` |
+| macOS, Intel | `x86_64-apple-darwin` |
 
 **1. spool.** Download it from the
 [spool edge release](https://github.com/ardax-corp/spool/releases/tag/edge),
@@ -41,10 +47,20 @@ check it against `SHA256SUMS` and unpack it onto your `PATH`:
 ```bash
 TRIPLE=x86_64-unknown-linux-gnu
 BASE=https://github.com/ardax-corp/spool/releases/download/edge
-mkdir -p ~/.local/bin && cd "$(mktemp -d)"
-curl -fLO "$BASE/spool-$TRIPLE.tar.gz" -O "$BASE/SHA256SUMS"
-grep " spool-$TRIPLE.tar.gz\$" SHA256SUMS | sha256sum -c -    # macOS: shasum -a 256 -c -
-tar xzf "spool-$TRIPLE.tar.gz" -C ~/.local/bin
+mkdir -p ~/.local/bin
+(
+  set -e
+  workdir=$(mktemp -d)
+  cd "$workdir"
+  curl -fLO "$BASE/spool-$TRIPLE.tar.gz" -O "$BASE/SHA256SUMS"
+  awk -v file="spool-$TRIPLE.tar.gz" '$2 == file { print }' SHA256SUMS > checksum
+  if command -v sha256sum >/dev/null; then
+    sha256sum -c checksum
+  else
+    shasum -a 256 -c checksum
+  fi
+  tar xzf "spool-$TRIPLE.tar.gz" -C ~/.local/bin
+)
 ```
 
 **2. coil.** spool fetches it into `~/.coil`, where it looks for it:
@@ -94,8 +110,8 @@ That builds spool, downloads the prebuilt coil from the edge release, and
 installs `coil` to `~/.coil/bin` and `spool` to `~/.local/bin`. Then set `PATH` and run `spool doctor` as in step 3.
 
 Without `--channel edge`, or on a platform without a prebuilt coil, the
-script builds coil from source, which needs a Rust toolchain, libffi and
-PCRE2 headers.
+script builds coil from source, which needs a Rust toolchain and PCRE2
+headers.
 
 ## Your first program
 

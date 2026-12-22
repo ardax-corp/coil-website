@@ -10,6 +10,10 @@
     </svg>
     <input
       type="search"
+      aria-label="Search documentation"
+      role="combobox"
+      aria-expanded="true"
+      aria-autocomplete="list"
       placeholder="Search docs, chapters, sections…"
       autocomplete="off"
       spellcheck="false"
@@ -17,7 +21,7 @@
     />
     <kbd>esc</kbd>
   </div>
-  <ul id="search-results" class="search-results" role="listbox"></ul>
+  <ul id="search-results" class="search-results" role="listbox" aria-label="Search results"></ul>
   <div class="search-foot">
     <span><kbd>↑</kbd> <kbd>↓</kbd> navigate</span>
     <span><kbd>↵</kbd> open</span>
@@ -37,10 +41,20 @@
   let hits: Hit[] = [];
   let active = 0;
 
+  let loading = false;
   async function load() {
-    if (index) return;
-    const res = await fetch("/search.json");
-    index = (await res.json()) as Entry[];
+    if (index || loading) return;
+    loading = true;
+    try {
+      const res = await fetch("/search.json");
+      if (!res.ok) throw new Error("Search unavailable");
+      index = await res.json();
+    } catch {
+      index = null;
+    } finally {
+      loading = false;
+      update();
+    }
   }
 
   function scoreText(text: string, terms: string[]): number {
@@ -86,15 +100,29 @@
   }
 
   function render() {
+    input.removeAttribute("aria-activedescendant");
+    if (!index && !loading) {
+      list.innerHTML = '<li class="search-hint" role="status">Could not load search. <button type="button">Retry</button></li>';
+      list.querySelector("button")!.addEventListener("click", () => {
+        input.focus();
+        load();
+        render();
+      });
+      return;
+    }
     if (!input.value.trim()) return renderDefault();
+    if (loading) {
+      list.innerHTML = '<li class="search-hint" role="status">Loading documentation…</li>';
+      return;
+    }
     if (hits.length === 0) {
-      list.innerHTML = `<li class="search-empty">No results for “${escape(input.value)}”</li>`;
+      list.innerHTML = `<li class="search-empty" role="status">No results for “${escape(input.value)}”</li>`;
       return;
     }
     list.innerHTML = hits
       .map(
         (h, i) => `
-      <li role="option" aria-selected="${i === active}">
+      <li id="result-${i}" role="option" aria-selected="${i === active}">
         <a href="${escape(h.url)}" data-i="${i}">
           <span class="search-kind">${h.parent ? "#" : "¶"}</span>
           <span class="search-text">
@@ -105,6 +133,7 @@
       </li>`,
       )
       .join("");
+    input.setAttribute("aria-activedescendant", `result-${active}`);
     list.querySelector('[aria-selected="true"]')?.scrollIntoView({ block: "nearest" });
   }
 
@@ -114,13 +143,12 @@
     render();
   }
 
-  async function open() {
+  function open() {
     if (dialog.open) return;
     dialog.showModal();
     input.select();
-    renderDefault();
-    await load();
-    if (input.value) update();
+    load();
+    update();
   }
 
   // Custom events: what people search for, and which queries find nothing.
@@ -130,7 +158,7 @@
 
   dialog.addEventListener("close", () => {
     const q = input.value.trim();
-    if (q && hits.length === 0) track("Search no results", { query: q.slice(0, 100) });
+    if (index && q && hits.length === 0) track("Search no results", { query: q.slice(0, 100) });
   });
 
   document.querySelectorAll("[data-search-open]").forEach((el) => el.addEventListener("click", open));

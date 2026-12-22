@@ -192,7 +192,14 @@ const nav: { href: string; label: string; key: Section }[] = [
       menuBtn?.addEventListener("click", () => {
         const open = menuBtn.getAttribute("aria-expanded") === "true";
         menuBtn.setAttribute("aria-expanded", String(!open));
+        menuBtn.setAttribute("aria-label", open ? "Open menu" : "Close menu");
         mobileNav!.hidden = open;
+      });
+      mobileNav?.closest("header")?.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && !mobileNav.hidden) {
+          menuBtn?.click();
+          menuBtn?.focus();
+        }
       });
 
       // Code blocks: language label + copy button.
@@ -215,12 +222,20 @@ const nav: { href: string; label: string; key: Section }[] = [
         btn.type = "button";
         btn.className = "code-copy";
         btn.textContent = "Copy";
+        btn.setAttribute("aria-live", "polite");
+        let reset: number;
         btn.addEventListener("click", async () => {
-          await navigator.clipboard.writeText(pre.innerText.replace(/\n$/, ""));
-          track("Copy code", { lang: lang ?? "plaintext", page: location.pathname });
-          btn.textContent = "Copied";
-          btn.dataset.copied = "";
-          setTimeout(() => {
+          clearTimeout(reset);
+          try {
+            await navigator.clipboard.writeText(pre.innerText.replace(/\n$/, ""));
+            track("Copy code", { lang: lang ?? "plaintext", page: location.pathname });
+            btn.textContent = "Copied";
+            btn.dataset.copied = "";
+          } catch {
+            delete btn.dataset.copied;
+            btn.textContent = "Copy failed";
+          }
+          reset = window.setTimeout(() => {
             btn.textContent = "Copy";
             delete btn.dataset.copied;
           }, 1600);

@@ -284,28 +284,18 @@
   box-shadow: var(--shadow-lg);
   left: 0;
   max-width: min(34rem, calc(100vw - 2rem));
-  opacity: 0;
+  display: none;
+  overflow-wrap: anywhere;
   padding: 0.65rem 0.8rem;
   pointer-events: none;
   position: absolute;
-  transform: translateY(4px);
-  transition: opacity 0.12s, transform 0.12s, visibility 0.12s;
-  visibility: hidden;
   width: max-content;
   z-index: 20;
 }
 
-/* Set by Docs.astro when the card would leave the viewport. */
-.prose .see-pop.flip {
-  left: auto;
-  right: 0;
-}
-
 .prose .see-also li:hover .see-pop,
 .prose .see-also li:focus-within .see-pop {
-  opacity: 1;
-  transform: none;
-  visibility: visible;
+  display: block;
 }
 
 .prose .see-pop .see-kind {
@@ -347,7 +337,8 @@
 }
 
 @media (hover: none) {
-  .prose .see-pop {
+  .prose .see-also li:hover .see-pop,
+  .prose .see-also li:focus-within .see-pop {
     display: none;
   }
 }

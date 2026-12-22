@@ -16,18 +16,21 @@ const formatter = new Intl.DateTimeFormat("en", {
   <section class="page-hero">
     <div class="wrap">
       <span class="eyebrow">Blog</span>
-      <h1>Notes from the work.</h1>
-      <p>Language design, performance, and how Coil got here.</p>
+      <h1>The Coil blog</h1>
+      <p>Language design, compiler internals and news from the Coil project.</p>
     </div>
   </section>
 
   <div class="wrap">
     <ul class="posts">
       {
-        posts.map((post) => (
-          <li>
+        posts.map((post, index) => (
+          <li class:list={{ latest: index === 0 }}>
             <a href={`/blog/${post.id}`}>
-              <time datetime={post.data.date.toISOString()}>{formatter.format(post.data.date)}</time>
+              <div class="meta">
+                {index === 0 && <span class="eyebrow">Latest post</span>}
+                <time datetime={post.data.date.toISOString()}>{formatter.format(post.data.date)}</time>
+              </div>
               <div>
                 <h2>{post.data.title}</h2>
                 <p>{post.data.description}</p>
@@ -46,7 +49,7 @@ const formatter = new Intl.DateTimeFormat("en", {
     background: var(--glow);
     border-bottom: 1px solid var(--border);
     margin-bottom: 2rem;
-    padding: 4.5rem 0 3.5rem;
+    padding: 3rem 0 2.5rem;
   }
 
   .page-hero h1 {
@@ -66,11 +69,35 @@ const formatter = new Intl.DateTimeFormat("en", {
   .posts {
     list-style: none;
     margin: 0;
-    max-width: 52rem;
+    max-width: 62rem;
     padding: 0;
   }
 
-  .posts li + li {
+  .posts .latest a {
+    padding: clamp(1.25rem, 3vw, 2rem);
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    margin: 0 0 0.75rem;
+    grid-template-columns: 7.5rem minmax(0, 1fr) auto;
+  }
+
+  .latest .meta {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+  }
+
+  .latest h2 {
+    font-size: clamp(1.4rem, 3vw, 2rem);
+    line-height: 1.2;
+    margin-bottom: 0.75rem;
+    text-wrap: balance;
+  }
+
+  .posts li:not(.latest) + li {
     border-top: 1px solid var(--border);
   }
 
@@ -123,7 +150,8 @@ const formatter = new Intl.DateTimeFormat("en", {
   }
 
   @media (max-width: 640px) {
-    .posts a {
+    .posts a,
+    .posts .latest a {
       gap: 0.4rem;
       grid-template-columns: 1fr;
     }
@@ -131,7 +159,7 @@ const formatter = new Intl.DateTimeFormat("en", {
       display: none;
     }
     .page-hero {
-      padding: 3rem 0 2.5rem;
+      padding: 2rem 0 1.5rem;
     }
   }
 </style>

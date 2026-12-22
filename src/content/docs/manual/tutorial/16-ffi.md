@@ -174,7 +174,7 @@ waits while the others run, and a `signal` stop ends the wait. It returns
 without a limit). On Windows, `io::wait_handle(handle, timeout_ms)` waits
 for an event or other waitable `HANDLE` the same way.
 
-The stdlib's [`io::watch`](/packages/stdlib/reference/io/watch) is written
+The stdlib's [`io::watch`](https://github.com/ardax-corp/coil-stdlib/blob/859519b750b0a81ce538e3a88aac4e2e55cda7bd/src/io/watch.coil) is written
 this way: inotify on Linux, FSEvents on macOS and `ReadDirectoryChangesW`
 on Windows, all in Coil (see [chapter 10](/docs/manual/tutorial/10-files-and-io#watching-for-changes)).
 

@@ -55,12 +55,14 @@ const pagerLabel = (item: NavLink) => {
   <div class="docs">
     <aside class="sidebar" id="docs-sidebar" aria-label="Documentation">
       <div class="sidebar-inner">
-        <div class="track-tabs" role="tablist">
+        <div class="track-tabs" role="tablist" aria-label="Documentation sections">
           {
             tracks.map((t) => (
               <button
                 type="button"
                 role="tab"
+                id={`tab-${t.key}`}
+                tabindex={t.key === track ? 0 : -1}
                 aria-selected={t.key === track ? "true" : "false"}
                 aria-controls={`track-${t.key}`}
                 data-track={t.key}
@@ -73,7 +75,7 @@ const pagerLabel = (item: NavLink) => {
 
         {
           tracks.map((t) => (
-            <div class="track" id={`track-${t.key}`} role="tabpanel" hidden={t.key !== track}>
+            <div class="track" id={`track-${t.key}`} role="tabpanel" aria-labelledby={`tab-${t.key}`} hidden={t.key !== track}>
               {groups
                 .filter((g) => g.track === t.key)
                 .map((g) => {
@@ -97,6 +99,12 @@ const pagerLabel = (item: NavLink) => {
       </div>
     </aside>
 
+    <dialog class="drawer" aria-label="Documentation menu">
+      <form method="dialog">
+        <strong>Documentation</strong>
+        <button class="sidebar-toggle" aria-label="Close documentation menu">Close ×</button>
+      </form>
+    </dialog>
     <div class="docs-main">
       <div class="docs-bar">
         <button class="sidebar-toggle" type="button" aria-controls="docs-sidebar" aria-expanded="false">
@@ -140,6 +148,15 @@ const pagerLabel = (item: NavLink) => {
           </div>
         )
       }
+
+      {toc.length > 1 && (
+        <details class="outline">
+          <summary>On this page</summary>
+          <nav aria-label="On this page">
+            {toc.map((h) => <a class={`d${h.depth}`} href={`#${h.slug}`}>{h.text}</a>)}
+          </nav>
+        </details>
+      )}
 
       <article class="prose" data-runnable={runnable ? "" : undefined}>
         <slot />
@@ -204,35 +221,47 @@ const pagerLabel = (item: NavLink) => {
       }
     </aside>
   </div>
-  <div class="sidebar-scrim" hidden></div>
 </Base>
 
 <script>
-  // Learn / Reference tabs in the sidebar.
+  // Keep one tab in the focus order and activate on arrow navigation.
   const tabs = document.querySelectorAll<HTMLButtonElement>(".track-tabs [role=tab]");
-  tabs.forEach((tab) =>
+  tabs.forEach((tab, i) => {
     tab.addEventListener("click", () => {
       tabs.forEach((t) => {
         const on = t === tab;
+        t.tabIndex = on ? 0 : -1;
         t.setAttribute("aria-selected", String(on));
         document.getElementById(`track-${t.dataset.track}`)!.hidden = !on;
       });
-    }),
-  );
+    });
+    tab.addEventListener("keydown", (event) => {
+      const next = new Map([
+        ["ArrowLeft", (i + tabs.length - 1) % tabs.length],
+        ["ArrowRight", (i + 1) % tabs.length],
+        ["Home", 0],
+        ["End", tabs.length - 1],
+      ]).get(event.key);
+      if (next === undefined) return;
+      event.preventDefault();
+      tabs[next].click();
+      tabs[next].focus();
+    });
+  });
 
   // Keep the current page visible in a long sidebar.
   const current = document.querySelector<HTMLElement>(".sidebar [aria-current=page]");
   const inner = document.querySelector<HTMLElement>(".sidebar-inner");
   if (current && inner) inner.scrollTop = current.offsetTop - inner.clientHeight / 2;
 
-  // "See also" hover cards: anchor to the right edge of their link when they
-  // would overflow the viewport.
+  // Shift wide previews only as far as needed to keep both edges visible.
   document.querySelectorAll<HTMLElement>(".see-also li").forEach((li) => {
     const pop = li.querySelector<HTMLElement>(".see-pop");
     if (!pop) return;
     const place = () => {
-      pop.classList.remove("flip");
-      if (pop.getBoundingClientRect().right > document.documentElement.clientWidth - 8) pop.classList.add("flip");
+      const left = li.getBoundingClientRect().left;
+      const available = document.documentElement.clientWidth - left - 8;
+      pop.style.left = `${Math.min(0, available - pop.offsetWidth)}px`;
     };
     li.addEventListener("mouseenter", place);
     li.addEventListener("focusin", place);
@@ -240,17 +269,31 @@ const pagerLabel = (item: NavLink) => {
 
   // Mobile drawer.
   const sidebar = document.getElementById("docs-sidebar")!;
-  const toggle = document.querySelector<HTMLButtonElement>(".sidebar-toggle")!;
-  const scrim = document.querySelector<HTMLElement>(".sidebar-scrim")!;
-  const setDrawer = (open: boolean) => {
-    sidebar.classList.toggle("open", open);
-    scrim.hidden = !open;
-    toggle.setAttribute("aria-expanded", String(open));
-    document.body.style.overflow = open ? "hidden" : "";
+  const toggle = document.querySelector<HTMLButtonElement>(".docs-bar .sidebar-toggle")!;
+  const drawer = document.querySelector<HTMLDialogElement>(".drawer")!;
+  const narrow = matchMedia("(max-width: 900px)");
+  // Share one tree so expanded groups and the selected tab survive resizing.
+  const placeSidebar = () => {
+    if (narrow.matches) drawer.append(sidebar);
+    else {
+      drawer.close();
+      drawer.before(sidebar);
+    }
   };
-  toggle.addEventListener("click", () => setDrawer(!sidebar.classList.contains("open")));
-  scrim.addEventListener("click", () => setDrawer(false));
-  document.addEventListener("keydown", (e) => e.key === "Escape" && setDrawer(false));
+  placeSidebar();
+  narrow.addEventListener("change", placeSidebar);
+  toggle.addEventListener("click", () => {
+    drawer.showModal();
+    toggle.setAttribute("aria-expanded", "true");
+    if (current && inner && current.offsetHeight) inner.scrollTop = current.offsetTop - inner.clientHeight / 2;
+  });
+  drawer.addEventListener("close", () => toggle.setAttribute("aria-expanded", "false"));
+  drawer.addEventListener("click", (event) => {
+    if (event.target === drawer || (event.target as Element).closest("a")) drawer.close();
+  });
+  document.querySelector(".outline nav")?.addEventListener("click", (event) => {
+    if ((event.target as Element).closest("a")) document.querySelector<HTMLDetailsElement>(".outline")!.open = false;
+  });
 
   // Scroll-spy for "On this page".
   const links = new Map<string, HTMLAnchorElement>();
@@ -653,7 +696,39 @@ const pagerLabel = (item: NavLink) => {
 
   /* ----------------------------------------------------------- responsive */
 
+  .outline {
+    display: none;
+    margin-bottom: 1.5rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    font-size: 0.9rem;
+  }
+
+  .outline summary {
+    cursor: pointer;
+    font-weight: 600;
+    padding: 0.7rem 1rem;
+  }
+
+  .outline nav {
+    padding: 0 1rem 0.75rem;
+  }
+
+  .outline a {
+    display: block;
+    padding-block: 0.35rem;
+    overflow-wrap: anywhere;
+  }
+
+  .outline .d3 {
+    padding-left: 1rem;
+  }
+
   @media (max-width: 1240px) {
+    .outline {
+      display: block;
+    }
     .docs {
       grid-template-columns: 15rem minmax(0, 1fr);
     }
@@ -667,35 +742,54 @@ const pagerLabel = (item: NavLink) => {
       display: block;
     }
 
-    .sidebar {
-      background: var(--bg);
-      border-right: 1px solid var(--border);
-      box-shadow: var(--shadow-lg);
-      height: 100dvh;
-      left: 0;
-      margin: 0;
-      max-width: 85vw;
-      position: fixed;
-      top: 0;
-      transform: translateX(-105%);
-      transition: transform 0.22s ease;
-      width: 19rem;
-      z-index: 60;
+    :global(html:has(.drawer[open])) {
+      overflow: hidden;
     }
 
-    .sidebar.open {
-      transform: none;
+    .drawer {
+      background: var(--bg);
+      border: 0;
+      border-right: 1px solid var(--border);
+      box-shadow: var(--shadow-lg);
+      color: var(--fg);
+      height: 100dvh;
+      max-height: none;
+      margin: 0;
+      max-width: 90vw;
+      padding: 0;
+      width: 20rem;
+    }
+
+    .drawer[open] {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .drawer::backdrop {
+      background: rgb(16 14 11 / 0.45);
+    }
+
+    .drawer form {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem;
+    }
+
+    .sidebar {
+      display: none;
+      position: static;
+      margin: 0;
+      border: 0;
+      min-height: 0;
+    }
+
+    .drawer .sidebar {
+      display: block;
     }
 
     .sidebar-inner {
-      padding: 1.25rem 1rem 3rem;
-    }
-
-    .sidebar-scrim {
-      background: rgb(16 14 11 / 0.45);
-      inset: 0;
-      position: fixed;
-      z-index: 55;
+      padding: 0 1rem 3rem;
     }
 
     .sidebar-toggle {
