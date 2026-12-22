@@ -30,7 +30,8 @@ $ coil --allow-read load.coil
 | `--allow-exit` | End the process early | `env::exit` (error `E0407`) |
 | `--allow-ffi-exec` | Process-exec symbols through FFI | `system`, `execve`, … |
 | `--allow-libc` | The C library and the OS's own system libraries | `extern "c"`, `extern "CoreFoundation"` / `"CoreServices"` (macOS), `extern "kernel32"` (Windows) blocks (error `E0410`) |
-| `-A`, `--allow-all` | All of the above | |
+| `--allow-memory`, `--allow-memory=MODULE` | Raw memory and region strategies, for every module or for that module and the ones under it | `mem::raw`, `#[memory(…)] region { }` outside the entry module (error `E0414`); see [Memory strategies](/docs/language/memory-strategies) |
+| `-A`, `--allow-all` | All of the above but `--allow-libc` and `--allow-memory` | |
 
 Read, write, net and env report `E0414`. Only starting a program needs
 `--allow-exec`: waiting on, reading from or signalling a child you already

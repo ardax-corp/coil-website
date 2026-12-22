@@ -20,6 +20,11 @@ With the default Counting strategy, three mechanisms reclaim memory automaticall
 None of these layers changes what a program computes. They change when
 memory comes back. Counting keeps object addresses stable.
 
+This is the default *memory strategy*, `Counting`. A program can choose
+another at compile time, an arena or a tracing collector, and a block can
+put its objects in an arena of its own: see
+[Memory strategies](/docs/language/memory-strategies).
+
 What a program computes depends on one rule that sits above all three:
 class instances, vectors and maps are values, shared until written and
 copied on write. That rule is what lets the compiler know when an object
@@ -27,7 +32,6 @@ has a single owner, and so when it can free it.
 
 ## Choosing a memory strategy
 
-Memory strategy selection is available on the `feature/memory-strategy` branch.
 Choose one policy for the program when compiling it. For example, run
 `coil --memory gc main.coil` or put `#[allocator(MarkSweep)]` on its
 `fn main`. If you supply both, they must select the same strategy.
@@ -46,7 +50,7 @@ Choose one policy for the program when compiling it. For example, run
 programs that load its module. The name must be unique. The entry point
 can select and configure the class with a separate attribute.
 
-```coil
+```coil ignore
 use mem::Strategy;
 use io::sync::println;
 
