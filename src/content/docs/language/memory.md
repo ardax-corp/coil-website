@@ -32,7 +32,6 @@ has a single owner, and so when it can free it.
 
 ## Choosing a memory strategy
 
-Memory strategy selection is available on the `feature/memory-strategy` branch.
 Choose one policy for the program when compiling it. For example, run
 `coil --memory gc main.coil` or put `#[allocator(MarkSweep)]` on its
 `fn main`. If you supply both, they must select the same strategy.

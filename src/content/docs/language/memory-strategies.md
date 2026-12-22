@@ -61,7 +61,7 @@ chooses the same without the attribute. A flag that names another strategy
 than `fn main`'s is error `E0416`. The compiled program records its
 strategy: a `.ccoil` built for one runs only under that strategy.
 
-[Memory management](/docs/language/memory) covers the rest of the
+[Memory management](/docs/language/memory#choosing-a-memory-strategy) covers the rest of the
 selection: heap settings such as `capacity` and `gc_threshold`, strategies
 you register yourself with `mem::Strategy`, and the `[memory]` table of a
 spool project.
