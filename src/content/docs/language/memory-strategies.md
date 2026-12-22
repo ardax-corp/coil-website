@@ -24,7 +24,8 @@ what every program gets unless it asks for another.
 
 ## Choosing one
 
-Put `#[memory(Name)]` on the entry module's `fn main`:
+Put `#[allocator(Name)]` on the entry module's `fn main`
+(`#[memory(Name)]` is the older spelling and still works):
 
 ```coil
 use io::sync::println;
@@ -43,7 +44,7 @@ fn total(int n) -> int {
     return sum;
 }
 
-#[memory(MarkSweep)]
+#[allocator(MarkSweep)]
 fn main() {
     let _ = println(total(1000).show());
 }
@@ -56,13 +57,14 @@ Output:
 ```
 
 `coil --memory gc FILE` (and `coil test`, `coil compile`, `coil package`)
-chooses the same without the attribute; in a spool
-project, `[memory] strategy = "MarkSweep"` in `coil.toml` passes it. A flag
-that names another strategy than `fn main`'s is error `E0416`, and so is
-`#[memory]` on any other function or a name the compiler does not know.
+chooses the same without the attribute. A flag that names another strategy
+than `fn main`'s is error `E0416`. The compiled program records its
+strategy: a `.ccoil` built for one runs only under that strategy.
 
-The compiled program records its strategy: a `.ccoil` built for one runs
-only under that strategy, and a packaged binary carries it.
+[Memory management](/docs/language/memory) covers the rest of the
+selection: heap settings such as `capacity` and `gc_threshold`, strategies
+you register yourself with `mem::Strategy`, and the `[memory]` table of a
+spool project.
 
 ## Resources are always counted
 
@@ -107,8 +109,9 @@ there behaves like an `Arena` one.
 
 ## What each costs
 
-Measured on the performance dashboard's benchmarks against
-`Counting` (native code, `-O aggressive`):
+Measured in December 2026 on the performance dashboard's benchmarks
+against `Counting` (native code, `-O aggressive`); later releases move
+these numbers:
 
 | Benchmark | Instructions, `MarkSweep` | Instructions, `Arena` | Wall time, rc / gc / arena (s) | Peak memory, rc / gc / arena (MiB) |
 |---|---|---|---|---|
@@ -258,19 +261,6 @@ fn bump(int top, int n) -> int {
 - `COIL_RC_LEAKS=1` prints at exit what is still allocated; under `Arena`
   and `MarkSweep` it names the strategy and lists only counted objects.
 - `gc::heap_bytes()` reports the heap's size under every strategy.
-
-## In a spool project
-
-See [Project configuration](/docs/language/project-config) for the rest of `coil.toml`.
-
-```toml
-[memory]
-strategy = "Arena"   # Counting (default), Arena, MarkSweep or NoFree
-allow = ["pool"]     # modules that may use mem::raw and name a region's strategy
-```
-
-`[permissions] memory = true` grants `--allow-memory` to every module; like
-`libc`, it is not part of `all`.
 
 ## Related
 

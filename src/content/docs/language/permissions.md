@@ -97,7 +97,6 @@ net = true
 # env, exec, exit: also true / false
 # all = true   # everything, like -A
 # libc = true  # extern "c" and system libraries; not part of all
-# memory = true  # mem::raw and region strategies; not part of all
 ```
 
 A key left out is denied. spool also passes `[ffi] allow`, the `coil.lock`

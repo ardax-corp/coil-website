@@ -117,11 +117,10 @@ that is `true` into the matching `coil` flag on every compile, run and test.
 | `exec` | bool | `--allow-exec` |
 | `exit` | bool | `--allow-exit` |
 | `libc` | bool | `--allow-libc` |
-| `memory` | bool | `--allow-memory` |
 | `all` | bool | `--allow-all` |
 
-Every key defaults to `false`. `all` does not include `libc` or `memory`,
-as `-A` does not include `--allow-libc` or `--allow-memory`. A dependency's own `libc = true` grants nothing
+Every key defaults to `false`. `all` does not include `libc`, as `-A` does
+not include `--allow-libc`. A dependency's own `libc = true` grants nothing
 to the project: `spool add` notes it, and the project sets `libc` itself.
 spool accepts `attach` (and `[ffi] allow_attach`)
 from older manifests, prints a note and ignores it: `Stream.attach` is gone.
@@ -130,25 +129,6 @@ from older manifests, prints a note and ignores it: `Stream.attach` is gone.
 [permissions]
 read = true
 net = true
-```
-
-### `[memory]` {#memory}
-
-The program's [memory strategy](/docs/language/memory-strategies) and the
-modules that may manage memory themselves. Read by spool, like
-`[permissions]`.
-
-| Key | Type | Flag |
-|-----|------|------|
-| `strategy` | string | `--memory`: `"Counting"` (the default) is `rc`, `"Arena"` is `arena`, `"MarkSweep"` is `gc`, `"NoFree"` is `none` |
-| `allow` | array of module names | `--allow-memory=MODULE` for each: that module and the ones under it may use `mem::raw` and name a region's strategy |
-
-`coil` refuses a `strategy` that differs from `#[memory(…)]` on `fn main`.
-
-```toml
-[memory]
-strategy = "MarkSweep"
-allow = ["pool"]
 ```
 
 ### `[comptime]` {#comptime}
