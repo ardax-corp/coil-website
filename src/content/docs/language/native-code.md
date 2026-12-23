@@ -49,12 +49,32 @@ starts faster than the JIT runner, which `--no-aot` builds instead: the
 compiled to machine code, `coil package` stops with an error naming it and
 why, with or without `--no-aot`.
 
-Linking needs a C compiler (`cc`; on Windows, a mingw-w64 toolchain) and the
-Coil runtime library, `libcoil.a`, which every coil release ships beside
-`coil` (`COIL_RT_LIB` points at another). Where it cannot link,
-`coil package` stops with an error; `--no-aot` builds the JIT runner instead.
+Linking needs a C compiler (`cc`; on Windows, a mingw-w64 toolchain). Where it
+cannot link, `coil package` stops with an error; `--no-aot` builds the JIT
+runner instead.
 `--target` builds for another operating system or CPU, linked with lld and
 no C compiler ([Cross-compiling](/docs/language/cross-compiling)).
+
+### The runtime
+
+The runtime in a native executable is written in Coil and compiled with the
+program: only the parts the program uses are linked, and a stripped hello
+world is about 200 KB on Linux. The first package for a target compiles the
+runtime, which takes a few seconds; later ones reuse it.
+
+`--runtime rust` links the runtime written in Rust instead, the one
+`coil FILE` runs on. It comes from `libcoil.a`, which every coil release ships
+beside `coil` (`COIL_RT_LIB` points at another). Programs behave the same on
+both. Where the Coil runtime cannot run a program, `coil package` stops with an
+error that names the flag.
+
+```sh
+coil package app.coil -o app                  # the runtime written in Coil
+coil package app.coil -o app --runtime rust   # the one written in Rust
+```
+
+In a spool project, `runtime = "rust"` under `[build]` in `coil.toml` does the
+same.
 
 ### Linking it yourself
 
@@ -62,13 +82,13 @@ no C compiler ([Cross-compiling](/docs/language/cross-compiling)).
 code beside the program:
 
 ```sh
-coil package --emit obj app.coil -o app.o     # the program
-coil package --emit lib app.coil -o libapp.a  # the program and the runtime
+coil package --emit obj app.coil -o app.o     # an object
+coil package --emit lib app.coil -o libapp.a  # a static library
 ```
 
 Both hold everything the program needs, and `coil package` prints the `cc`
-line to link them. An object links with the runtime library, `libcoil.a`.
-A static library has the runtime inside, so it is the only Coil input:
+line to link them. The runtime is inside, so each is the only Coil input
+(with `--runtime rust`, an object links with `libcoil.a` too):
 
 ```sh
 cc libapp.a -o app -Wl,--gc-sections -ldl -lgcc_s -lutil -lrt -lpthread -lm -lc
@@ -111,26 +131,28 @@ that runs the program, so they always use its CPU's features.
 
 ### Shared libraries
 
-On Linux and other ELF systems, a native executable links each shared
-library an `extern` block names (one with an `--ffi-native` row) by name,
-as a C program would: the system's loader opens it when the program
-starts, and each call goes straight to the C function. `coil package`
-checks the library's sha256 against its pin (`--dload-pin`, the lock in a
-spool project) at that link and fails on a mismatch. At start the library
-is trusted by name.
+A native executable links each shared library an `extern` block names (one
+with an `--ffi-native` row) by name, as a C program would: the system's loader
+opens it when the program starts, and each call goes straight to the C
+function. `coil package` checks the library's sha256 against its pin
+(`--dload-pin`, the lock in a spool project) at that link and fails on a
+mismatch. At start the library is trusted by name.
 
 ```sh
 coil package app.coil -o app --allow-dload sum --dload-pin sum=<sha256> \
   --ffi-native name=sum,version=1.0.0,path=native
-./app   # finds libsum.so beside it, in ./lib there, or on the system path
+./app   # finds libsum.so (libsum.dylib, sum.dll) beside it
 ```
 
 The loader looks beside the executable, in its `lib/` and on the system's
-library path (`LD_LIBRARY_PATH`, `/usr/lib`, …); without the library the
-program does not start. The natives cache is not searched for a linked
-library. A library the program opens only with `ffi::dload`, and every
-shared library on macOS and Windows, still opens at start through the
-`dload` gate, with its hash checked then.
+library path (on Linux `LD_LIBRARY_PATH`, `/usr/lib`, …). Windows does not look
+in `lib/`: put the DLL beside the executable or in a directory on `PATH`.
+Without the library the program does not start. The natives cache is not
+searched for a linked library.
+
+With `--runtime rust` on macOS and Windows, the program opens its shared
+libraries itself when it starts, through the `dload` gate, with their hash
+checked then.
 
 ### Linking C libraries statically
 
