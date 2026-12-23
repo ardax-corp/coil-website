@@ -33,8 +33,7 @@ spool build --target x86_64-pc-windows-gnu   # target/x86_64-pc-windows-gnu/app.
 For Linux, a static musl build is the one to hand to other people: it has no
 glibc version to match. A glibc build is what `coil package` makes on Linux
 without `--target`. Because a musl executable is fully static, it loads no
-shared library: every `extern` block's library goes in with `--link-static`,
-and `ffi::dload` has nothing to open.
+shared library: every `extern` block's library goes in with `--link-static`.
 
 `spool target list --available` shows which targets the release has kits
 for. macOS binaries are ad-hoc signed, so they run on the Mac you copy them
@@ -126,9 +125,12 @@ coil targets --json       # the same as JSON, for scripts
 
 `-o` is written as given: name a Windows executable `.exe` yourself.
 `--emit obj|lib` and `--no-aot` (the target's JIT runner, from its kit) take
-`--target` too. `--emit obj` needs no kit, since nothing is linked; an
-executable, `--emit lib` and `--no-aot` need the target's kit, and coil says
-where to get one when it is missing.
+`--target` too. `--emit` needs no kit, since nothing is linked (but with
+`--runtime rust`, `--emit lib` takes the runtime from it). An executable and
+`--no-aot` need the target's kit, and coil says where to get one when it is
+missing. Instead of a kit, `CC` can name a C compiler for the target
+(`CC=aarch64-linux-gnu-gcc`), which links an executable for the glibc targets
+too.
 
 `coil targets --json` prints one object: `build_id`, `host`, `lld` (its path,
 or `""`), and `targets`, a list of `{ "triple", "dir", "ok", "reason" }`
