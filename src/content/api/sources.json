@@ -1,5 +1,5 @@
 {
-  "coil-stdlib": "cff44bb0c41ef887bbc5b4d15974e0e9642a5042",
+  "coil-stdlib": "0181c4aae53defaa0413aa197f5f6ce87e059b40",
   "coil-json": "4e91f651d6353097e92662352265a8a1cfdce54b",
   "coil-toml": "ab540479e25b092e5b90ae66a174946e6c7836c4",
   "coil-msgpack": "eb31542da0776e7603b555442979f90ecde8e426",
@@ -8,7 +8,7 @@
   "coil-url": "575ebd3850dcd9223d9da5b5e1b04f2feb361f81",
   "coil-tls": "5cea25cbef0ae08ad1b70fb0e1e8dd3d74d08a36",
   "coil-crypto": "1eac96d16b2ad3d3c170cf76952e837e80f938cf",
-  "coil-regex": "7784fa152b27854d4e2655649f0efa571f245dd8",
+  "coil-regex": "b3c33381a428766a53ac390aea59a3c6f62de5d3",
   "coil-deflate": "af98427aa6044ce39666ced7f53d627838b6772b",
   "coil-gzip": "17b75a04e78ab627f2552b323ab84aaeeeea3944",
   "coil-time": "6234dcab24f4fd5cc26bd37373e7645e3fb0791e",

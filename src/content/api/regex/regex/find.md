@@ -9,7 +9,7 @@ name: "find"
 signature: "fn find(Regex re, string subject) -> Result<Option<(int, int)>, RegexError>"
 import: "use regex::{find};"
 origin: "package"
-source: "https://github.com/ardax-corp/coil-regex/blob/7784fa152b27854d4e2655649f0efa571f245dd8/src/regex.coil#L765"
+source: "https://github.com/ardax-corp/coil-regex/blob/b3c33381a428766a53ac390aea59a3c6f62de5d3/src/regex.coil#L765"
 order: 5
 ---
 

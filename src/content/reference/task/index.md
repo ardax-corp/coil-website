@@ -7,7 +7,7 @@ kind: "module"
 name: "task"
 origin: "embedded"
 auto: false
-order: 22
+order: 29
 ---
 
 Tasks are cooperative: they run on the calling thread and switch only at
@@ -43,6 +43,7 @@ use task::{TaskError, Scope};
 | [`scope`](/docs/reference/task/fn.scope) | Runs `body` with a [`Scope`](/docs/reference/task/Scope) for starting child tasks, and returns its value once `body` and every child have finished. |
 | [`sleep`](/docs/reference/task/sleep) | Suspends the current task for at least `ms` milliseconds; other tasks run meanwhile. |
 | [`yield_now`](/docs/reference/task/yield_now) | Lets other ready tasks run before the current one continues. |
+| [`next_frame`](/docs/reference/task/next_frame) | Ends this frame of a loop that draws: call it once per turn of a `while` loop in `main` (or in a task) that updates and draws. |
 | [`timeout`](/docs/reference/task/timeout) | Runs `body` as a task and cancels it if it has not finished after `ms` milliseconds. |
 | [`shield`](/docs/reference/task/shield) | Runs `body` so that a cancel waits for it to finish instead of interrupting it. |
 | [`channel`](/docs/reference/task/fn.channel) | Creates a channel that holds up to `capacity` values. |

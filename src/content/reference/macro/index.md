@@ -7,7 +7,7 @@ kind: "module"
 name: "macro"
 origin: "embedded"
 auto: false
-order: 21
+order: 28
 ---
 
 Macros are Coil functions that run at compile time and return code. A derive

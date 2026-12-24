@@ -1,7 +1,7 @@
 ---
 title: "coil-regex"
 description: "PCRE2 regular expressions for coil. compile a pattern into a Regex, then match, find, capture, split and replace with its methods. Regex is also a text::Pattern, so the…"
-source: "https://github.com/ardax-corp/coil-regex/blob/7784fa152b27854d4e2655649f0efa571f245dd8/README.md"
+source: "https://github.com/ardax-corp/coil-regex/blob/b3c33381a428766a53ac390aea59a3c6f62de5d3/README.md"
 ---
 # coil-regex
 
@@ -76,4 +76,4 @@ coil --root src --root ../coil-stdlib/src --allow-dload pcre2-8 --dload-pin pcre
 
 ## License
 
-MIT — see [LICENSE](https://github.com/ardax-corp/coil-regex/tree/7784fa152b27854d4e2655649f0efa571f245dd8/LICENSE).
+MIT — see [LICENSE](https://github.com/ardax-corp/coil-regex/tree/b3c33381a428766a53ac390aea59a3c6f62de5d3/LICENSE).

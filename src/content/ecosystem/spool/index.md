@@ -1,7 +1,7 @@
 ---
 title: "spool"
 description: "Project and dependency manager for Coil: the high-level front end over the coil toolchain, shipped as one standalone executable."
-source: "https://github.com/ardax-corp/spool/blob/6726430ae67e47af7e5aa16dc6fa707b3e406bb5/README.md"
+source: "https://github.com/ardax-corp/spool/blob/1e11f05507de0de1769e8c3d507830ff2715234b/README.md"
 ---
 # spool
 
@@ -305,6 +305,11 @@ deps = true               # document and link the stdlib and packages
 accent = "#7c3aed"
 ```
 
+Each library is documented under its own names. A dependency imported under
+a `prefix` is passed as `--dep [<from>/]<name>:<prefix>`, so the docs that
+import it link `<prefix>::module` into it; `spool doc show <prefix>::…`
+finds its items under the prefix.
+
 ### Test and mutation reports
 
 `test` and `infect` run coil with `--json` and render its event stream
@@ -340,20 +345,47 @@ and `--workspace`; with an older one spool passes what it accepts.
 
 `add` and `remove` restore `coil.toml` and `coil.lock` if the install fails.
 
+### Memory strategy
+
+With a Coil compiler that supports memory strategies, select a policy in the
+root project's `coil.toml`. A project using the built-in tracing collector
+only needs `strategy = "gc"` under `[memory]`. A project with a registered
+allocator in the `policy` module can use the following settings.
+
+```toml
+[memory]
+strategy = "policy::Batch"
+allow = ["policy"]
+```
+
+Spool forwards the selection as `--memory` when compiling a program. Use a
+built-in key (`rc`, `arena`, `gc`, `none`), a registered name such as `batch`,
+or a qualified type. Coil resolves it in each program. An explicit `--memory`
+on a forwarded command such as `spool test` takes precedence. Put allocator
+arguments on the entry point in Coil using `#[allocator(Batch, size = 4096)]`.
+
+Selection alone grants no raw memory access. Each entry in `allow` produces
+`--allow-memory=MODULE` for that module and its children. Use `"*"` only
+when every module is trusted. Dependency manifests cannot grant access.
+
 ### Compile flags
 
 spool runs `coil` from the project root with:
 
 - `--root` for each `[module].roots` entry (default `./src`)
-- `--root .spool/deps` when dependencies are linked
-- `--root <stdlib>`: a manifest root that already is a stdlib (coil-stdlib
-  itself), else the project's `stdlib` dependency (see [The stdlib](#the-stdlib)).
-  A project without one compiles with no stdlib, and spool warns
-- `--root <checkout>/src` for each linked dependency, after the stdlib (see
-  [Linking](#linking))
+- with linked dependencies, each one as a package of its own:
+  `--package <name>=<checkout>/src`, `--dep <name>[:<prefix>]` for each of the
+  project's `[dependencies]`, and `--dep <from>/<name>[:<prefix>]` for each
+  dependency a package lists in its own `coil.toml`. The project sees only the
+  dependencies it lists, a prefixed one as `use <prefix>::module`; each
+  package resolves `use` with its own prefixes (see
+  [Modules](/docs/language/modules#packages))
+- without linked dependencies, `--root <stdlib>` when a manifest root is a
+  stdlib (coil-stdlib itself). A project without a stdlib compiles with none,
+  and spool warns
 - grants the manifest records: `[permissions]` (`read`, `write`, `net`,
-  `env`, `exec`, `exit` set to `true` give `--allow-<name>`, and
-  `all = true` gives `--allow-all`), the older `[env]
+  `env`, `exec`, `exit`, `libc` set to `true` give `--allow-<name>`, and
+  `all = true` gives `--allow-all`, which does not include `libc`), the older `[env]
   allow_exit/allow_ffi_exec`, `[ffi] allow` (`--allow-dload`), and `[ffi]
   search_paths` (`--ffi-search-path`). `[permissions] attach` and `[ffi]
   allow_attach` are accepted and ignored with a note: `Stream.attach` is gone,
@@ -393,8 +425,12 @@ spool runs `coil` from the project root with:
 
 A program needs a grant for each capability its `main` (or a test) can
 reach: reading or writing files, the network, environment variables,
-running programs (`exec`, for the built-in `process` module). coil names the
-missing flag when one is not granted:
+running programs (`exec`, for the built-in `process` module), and C or
+system libraries (`libc`, for `extern "c"`, `extern "CoreServices"`,
+`extern "kernel32"` blocks; they reach past every other grant, so `all`
+leaves it out). coil names the missing flag when one is not granted.
+`spool add` notes when a dependency's own `coil.toml` asks for `libc`: its
+`extern` blocks compile only once the project grants it too:
 
 ```toml
 [permissions]
@@ -438,6 +474,9 @@ local = { path = "../local" }
 - `trusted = true` lets that dependency's `dload` stems skip the sha256 pin
   (`--dload-trusted`, see [Compile flags](#compile-flags)). The stem still
   needs `[ffi] allow`.
+- `prefix = "NAME"` (one identifier) imports that dependency's modules under
+  `NAME`: `use NAME::io::sync`. The prefix is the project's alone; libraries
+  that use the same dependency keep their own spelling and share its types.
 
 Resolution walks the reachable graph: the project, its path deps, and every
 locked checkout's `coil.toml`. Compatible requirements unify. Incompatible
@@ -552,6 +591,7 @@ behind `.spool/deps/<name>`), never against the consumer:
 - a native (AOT) build also copies each shared native into `lib/` beside the
   exe (`target/lib/`): coil links an AOT exe's shared natives by name, and the
   loader looks beside the exe and in its `lib/`, not in the natives cache.
+  Windows looks only beside the exe, so there the copies go to `target/`.
   Copy `target/` as a whole to move the exe.
 
 These paths only locate files. Loading one still needs the consumer's
@@ -567,9 +607,9 @@ coil's `expected library at <checkout>/native/libtls.so`.
 
 `spool build` and `spool run` make one of two kinds of executable:
 
-- **native** (the default): `coil package` compiles the program to machine
-  code and links it with coil's runtime (`libcoil.a`, beside `coil`) using
-  the host C compiler (`cc`, or `$CC`). When the host cannot link one, coil
+- **native** (the default): `coil package` compiles the program and coil's
+  runtime to machine code and links them using the host C compiler (`cc`, or
+  `$CC`). When the host cannot link one, coil
   warns and packages the JIT runner instead. `--target` builds for another
   OS or CPU (see [Cross builds](#cross-builds)).
 - **jit**: the JIT runner with the compiled program inside (`coil package
@@ -577,7 +617,10 @@ coil's `expected library at <checkout>/native/libtls.so`.
 
 `[build] mode = "native"` or `"jit"` in `coil.toml` sets the project's mode;
 `--native` or `--jit` on `spool build` / `spool run` overrides it for one
-build. `spool doctor` reports whether the runtime and `cc` are there.
+build. `[build] runtime = "rust"` links a native build or a `lib` with coil's
+runtime library in Rust (`libcoil.a`, beside `coil`) instead of the runtime
+written in Coil. `spool doctor` reports whether that library and `cc` are
+there.
 
 ### Static natives
 

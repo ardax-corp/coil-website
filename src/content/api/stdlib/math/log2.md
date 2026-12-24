@@ -10,7 +10,7 @@ signature: "fn log2(float x) -> float"
 signatures: ["fn log2(float x) -> float","fn log2(float32 x) -> float32"]
 import: "use math::{log2};"
 origin: "stdlib"
-source: "https://github.com/ardax-corp/coil-stdlib/blob/cff44bb0c41ef887bbc5b4d15974e0e9642a5042/src/math.coil#L1080"
+source: "https://github.com/ardax-corp/coil-stdlib/blob/0181c4aae53defaa0413aa197f5f6ce87e059b40/src/math.coil#L1034"
 order: 6
 ---
 

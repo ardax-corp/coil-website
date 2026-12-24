@@ -7,7 +7,7 @@ kind: "module"
 name: "key_index"
 origin: "builtin"
 auto: false
-order: 18
+order: 25
 ---
 
 Built into the compiler.

@@ -19,7 +19,7 @@ loops are built on.
 Operator traits live in [`prelude::ops`](/docs/reference/prelude/ops) and
 small linear algebra ([`dot`](/docs/reference/prelude/math/dot), [`cross`](/docs/reference/prelude/math/cross), [`matmul`](/docs/reference/prelude/math/matmul), [`Matrix`](/docs/reference/prelude/math/Matrix)) in
 [`prelude::math`](/docs/reference/prelude/math); both are auto-imported too.
-Float functions such as `sin` and `sqrt` are the standard library's
+Float functions such as `sin` and [`sqrt`](/docs/reference/prelude/num/sqrt) are the standard library's
 [`math`](/packages/stdlib/reference/math) module, imported with `use`. The primitive types ([`int`](/docs/reference/types/int), [`string`](/docs/reference/types/string), …) are listed under
 [types](/docs/reference/types).
 
@@ -34,6 +34,7 @@ Built into the compiler.
 | [`prelude::thread`](/docs/reference/prelude/thread) |  |
 | [`prelude::ffi`](/docs/reference/prelude/ffi) |  |
 | [`prelude::hash`](/docs/reference/prelude/hash) |  |
+| [`prelude::num`](/docs/reference/prelude/num) |  |
 
 ## Types
 
@@ -44,6 +45,7 @@ Built into the compiler.
 | [`Vec`](/docs/reference/prelude/Vec) | A growable, heap-allocated vector of `T` values. |
 | [`Range`](/docs/reference/prelude/Range) | A lazy half-open range `start..end`: every value from `start` up to, but not including, `end`. |
 | [`RangeInclusive`](/docs/reference/prelude/RangeInclusive) | A lazy inclusive range `start..=end`: every value from `start` up to and including `end`. |
+| [`GeneratorStep`](/docs/reference/prelude/GeneratorStep) | A single resumption either yields an item or returns the final result. |
 
 ## Traits
 

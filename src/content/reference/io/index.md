@@ -7,7 +7,7 @@ kind: "module"
 name: "io"
 origin: "builtin"
 auto: false
-order: 6
+order: 12
 ---
 
 Everything in `io` is a [`Stream`](/docs/reference/io/Stream): a handle to a file, a standard stream or a
@@ -85,6 +85,8 @@ use io::{Stream, IoError};
 | [`write_from`](/docs/reference/io/write_from) | Writes `buf[offset..]` to `s` without waiting and returns how many bytes were written. |
 | [`wait_readable`](/docs/reference/io/wait_readable) | Waits until `s` is readable. |
 | [`wait_writable`](/docs/reference/io/wait_writable) | Waits until `s` is writable. |
+| [`wait_fd`](/docs/reference/io/wait_fd) | Waits until the OS descriptor `fd` has input: [`wait_readable`](/docs/reference/io/wait_readable) for a descriptor the program holds as a number, such as one it opened through `extern "c"` (an inotify or kqueue descriptor, a pipe). |
+| [`wait_handle`](/docs/reference/io/wait_handle) | Waits until the Windows waitable `HANDLE` `handle` is signalled (an event, the event of an overlapped `ReadDirectoryChangesW`, a change notification), as [`wait_fd`](/docs/reference/io/wait_fd) waits for a descriptor. |
 | [`await_readable`](/docs/reference/io/await_readable) | Older name of [`wait_readable`](/docs/reference/io/wait_readable); behaves exactly the same. |
 | [`await_writable`](/docs/reference/io/await_writable) | Older name of [`wait_writable`](/docs/reference/io/wait_writable); behaves exactly the same. |
 | [`drive`](/docs/reference/io/drive) | Deprecated: polls the registered IO waiters once and returns how many became ready. |

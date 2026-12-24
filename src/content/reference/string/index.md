@@ -7,7 +7,7 @@ kind: "module"
 name: "string"
 origin: "builtin"
 auto: false
-order: 11
+order: 17
 ---
 
 Strings are immutable UTF-8 text. Offsets in this module are byte offsets,
@@ -28,6 +28,12 @@ Import what you use (`use path::*` is not allowed):
 ```coil
 use string::{StringError, format};
 ```
+
+## Modules
+
+| Module | Description |
+|--------|-------------|
+| [`string::formatting`](/docs/reference/string/formatting) |  |
 
 ## Types
 

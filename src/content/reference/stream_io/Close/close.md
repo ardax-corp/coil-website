@@ -9,7 +9,7 @@ parent: "Close"
 signature: "fn close(S s) -> Result<unit, IoError>"
 import: "use stream_io::{Close};"
 origin: "embedded"
-source: "https://github.com/ardax-corp/coil-lang/blob/345d88e9c92d94501ac1982a9c61df704e950103/compiler/src/prelude/stream_io.coil#L50"
+source: "https://github.com/ardax-corp/coil-lang/blob/6f150218c6802505fb60170fdb097b0ccde8f344/compiler/src/prelude/stream_io.coil#L50"
 order: 0
 ---
 

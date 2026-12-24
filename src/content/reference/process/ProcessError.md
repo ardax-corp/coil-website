@@ -8,7 +8,7 @@ name: "ProcessError"
 signature: "enum ProcessError"
 import: "use process::{ProcessError};"
 origin: "embedded"
-source: "https://github.com/ardax-corp/coil-lang/blob/345d88e9c92d94501ac1982a9c61df704e950103/compiler/src/prelude/process.coil#L22"
+source: "https://github.com/ardax-corp/coil-lang/blob/6f150218c6802505fb60170fdb097b0ccde8f344/compiler/src/prelude/process.coil#L22"
 order: 1
 ---
 
@@ -18,7 +18,7 @@ Why a process call failed.
 
 ### `Spawn(IoError)` {#variant-spawn}
 
-The program could not be started: `IoError::NotFound` when there is
+The program could not be started: [`io::IoError::NotFound`](/docs/reference/io/IoError#variant-notfound) when there is
 no such program, `PermissionDenied` when it is not executable,
 `InvalidInput` for a NUL byte in the program, an argument or the
 environment.
@@ -29,4 +29,5 @@ Waiting for, reading from or signalling the child failed.
 
 ## See also
 
+- [`io::IoError`](/docs/reference/io/IoError)
 - [`Stdio`](/docs/reference/process/Stdio): Where a child's standard stream goes.

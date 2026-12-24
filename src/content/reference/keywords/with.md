@@ -1,33 +1,28 @@
 ---
 slug: "keywords/with"
 title: "with"
-description: "Sends a value into a coroutine as part of resume: resume h with value."
+description: "Start a generator with resume h. Once it has yielded, resume h with x delivers Some(x) to the suspended yield. Sending before the first yield panics. When the protocol guarantees a particular step, expect_yield() and expect_return() extract its payload and panic on the other variant."
 module: "keywords"
 kind: "keyword"
 name: "with"
 origin: "builtin"
 auto: true
-source: "https://github.com/ardax-corp/coil-lang/blob/345d88e9c92d94501ac1982a9c61df704e950103/compiler/src/builtin_docs/keywords.md#L918"
+source: "https://github.com/ardax-corp/coil-lang/blob/6f150218c6802505fb60170fdb097b0ccde8f344/compiler/src/builtin_docs/keywords.md#L968"
 order: 39
 ---
 
-Sends a value into a coroutine as part of `resume`: `resume h with value`.
-
-The value becomes the result of the `yield` the coroutine is suspended at.
+Start a generator with `resume h`. Once it has yielded, `resume h with x` delivers `Some(x)` to the suspended yield. Sending before the first yield panics. When the protocol guarantees a particular step, `expect_yield()` and `expect_return()` extract its payload and panic on the other variant.
 
 ```coil
-gen fn adder() {
-    let total = 0;
-    while true {
-        let n = yield total;
-        total = total + n;
-    }
+gen fn adder() -> coroutine<int, int, int> {
+    let n = yield 0;
+    return n.unwrap_or(0) + 1;
 }
 
 fn main() {
     let h = adder();
     resume h;
-    let now = resume h with 5; // 5
+    let six = (resume h with 5).expect_return();
 }
 ```
 

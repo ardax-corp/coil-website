@@ -8,7 +8,7 @@ name: "spawn"
 signature: "fn spawn<A, B>(A -> B f, A arg) -> Result<Thread<B>, ThreadError>"
 import: "use thread::{spawn};"
 origin: "builtin"
-source: "https://github.com/ardax-corp/coil-lang/blob/345d88e9c92d94501ac1982a9c61df704e950103/compiler/src/builtin_docs/thread.coil#L415"
+source: "https://github.com/ardax-corp/coil-lang/blob/6f150218c6802505fb60170fdb097b0ccde8f344/compiler/src/builtin_docs/thread.coil#L419"
 order: 11
 ---
 
@@ -20,8 +20,12 @@ its own heap: `arg` and the `use` captures of a closure are deep-copied
 to it, and the result is copied back by [`join`](/docs/reference/thread/join). Sendable values are
 numbers, strings, tuples, arrays, records, enums and class instances made
 of them, plus [`Sender`](/docs/reference/thread/Sender), [`Receiver`](/docs/reference/thread/Receiver), [`Mutex`](/docs/reference/thread/Mutex) and [`RwLock`](/docs/reference/thread/RwLock) handles, which
-stay shared. The typechecker rejects anything else; a value of a generic
-type that turns out not to be sendable is `Err(ThreadError::NotSendable)`.
+stay shared. A non-generic, fixed-arity top-level function can cross as
+`arg` or as a capture when you name it directly. For example, pass
+`spawn(worker, double)` where `worker` takes a `fn(int) -> int`.
+A fixed-arity closure can also be the argument, as in
+`spawn(worker, fn (int x) use (k) => x * k)`. Every capture must
+be sendable and taken by value.
 
 `spawn(f)` with no argument runs a function that takes none. When `main`
 returns, the program still waits for threads that were neither joined

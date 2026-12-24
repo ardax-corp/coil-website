@@ -8,7 +8,7 @@ name: "to_bytes"
 signature: "fn to_bytes(string s) -> Vec<byte>"
 import: "use string::{to_bytes};"
 origin: "builtin"
-source: "https://github.com/ardax-corp/coil-lang/blob/345d88e9c92d94501ac1982a9c61df704e950103/compiler/src/builtin_docs/string.coil#L109"
+source: "https://github.com/ardax-corp/coil-lang/blob/6f150218c6802505fb60170fdb097b0ccde8f344/compiler/src/builtin_docs/string.coil#L109"
 order: 4
 ---
 

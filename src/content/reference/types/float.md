@@ -8,7 +8,7 @@ name: "float"
 signature: "type float"
 origin: "builtin"
 auto: true
-source: "https://github.com/ardax-corp/coil-lang/blob/345d88e9c92d94501ac1982a9c61df704e950103/compiler/src/builtin_docs/types.coil#L70"
+source: "https://github.com/ardax-corp/coil-lang/blob/6f150218c6802505fb60170fdb097b0ccde8f344/compiler/src/builtin_docs/types.coil#L70"
 order: 1
 ---
 
@@ -25,7 +25,7 @@ infinities saturate). There is no direct cast between `float` and [`byte`](/docs
 go through [`int`](/docs/reference/types/int). Mixing [`int`](/docs/reference/types/int) and `float` in one operator is a type error.
 
 `float` implements [`Num`](/docs/reference/prelude/ops/Num), [`Ord`](/docs/reference/prelude/ops/Ord), [`Eq`](/docs/reference/prelude/ops/Eq) and [`Show`](/docs/reference/prelude/ops/Show), but not [`Integral`](/docs/reference/prelude/ops/Integral).
-Math functions such as `sqrt` and `sin` are in the standard library's
+Math functions such as [`sqrt`](/docs/reference/prelude/num/sqrt) and `sin` are in the standard library's
 [`math`](/packages/stdlib/reference/math) module (`use math::{sqrt};`).
 
 ## Examples
@@ -50,4 +50,5 @@ assert!(x.show() == "2.5");
 - [`Eq`](/docs/reference/prelude/ops/Eq)
 - [`Show`](/docs/reference/prelude/ops/Show)
 - [`Integral`](/docs/reference/prelude/ops/Integral)
+- [`sqrt`](/docs/reference/prelude/num/sqrt)
 - [`math`](/packages/stdlib/reference/math)

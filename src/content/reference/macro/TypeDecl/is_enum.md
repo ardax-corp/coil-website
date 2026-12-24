@@ -9,7 +9,7 @@ parent: "TypeDecl"
 signature: "pub fn is_enum() -> bool"
 import: "use macro::{TypeDecl};"
 origin: "embedded"
-source: "https://github.com/ardax-corp/coil-lang/blob/345d88e9c92d94501ac1982a9c61df704e950103/compiler/src/prelude/macro.coil#L446"
+source: "https://github.com/ardax-corp/coil-lang/blob/6f150218c6802505fb60170fdb097b0ccde8f344/compiler/src/prelude/macro.coil#L446"
 order: 3
 ---
 

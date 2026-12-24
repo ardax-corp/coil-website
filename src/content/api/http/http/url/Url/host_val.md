@@ -14,7 +14,7 @@ source: "https://github.com/ardax-corp/coil-http/blob/aa2ead6d2fd3e827f5346ed3a4
 order: 1
 ---
 
-The host (same as the `host` field).
+The host (same as the [`host`](/docs/reference/mem/host) field).
 
 Called on a `Url` value as `value.host_val(…)`.
 
@@ -24,6 +24,7 @@ Called on a `Url` value as `value.host_val(…)`.
 
 ## See also
 
+- [`mem::host`](/docs/reference/mem/host)
 - [`Url`](/packages/http/reference/http/url/Url): A parsed `http`, `https`, `ws` or `wss` URL.
 - [`Url::scheme_val`](/packages/http/reference/http/url/Url/scheme_val): The scheme (same as the `scheme` field).
 - [`Url::port_val`](/packages/http/reference/http/url/Url/port_val): The port (same as the `port` field).
