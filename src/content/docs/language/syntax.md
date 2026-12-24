@@ -561,7 +561,7 @@ Expression grammar uses a **Pratt parser** with atoms and operator precedence (s
 ### Atoms (primary forms)
 
 ```
-atom ::= match_expr
+atom ::= match_expr | if_expr
        | resume_expr | yield_expr
        | tuple_lit | array_lit | dict_lit
        | construct | call | instantiate
@@ -584,11 +584,18 @@ Primitive casts use postfix `expr as T` (`int` / `float` / `byte` / `bool`). `fl
 | Call | `f(args)` | Args are positional `expr` and/or named `name: expr` (positional prefix, then named; no positional after named). Includes user functions and FFI-wrapped extern fns |
 | Instantiate | `new Class(args)` | Class construction |
 | Match | `match expr '{' arm (',' arm)* '}'` | See patterns below |
+| If | `'if' expr block 'else' (block \| if_expr)` | A value when every branch ends in one: `let a = if v < 1 { 1 } else { 2 };`. A branch's value is its last expression with no `;`, a `match` included, and a branch may hold another value `if` |
 | Index | `expr '[' expr ']'` | Postfix |
 | Access | `expr '.' IDENT` | Postfix field access |
 | Resume | `resume expr ('with' expr)?` | Return a `GeneratorStep<Y, R>` |
 | Yield | `yield expr` | Suspend with an item and receive `Option<S>` |
 | Yield from | `yield from expr` | Forward items and sends, then evaluate to the child’s return value |
+
+A `{ … }` on its own is not an expression: `let a = { let b = 1; b };` reads
+the braces as a record literal. A value comes from an `if` branch, a `match`
+arm or a lambda body. A function returns its value with `return`: a value
+`if` as a function body's last expression, with no `return`, is a parse error
+(`E0001`, expected `;`). Write `return if v < 2 { 5 } else { 3 };`.
 
 ### Coroutines
 
