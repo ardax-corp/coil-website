@@ -9,7 +9,7 @@ name: "region_eq"
 signature: "fn region_eq(Vec<byte> a, int ao, Vec<byte> b, int bo, int n) -> bool"
 import: "use bytes::{region_eq};"
 origin: "stdlib"
-source: "https://github.com/ardax-corp/coil-stdlib/blob/cff44bb0c41ef887bbc5b4d15974e0e9642a5042/src/bytes.coil#L26"
+source: "https://github.com/ardax-corp/coil-stdlib/blob/0181c4aae53defaa0413aa197f5f6ce87e059b40/src/bytes.coil#L26"
 order: 1
 ---
 

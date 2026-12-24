@@ -9,7 +9,7 @@ name: "digit_val"
 signature: "fn digit_val(byte c) -> Option<int>"
 import: "use ascii::{digit_val};"
 origin: "stdlib"
-source: "https://github.com/ardax-corp/coil-stdlib/blob/cff44bb0c41ef887bbc5b4d15974e0e9642a5042/src/ascii.coil#L69"
+source: "https://github.com/ardax-corp/coil-stdlib/blob/0181c4aae53defaa0413aa197f5f6ce87e059b40/src/ascii.coil#L69"
 order: 9
 ---
 

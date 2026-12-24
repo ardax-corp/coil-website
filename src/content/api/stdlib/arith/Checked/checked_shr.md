@@ -10,7 +10,7 @@ parent: "Checked"
 signature: "fn checked_shr(S a, int n) -> Option<S>"
 import: "use arith::{Checked};"
 origin: "stdlib"
-source: "https://github.com/ardax-corp/coil-stdlib/blob/cff44bb0c41ef887bbc5b4d15974e0e9642a5042/src/arith.coil#L60"
+source: "https://github.com/ardax-corp/coil-stdlib/blob/0181c4aae53defaa0413aa197f5f6ce87e059b40/src/arith.coil#L64"
 order: 8
 ---
 

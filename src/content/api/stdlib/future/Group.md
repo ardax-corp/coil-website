@@ -9,13 +9,13 @@ name: "Group"
 signature: "shared class Group<T>"
 import: "use future::{Group};"
 origin: "stdlib"
-source: "https://github.com/ardax-corp/coil-stdlib/blob/cff44bb0c41ef887bbc5b4d15974e0e9642a5042/src/future.coil#L175"
+source: "https://github.com/ardax-corp/coil-stdlib/blob/0181c4aae53defaa0413aa197f5f6ce87e059b40/src/future.coil#L175"
 order: 1
 ---
 
 Tasks of one scope, handed back in the order they finish.
 
-`Task::join` waits for one particular task; [`Group::next`](/packages/stdlib/reference/future/Group/next) gives whichever
+[`task::Task::join`](/docs/reference/task/Task/join) waits for one particular task; [`Group::next`](/packages/stdlib/reference/future/Group/next) gives whichever
 finishes next, which is what every "first one wins" or "as they come"
 pattern needs. A child counts as finished when it returns, panics or is
 cancelled.
@@ -66,5 +66,6 @@ assert!(r.unwrap_or("") == "fast");
 
 ## See also
 
+- [`Task::join`](/docs/reference/task/Task/join)
 - [`Group::next`](/packages/stdlib/reference/future/Group/next)
 - [`Promise`](/packages/stdlib/reference/future/Promise): A one-shot value that some other code sets: the resolver side of a future.

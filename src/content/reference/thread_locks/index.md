@@ -7,7 +7,7 @@ kind: "module"
 name: "thread_locks"
 origin: "embedded"
 auto: false
-order: 26
+order: 35
 ---
 
 Written in Coil and shipped inside the compiler.

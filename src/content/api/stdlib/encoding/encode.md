@@ -9,7 +9,7 @@ name: "encode"
 signature: "fn encode(Vec<byte> data) -> string"
 import: "use encoding::{encode};"
 origin: "stdlib"
-source: "https://github.com/ardax-corp/coil-stdlib/blob/cff44bb0c41ef887bbc5b4d15974e0e9642a5042/src/encoding.coil#L49"
+source: "https://github.com/ardax-corp/coil-stdlib/blob/0181c4aae53defaa0413aa197f5f6ce87e059b40/src/encoding.coil#L49"
 order: 0
 ---
 

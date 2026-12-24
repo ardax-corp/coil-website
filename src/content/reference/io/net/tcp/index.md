@@ -7,7 +7,7 @@ kind: "module"
 name: "io::net::tcp"
 origin: "builtin"
 auto: false
-order: 9
+order: 15
 ---
 
 [`connect`](/docs/reference/io/net/tcp/connect) and [`connect_timeout`](/docs/reference/io/net/tcp/connect_timeout) try every address the host name resolves to

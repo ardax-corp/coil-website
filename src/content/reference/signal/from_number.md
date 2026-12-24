@@ -8,7 +8,7 @@ name: "from_number"
 signature: "fn from_number(int n) -> Signal"
 import: "use signal::{from_number};"
 origin: "embedded"
-source: "https://github.com/ardax-corp/coil-lang/blob/345d88e9c92d94501ac1982a9c61df704e950103/compiler/src/prelude/signal.coil#L72"
+source: "https://github.com/ardax-corp/coil-lang/blob/6f150218c6802505fb60170fdb097b0ccde8f344/compiler/src/prelude/signal.coil#L72"
 order: 4
 ---
 

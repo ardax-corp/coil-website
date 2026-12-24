@@ -9,7 +9,7 @@ parent: "Float32Buf"
 signature: "pub fn get(int i) -> float32"
 import: "use ffi_buffers::{Float32Buf};"
 origin: "embedded"
-source: "https://github.com/ardax-corp/coil-lang/blob/345d88e9c92d94501ac1982a9c61df704e950103/compiler/src/prelude/ffi_buffers.coil#L62"
+source: "https://github.com/ardax-corp/coil-lang/blob/6f150218c6802505fb60170fdb097b0ccde8f344/compiler/src/prelude/ffi_buffers.coil#L62"
 order: 3
 ---
 

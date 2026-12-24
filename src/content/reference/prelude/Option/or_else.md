@@ -9,7 +9,7 @@ parent: "Option"
 signature: "pub fn or_else(fn() -> Option<T> f) -> Option<T>"
 origin: "builtin"
 auto: true
-source: "https://github.com/ardax-corp/coil-lang/blob/345d88e9c92d94501ac1982a9c61df704e950103/compiler/src/prelude/core.coil#L98"
+source: "https://github.com/ardax-corp/coil-lang/blob/6f150218c6802505fb60170fdb097b0ccde8f344/compiler/src/prelude/core.coil#L123"
 order: 8
 ---
 

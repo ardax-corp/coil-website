@@ -8,7 +8,7 @@ name: "with_lock"
 signature: "fn with_lock<T, R>(Mutex<T> m, T -> (T, R) f) -> Result<R, LockError>"
 import: "use thread_locks::{with_lock};"
 origin: "embedded"
-source: "https://github.com/ardax-corp/coil-lang/blob/345d88e9c92d94501ac1982a9c61df704e950103/compiler/src/prelude/thread_locks.coil#L209"
+source: "https://github.com/ardax-corp/coil-lang/blob/6f150218c6802505fb60170fdb097b0ccde8f344/compiler/src/prelude/thread_locks.coil#L209"
 order: 5
 ---
 

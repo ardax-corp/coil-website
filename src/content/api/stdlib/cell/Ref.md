@@ -9,7 +9,7 @@ name: "Ref"
 signature: "shared class Ref<T>"
 import: "use cell::{Ref};"
 origin: "stdlib"
-source: "https://github.com/ardax-corp/coil-stdlib/blob/cff44bb0c41ef887bbc5b4d15974e0e9642a5042/src/cell.coil#L24"
+source: "https://github.com/ardax-corp/coil-stdlib/blob/0181c4aae53defaa0413aa197f5f6ce87e059b40/src/cell.coil#L24"
 order: 0
 ---
 

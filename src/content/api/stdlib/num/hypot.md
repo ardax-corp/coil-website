@@ -10,7 +10,7 @@ signature: "fn hypot(float a, float b) -> float"
 signatures: ["fn hypot(float a, float b) -> float","fn hypot(float32 a, float32 b) -> float32"]
 import: "use num::{hypot};"
 origin: "stdlib"
-source: "https://github.com/ardax-corp/coil-stdlib/blob/cff44bb0c41ef887bbc5b4d15974e0e9642a5042/src/num.coil#L269"
+source: "https://github.com/ardax-corp/coil-stdlib/blob/0181c4aae53defaa0413aa197f5f6ce87e059b40/src/num.coil#L269"
 order: 18
 ---
 
