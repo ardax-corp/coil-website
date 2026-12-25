@@ -146,7 +146,7 @@ as the public method that called them puts it right. Static methods and
 A `readonly class` can't change after `new`, so its invariant only needs
 checking once. It is checked after every `new`, in any module, at every
 [checking level](#checking-levels) except `off`, so it also holds in the
-default `-O2` build:
+release build:
 
 ```coil
 readonly class Window
@@ -169,7 +169,7 @@ merely trusts. A clause that holds is a fact it can build on:
 - **`ensures result >= 0`.** A clause that only puts a floor of zero or
   more under `result` (`result >= 0`, `result > -1`, `0 <= result`) is
   checked at every level except `off`, like a readonly class's invariant,
-  so it holds in the default `-O2` build too. A local set from the call
+  so it holds in a release build too. A local set from the call
   (`let n = count(v);`) is known to be non-negative until it is assigned
   again, and once the function is inlined its check bounds the result, so
   range checks on it fold the same way. A longer clause
@@ -179,8 +179,35 @@ merely trusts. A clause that holds is a fact it can build on:
   check at all: the loop test already rules out every index it would
   reject. A guard does the same: under `if j + 2 < len`, with `j` known
   non-negative, neither `get(j)` nor `get(j + 2)` checks again.
+- **Checks a clause covers.** Past a checked `requires n >= 1`, the body's
+  own `if n < 1 { … }` can never be taken, so it goes, and `n > 0` is
+  always true. The same goes for a caller's test of what a callee ensures:
+  after `let p = pos(x);` with `pos` ending in `ensures result > 0`,
+  `if p <= 0` goes, whether `pos` is inlined or not.
 
-`--contracts off` turns off the checks and the first two facts together.
+`--contracts off` turns off the checks and the facts together.
+
+The compiler also tells you about such a test, at every level, since the
+clause says the case cannot happen whether or not it is checked:
+
+```text
+Warning: [E0157] this check never holds
+   │
+ 9 │     requires n >= 1
+   │     ───────┬───────
+   │            ╰── `requires n >= 1` covers it
+11 │     if n < 1 {
+   │        ──┬──
+   │          ╰── never true
+   │
+   │ Help: remove the check, or the clause if the check should stay
+```
+
+The warning is narrow on purpose, so it never names a test that can go
+either way: it looks at `int` parameters and at locals set from a call of
+a function in the same module, at clauses and tests that compare one name
+with a number, and at the `if`s among the function's own statements up to
+the first one that may change the name.
 
 ## Trait methods
 
@@ -226,11 +253,11 @@ error. A failed trait clause is reported at the impl method.
 
 | Level | Checks | Default for |
 |-------|--------|-------------|
-| `all` | every clause | `coil test`, `-O0`, `-O1`, `-Og` |
-| `requires` | `requires`, readonly class invariants and `ensures` floors on `result` | `-O2` and above (the default build) |
+| `all` | every clause | the `dev` [profile](/docs/language/cli#build-profiles) (`coil run`, `coil test`) |
+| `requires` | `requires`, readonly class invariants and `ensures` floors on `result` | the `release` and `size` profiles (`coil package`) |
 | `off` | nothing | |
 
-`requires` stays on in optimised builds because it is a cheap check at a
+`requires` stays on in release builds because it is a cheap check at a
 library's edge that protects it from bad input. Clauses that are not compiled
 in are not checked for effects either.
 

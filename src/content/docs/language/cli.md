@@ -43,15 +43,32 @@ subcommand they go after it: `coil compile --root ../coil-stdlib/src app.coil`.
 | `--dep [FROM/]NAME[:PREFIX]` | The project (or package FROM) imports package NAME, under PREFIX when given: `use PREFIX::module` (repeatable). |
 | `-A`, `--allow-read`, `--allow-write`, `--allow-net`, `--allow-env`, `--allow-exit` | Grant host access. A program gets none by default, and the compiler names the flag it is missing. See [Permissions](/docs/language/permissions). |
 | `--allow-dload STEM` with `--dload-pin STEM=SHA256` or `--dload-trusted STEM` | Allow loading a native library at run time. See [Calling C](/docs/manual/tutorial/16-ffi). |
-| `-O0` … `-O3`, `-Os`, `-Og` | Optimization level; `-O2` by default. |
-| `-g0`, `-g1`, `-g2` | How much debug information to keep. `-g2` (the default) gives panics full locations and is needed by `coil debug` and coverage. `--strip-debug` is `-g0`. |
-| `--contracts all\|requires\|off` | Which [contract](/docs/language/contracts) checks run. |
+| `--release`, `--profile dev\|release\|size` | [Build profile](#build-profiles): `dev` by default (every optimization, every contract checked, full debug info); `release` for shipping (only `requires` checked, names and lines for backtraces; the default for `coil package`); `size` for smaller code. |
+| `-g0`, `-g1`, `-g2` | How much debug information to keep. `-g2` (the default in the dev profile) gives panics full locations and is needed by `coil debug` and coverage. `--strip-debug` is `-g0`. |
+| `--contracts all\|requires\|off` | Which [contract](/docs/language/contracts) checks run (default: the profile's). |
 | `--auto-par on\|off` | Automatic fork-join of pure recursive calls and counted loops (`on` by default). `off` keeps a program sequential, for example for fair benchmark timing. |
-| `--mir` | With `coil <file.coil>` or `coil run`: run on the [MIR interpreter](/docs/language/native-code#the-mir-interpreter) instead of native code. A source file runs at `-O0` unless `-O` says otherwise. |
-| `--fold-calls on\|off` | Compute pure calls with constant arguments at compile time (`on` by default at `-O2` and above). |
+| `--mir` | With `coil <file.coil>` or `coil run`: run on the [MIR interpreter](/docs/language/native-code#the-mir-interpreter) instead of native code. A source file runs as lowered, unoptimized, unless a profile is given. |
+| `--fold-calls on\|off` | Compute pure calls with constant arguments at compile time (`on` by default). |
 | `--clone-budget N` | Most per-type clones of generic code one compile makes (4096 by default). Going past it stops the compile (error E0804). `0` makes no clones at all, so every call uses the generic's shared body, for testing those bodies. |
 | `--comptime-read PATH`, `--comptime-net HOST`, … | What [compile-time code](/docs/language/comptime) may touch. |
 | `--no-build-cache` | Compile even if the [build cache](#build-cache) holds the program. |
+
+## Build profiles {#build-profiles}
+
+A profile says how a program is built. Every profile runs every
+optimization; they differ in which [contracts](/docs/language/contracts)
+are checked and how much a panic can report:
+
+| Profile | Contracts | Debug info | Default for |
+|---------|-----------|------------|-------------|
+| `dev` | all | `-g2` | `coil`, `coil run`, `coil compile`, `coil test` |
+| `release` | `requires` | `-g1` | `coil package` |
+| `size` | `requires` | `-g1` | (smaller code, for size-bound targets) |
+
+`--release` is `--profile release`. `--contracts` and `-g` still change one
+part of a profile. A project's own profiles live in its `coil.toml` as
+`[profile.NAME]` tables, which [spool](/ecosystem/spool) turns into these
+flags.
 
 ## Examples
 

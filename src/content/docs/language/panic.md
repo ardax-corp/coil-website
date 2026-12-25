@@ -65,8 +65,9 @@ panic: boom: x too large
   ... repeated 2 more times
 ```
 
-`coil`, `coil compile` and `coil test` default to `-g2`; `-Os` and
-`coil package` default to `-g1`. `--strip-debug` is the same as `-g0`. The
+`coil`, `coil compile` and `coil test` default to `-g2` (the `dev`
+[profile](/docs/language/cli#build-profiles)); the `release` and `size`
+profiles, and so `coil package`, default to `-g1`. `--strip-debug` is the same as `-g0`. The
 level never changes what the program does, only what a panic can report.
 `defer` blocks still run when a panic unwinds at every level.
 

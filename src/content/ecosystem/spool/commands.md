@@ -10,8 +10,8 @@ order: 1
 Project:
   spool new <name> [--lib] [--no-git]
   spool init [--name N] [--lib] [--no-git]
-  spool build [-o PATH] [-O LEVEL]
-  spool run [-O LEVEL] [-- ARGS...]
+  spool build [-o PATH] [--release | --profile NAME]
+  spool run [--release | --profile NAME] [-- ARGS...]
   spool check
   spool clean [--all]
 

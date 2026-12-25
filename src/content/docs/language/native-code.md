@@ -228,7 +228,8 @@ than native code. It runs:
   forever;
 - `--cow-report`, on `coil <file.coil>` and `coil run`;
 - `--mir` on `coil <file.coil>` and `coil run`, and `coil test --engine mir`,
-  when you ask for it. A source file runs at `-O0` unless you pass `-O`;
+  when you ask for it. A source file runs unoptimized unless you pass a
+  profile (`--release`, `--profile NAME`);
 - a program with a function native code refuses, which `coil <file.coil>` and
   `coil run` warn about.
 
