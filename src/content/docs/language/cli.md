@@ -49,7 +49,7 @@ subcommand they go after it: `coil compile --root ../coil-stdlib/src app.coil`.
 | `--auto-par on\|off` | Automatic fork-join of pure recursive calls and counted loops (`on` by default). `off` keeps a program sequential, for example for fair benchmark timing. |
 | `--mir` | With `coil <file.coil>` or `coil run`: run on the [MIR interpreter](/docs/language/native-code#the-mir-interpreter) instead of native code. A source file runs at `-O0` unless `-O` says otherwise. |
 | `--fold-calls on\|off` | Compute pure calls with constant arguments at compile time (`on` by default at `-O2` and above). |
-| `--clone-budget N` | Most per-type clones of generic code one compile makes (4096 by default). Past it a ground call uses the generic's shared body (warning E0804). |
+| `--clone-budget N` | Most per-type clones of generic code one compile makes (4096 by default). Going past it stops the compile (error E0804). `0` makes no clones at all, so every call uses the generic's shared body, for testing those bodies. |
 | `--comptime-read PATH`, `--comptime-net HOST`, … | What [compile-time code](/docs/language/comptime) may touch. |
 | `--no-build-cache` | Compile even if the [build cache](#build-cache) holds the program. |
 
