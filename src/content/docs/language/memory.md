@@ -636,8 +636,8 @@ intent and fails the build when a later change breaks it.
 
 ## Switches
 
-Early freeing follows the optimization level: on at `-O1` and above, off
-at `-O0` and `-Og`, where frames should match the source for the debugger.
+Early freeing is on in every build profile and off under `coil debug`,
+where frames should match the source for the debugger.
 These flags change the defaults, for measuring and debugging:
 
 | Flag | Effect |

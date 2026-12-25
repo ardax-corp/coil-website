@@ -95,22 +95,20 @@ returns: specializing code that only panics gains nothing.
 
 ## Limits
 
-Each optimization level has an inline cost limit. A function is inlined
-when its body is under it. Hints raise the limit as a multiple of the
-level's own, and the multiples grow with the level:
+Each [build profile](/docs/language/cli#build-profiles) has an inline cost
+limit. A function is inlined when its body is under it. Hints raise the
+limit as a multiple of the profile's own:
 
-| Level | Base limit | Hot by spreading | `#[inline]` | `#[hot]` |
-|-------|------------|------------------|-------------|----------|
-| `-O1` | 25 | 2x (50) | 3x (75) | 5x (125) |
-| `-O2` (default) | 100 | 2x (200) | 3x (300) | 5x (500) |
-| `-O3` | 200 | 4x (800) | 5x (1000) | 10x (2000) |
-| `-Os` | 40 | 1x (40) | 2x (80) | 3x (120) |
+| Profile | Base limit | Hot by spreading | `#[inline]` | `#[hot]` |
+|---------|------------|------------------|-------------|----------|
+| `dev`, `release` | 100 | 2x (200) | 3x (300) | 5x (500) |
+| `size` | 40 | 1x (40) | 2x (80) | 3x (120) |
 
 "Hot by spreading" is a callee of a `#[hot]` function or a method of a
 `#[hot]` method's class, and also the limit for calls inside a hot function.
-Calls into another module use a separate limit, 100 at `-O2` and `-Os` and
-200 at `-O3`, raised by the same multiples. `-O0` and `-Og` inline nothing,
-so there only `#[inline(always)]` takes effect.
+Calls into another module use a separate limit, 100, raised by the same
+multiples. `coil debug` inlines nothing, so there only `#[inline(always)]`
+takes effect.
 
 ## Inferred cold code
 
