@@ -8,7 +8,7 @@ name: "var"
 signature: "fn var(string name) -> Result<string, EnvError>"
 import: "use env::{var};"
 origin: "builtin"
-source: "https://github.com/ardax-corp/coil-lang/blob/6f150218c6802505fb60170fdb097b0ccde8f344/compiler/src/builtin_docs/env.coil#L64"
+source: "https://github.com/ardax-corp/coil-lang/blob/45b23eba60c59fb54f77df4ecf35be63a0590e71/compiler/src/builtin_docs/env.coil#L64"
 order: 2
 ---
 

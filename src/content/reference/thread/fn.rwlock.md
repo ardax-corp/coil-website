@@ -8,7 +8,7 @@ name: "rwlock"
 signature: "fn rwlock<T>(T initial) -> Result<RwLock<T>, LockError>"
 import: "use thread::{rwlock};"
 origin: "builtin"
-source: "https://github.com/ardax-corp/coil-lang/blob/6f150218c6802505fb60170fdb097b0ccde8f344/compiler/src/builtin_docs/thread.coil#L786"
+source: "https://github.com/ardax-corp/coil-lang/blob/45b23eba60c59fb54f77df4ecf35be63a0590e71/compiler/src/builtin_docs/thread.coil#L786"
 order: 25
 ---
 

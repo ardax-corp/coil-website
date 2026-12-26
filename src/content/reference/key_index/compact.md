@@ -8,7 +8,7 @@ name: "compact"
 signature: "fn compact(Vec<int> table, Vec<int> hashes, Vec<int> live) -> int"
 import: "use key_index::{compact};"
 origin: "builtin"
-source: "https://github.com/ardax-corp/coil-lang/blob/6f150218c6802505fb60170fdb097b0ccde8f344/compiler/src/builtin_docs/key_index.coil#L38"
+source: "https://github.com/ardax-corp/coil-lang/blob/45b23eba60c59fb54f77df4ecf35be63a0590e71/compiler/src/builtin_docs/key_index.coil#L38"
 order: 5
 ---
 

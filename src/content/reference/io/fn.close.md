@@ -8,7 +8,7 @@ name: "close"
 signature: "fn close(Stream s) -> Result<unit, IoError>"
 import: "use io::{close};"
 origin: "builtin"
-source: "https://github.com/ardax-corp/coil-lang/blob/6f150218c6802505fb60170fdb097b0ccde8f344/compiler/src/builtin_docs/io.coil#L403"
+source: "https://github.com/ardax-corp/coil-lang/blob/45b23eba60c59fb54f77df4ecf35be63a0590e71/compiler/src/builtin_docs/io.coil#L403"
 order: 11
 ---
 

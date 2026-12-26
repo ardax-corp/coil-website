@@ -8,7 +8,7 @@ name: "load64"
 signature: "fn load64(int addr) -> int"
 import: "use mem::raw::{load64};"
 origin: "builtin"
-source: "https://github.com/ardax-corp/coil-lang/blob/6f150218c6802505fb60170fdb097b0ccde8f344/compiler/src/builtin_docs/mem/raw.coil#L33"
+source: "https://github.com/ardax-corp/coil-lang/blob/45b23eba60c59fb54f77df4ecf35be63a0590e71/compiler/src/builtin_docs/mem/raw.coil#L33"
 order: 3
 ---
 

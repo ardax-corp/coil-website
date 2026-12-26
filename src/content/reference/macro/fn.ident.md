@@ -8,7 +8,7 @@ name: "ident"
 signature: "fn ident(string name) -> Ident"
 import: "use macro::{ident};"
 origin: "embedded"
-source: "https://github.com/ardax-corp/coil-lang/blob/6f150218c6802505fb60170fdb097b0ccde8f344/compiler/src/prelude/macro.coil#L91"
+source: "https://github.com/ardax-corp/coil-lang/blob/45b23eba60c59fb54f77df4ecf35be63a0590e71/compiler/src/prelude/macro.coil#L91"
 order: 17
 ---
 

@@ -8,7 +8,7 @@ name: "select_bits"
 signature: "fn select_bits(I64x2 mask, I64x2 yes, I64x2 no) -> I64x2"
 import: "use simd::{select_bits};"
 origin: "embedded"
-source: "https://github.com/ardax-corp/coil-lang/blob/6f150218c6802505fb60170fdb097b0ccde8f344/compiler/src/prelude/simd.coil#L478"
+source: "https://github.com/ardax-corp/coil-lang/blob/45b23eba60c59fb54f77df4ecf35be63a0590e71/compiler/src/prelude/simd.coil#L478"
 order: 47
 ---
 

@@ -8,7 +8,7 @@ name: "buffer_copy_from"
 signature: "fn buffer_copy_from<T>(Mutex<int> cells, Vec<T> src, int offset, int kind)"
 origin: "builtin"
 auto: true
-source: "https://github.com/ardax-corp/coil-lang/blob/6f150218c6802505fb60170fdb097b0ccde8f344/compiler/src/builtin_docs/prelude/thread.coil#L297"
+source: "https://github.com/ardax-corp/coil-lang/blob/45b23eba60c59fb54f77df4ecf35be63a0590e71/compiler/src/builtin_docs/prelude/thread.coil#L297"
 order: 24
 ---
 

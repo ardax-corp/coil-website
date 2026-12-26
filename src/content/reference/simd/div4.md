@@ -8,7 +8,7 @@ name: "div4"
 signature: "fn div4(F64x4 a, F64x4 b) -> F64x4"
 import: "use simd::{div4};"
 origin: "embedded"
-source: "https://github.com/ardax-corp/coil-lang/blob/6f150218c6802505fb60170fdb097b0ccde8f344/compiler/src/prelude/simd.coil#L219"
+source: "https://github.com/ardax-corp/coil-lang/blob/45b23eba60c59fb54f77df4ecf35be63a0590e71/compiler/src/prelude/simd.coil#L219"
 order: 24
 ---
 
