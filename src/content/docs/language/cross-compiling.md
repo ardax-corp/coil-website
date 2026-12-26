@@ -1,6 +1,6 @@
 ---
 title: "Cross-compiling: `--target`"
-description: "Build a native executable for Windows, macOS or another Linux from any machine, with no C compiler or SDK: coil links it with lld and a link kit for the target, which spool installs."
+description: "Build a native executable for Windows, macOS or another Linux, or a library for an Android or iOS app or a WebAssembly page, from any machine, with no C compiler or SDK: coil links it with lld and a link kit for the target, which spool installs."
 ---
 
 # Cross-compiling
@@ -26,7 +26,10 @@ spool build --target x86_64-pc-windows-gnu   # target/x86_64-pc-windows-gnu/app.
 | `x86_64-pc-windows-gnu` | from any machine | a Windows `.exe` (UCRT) |
 | `aarch64-apple-darwin` | from any machine | Apple silicon, ad-hoc signed |
 | `x86_64-apple-darwin` | from any machine | Intel Macs, ad-hoc signed |
-| `wasm32-wasip1` | from any machine | one `.wasm`: coil's interpreter with the program inside, for wasmtime or Node; no native libraries |
+| `aarch64-linux-android`, `x86_64-linux-android` | from any machine | `--emit shared`: the `.so` an Android app loads (API 28 and later); see [Android, iOS and the browser](/docs/language/mobile-and-web#android) |
+| `aarch64-apple-ios`, `aarch64-apple-ios-sim` | from any machine, no kit | `--emit lib`: a static library Xcode links into the app; see [iOS](/docs/language/mobile-and-web#ios) |
+| `wasm32-wasip1` | from any machine | one `.wasm` for wasmtime, Node or a WASI shim; C linked into it with `--link-static` |
+| `wasm32-unknown-emscripten` | from any machine, with emsdk | a page, its script and `.wasm` that run the program on a canvas; see [the browser](/docs/language/mobile-and-web#the-browser) |
 | `x86_64-unknown-linux-gnu`, `aarch64-unknown-linux-gnu` | on that Linux only | the host build, linked with `cc` against the system's glibc; from elsewhere, use the musl target |
 | `x86_64-pc-windows-msvc` | on Windows only | Microsoft's libraries cannot be shipped in a kit; from elsewhere, use `x86_64-pc-windows-gnu` |
 
