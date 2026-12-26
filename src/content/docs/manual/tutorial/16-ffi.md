@@ -189,6 +189,7 @@ on Windows, all in Coil (see [chapter 10](/docs/manual/tutorial/10-files-and-io#
 | `string` | `const char *` (NUL-terminated UTF-8; C must not keep the pointer) |
 | `int8` … `uint64` | the fixed-size integer types (an `int` in Coil: an argument is cut to the C type, a result widened back) |
 | `ptr` | `void *`; a `Vec<int>` or `Vec<float>` given to one is C's `int64_t *` or `double *`, its elements themselves |
+| `ptr<int32>`, `ptr<Point>`, `ptr<ptr<uint8>>`, … | `int32_t *`, `Point *`, `uint8_t **`, …: a C pointer to that type (see [Typed pointers](#typed-pointers)) |
 | `Vec<float32>` | `float *` (its elements themselves, see [Buffers](#buffers)) |
 | `Vec<int32>`, `Vec<uint16>`, … (any sized integer but `byte`) | `int32_t *`, `uint16_t *`, …: a packed C array, C's changes copied back |
 | `readonly Vec<uint32>`, … | `const uint32_t *`, nothing copied back |
@@ -571,7 +572,87 @@ fn main() {
 The struct can go by value, by pointer or in a `readonly Vec` too. A `mut`
 argument writes back its other fields and leaves the lent ones as they were.
 A struct with such fields cannot be a result, and a `Vec` of them must be
-`readonly`. A field that holds an address C gave you stays `ptr`.
+`readonly`. A field that holds an address C gave you is a `ptr`, or a
+`ptr<T>` when you know what it points at.
+
+## Typed pointers
+
+`ptr` is C's `void *`. When C hands you a pointer to something you know,
+write the type it points at: `ptr<T>`, where `T` is a sized integer, `int`,
+`float`, `float32`, `bool`, `byte`, an `extern struct`, `ptr` or another
+`ptr<T>`. A `ptr<T>` passes exactly as a `ptr` does; the difference is in
+Coil, where a `ptr<int32>` goes only where a `ptr<int32>` is expected, so a
+pointer cannot reach the wrong function by mistake.
+
+```c
+typedef struct Node { int32_t value; struct Node *next; } Node;
+Node *list_head(void);
+void list_free(void *p);
+```
+
+```coil ignore
+extern struct Node {
+    value: int32,
+    next: ptr<Node>,
+};
+
+extern "list" {
+    fn list_head() -> ptr<Node>;
+    fn list_free(ptr p);
+}
+
+fn main() {
+    let head = list_head();
+    list_free(head as ptr);
+}
+```
+
+A struct field can point at its own struct, as `next` does. `as` turns a
+`ptr<T>` into a `ptr` and a `ptr` into any `ptr<T>`; two typed pointers
+convert only through `ptr` (`p as ptr as ptr<uint8>`), as in C.
+
+### Reading and writing through a pointer
+
+| Call | C |
+|------|---|
+| `p.read()` | `*p`: an `int` for a sized integer, `float`, `float32`, `bool`, `byte`, a pointer, or a struct's record |
+| `p.write(v)` | `*p = v`, cut to the C type's width |
+| `p.at(i)` | `p + i`, counted in elements |
+| `p.is_null()` | `p == NULL` |
+| `ptr::null() as ptr<T>` | `(T *)NULL` |
+
+```c
+int32_t *counter(void);
+Node *list_head(void);
+```
+
+```coil ignore
+extern "list" {
+    fn counter() -> ptr<int32>;
+    fn list_head() -> ptr<Node>;
+}
+
+fn main() {
+    let count = counter();
+    count.write(count.read() + 1);
+
+    let node = list_head();
+    let total = 0;
+    while !node.is_null() {
+        let n = node.read();
+        total += n.value;
+        node = n.next;
+    }
+}
+```
+
+A struct is read and written field by field, in the target's layout, so
+its fields must be numbers, bools, pointers or structs of those. Read a
+`char *` field as a `ptr<byte>`. Nothing checks a pointer: like `*p` in C,
+reading through a dangling or wrong one is undefined, so `read`, `write` and
+`at` need the grant that `extern` blocks take (`--allow-libc` or an
+`--allow-dload`) or `--allow-memory`. Pointer fields take the target's
+size, 4 bytes on wasm32 and 8 on 64-bit targets, as C lays them out.
 
 ## C function pointers
 
