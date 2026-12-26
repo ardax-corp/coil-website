@@ -8,7 +8,7 @@ name: "mul4"
 signature: "fn mul4(F64x4 a, F64x4 b) -> F64x4"
 import: "use simd::{mul4};"
 origin: "embedded"
-source: "https://github.com/ardax-corp/coil-lang/blob/6f150218c6802505fb60170fdb097b0ccde8f344/compiler/src/prelude/simd.coil#L210"
+source: "https://github.com/ardax-corp/coil-lang/blob/45b23eba60c59fb54f77df4ecf35be63a0590e71/compiler/src/prelude/simd.coil#L210"
 order: 23
 ---
 

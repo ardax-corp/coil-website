@@ -8,7 +8,7 @@ name: "try_recv"
 signature: "fn try_recv<T>(Receiver<T> rx) -> Result<T, ChannelError>"
 import: "use thread::{try_recv};"
 origin: "builtin"
-source: "https://github.com/ardax-corp/coil-lang/blob/6f150218c6802505fb60170fdb097b0ccde8f344/compiler/src/builtin_docs/thread.coil#L612"
+source: "https://github.com/ardax-corp/coil-lang/blob/45b23eba60c59fb54f77df4ecf35be63a0590e71/compiler/src/builtin_docs/thread.coil#L612"
 order: 18
 ---
 

@@ -8,7 +8,7 @@ name: "fetch_add64"
 signature: "fn fetch_add64(int addr, int delta) -> int"
 import: "use mem::raw::{fetch_add64};"
 origin: "builtin"
-source: "https://github.com/ardax-corp/coil-lang/blob/6f150218c6802505fb60170fdb097b0ccde8f344/compiler/src/builtin_docs/mem/raw.coil#L62"
+source: "https://github.com/ardax-corp/coil-lang/blob/45b23eba60c59fb54f77df4ecf35be63a0590e71/compiler/src/builtin_docs/mem/raw.coil#L62"
 order: 9
 ---
 

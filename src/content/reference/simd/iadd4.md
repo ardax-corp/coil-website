@@ -8,7 +8,7 @@ name: "iadd4"
 signature: "fn iadd4(I64x4 a, I64x4 b) -> I64x4"
 import: "use simd::{iadd4};"
 origin: "embedded"
-source: "https://github.com/ardax-corp/coil-lang/blob/6f150218c6802505fb60170fdb097b0ccde8f344/compiler/src/prelude/simd.coil#L272"
+source: "https://github.com/ardax-corp/coil-lang/blob/45b23eba60c59fb54f77df4ecf35be63a0590e71/compiler/src/prelude/simd.coil#L272"
 order: 29
 ---
 

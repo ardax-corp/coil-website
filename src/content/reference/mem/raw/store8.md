@@ -8,7 +8,7 @@ name: "store8"
 signature: "fn store8(int addr, int v)"
 import: "use mem::raw::{store8};"
 origin: "builtin"
-source: "https://github.com/ardax-corp/coil-lang/blob/6f150218c6802505fb60170fdb097b0ccde8f344/compiler/src/builtin_docs/mem/raw.coil#L36"
+source: "https://github.com/ardax-corp/coil-lang/blob/45b23eba60c59fb54f77df4ecf35be63a0590e71/compiler/src/builtin_docs/mem/raw.coil#L36"
 order: 4
 ---
 

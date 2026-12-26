@@ -8,7 +8,7 @@ name: "push_word"
 signature: "fn push_word(Vec<byte> out, byte c, int v)"
 import: "use string::formatting::{push_word};"
 origin: "embedded"
-source: "https://github.com/ardax-corp/coil-lang/blob/6f150218c6802505fb60170fdb097b0ccde8f344/compiler/src/prelude/string/formatting.coil#L169"
+source: "https://github.com/ardax-corp/coil-lang/blob/45b23eba60c59fb54f77df4ecf35be63a0590e71/compiler/src/prelude/string/formatting.coil#L169"
 order: 10
 ---
 
