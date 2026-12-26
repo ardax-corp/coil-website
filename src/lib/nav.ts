@@ -110,6 +110,7 @@ export const groups: NavGroup[] = [
       { id: "language/signals", label: "Signals", hint: "Ctrl+C, `SIGTERM` and other signals: a handler, a clean stop with every `defer` run, and child processes." },
       { id: "language/native-code", label: "Native code", hint: "The JIT, compiled archives, native executables from `coil package` and the MIR interpreter." },
       { id: "language/cross-compiling", label: "Cross-compiling", hint: "`--target`: Windows, macOS and static Linux executables from any machine." },
+      { id: "language/mobile-and-web", label: "Android, iOS and the browser", hint: "An Android app's `.so`, an iOS app's static library, a WebAssembly page on a canvas." },
       { id: "language/memory", label: "Memory", hint: "Reference counts, copy-on-write, early freeing and the cycle collector." },
       { id: "language/memory-strategies", label: "Memory strategies", hint: "`#[memory(…)]`: reference counts, an arena or a tracing collector; arena regions and `#[no_alloc]`." },
       { id: "language/permissions", label: "Permissions", hint: "`--allow-read`, `--allow-net` and the reachability check." },

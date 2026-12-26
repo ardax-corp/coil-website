@@ -201,13 +201,17 @@ program). It needs `coil-embed.wasm`, the WebAssembly runner, in
 releases publish it as `coil-embed-wasm32-wasip1.wasm`, and `--runner PATH`
 names another copy.
 
+A program's `extern fn`s are exports of the module, which a host calls
+after `main` returns, and [the browser](/docs/language/mobile-and-web#the-browser)
+has its own target, `wasm32-unknown-emscripten`.
+
 What a WASI program cannot do:
 
 | Area | On wasm32-wasip1 |
 |------|------------------|
 | Files | Only in directories the host opens for it (`wasmtime --dir .`); no symlinks. |
 | Threads | No OS threads. A `thread::spawn` job runs on the one thread when something waits for it (`join`, a `recv` on an empty channel, the end of `main`); a wait nothing can satisfy fails instead of hanging. Auto-par runs sequentially. Tasks work. |
-| FFI | No native libraries: an FFI call fails. `--ffi-native`, `--link-static`, `--link-arg` and `--emit` are refused for this target. |
+| FFI | No shared libraries: C is linked into the module (`--allow-libc` for the C library, `--link-static` for others; see [WebAssembly with WASI](/docs/language/mobile-and-web#webassembly-with-wasi)). `--ffi-native` and `--emit` are refused for this target. |
 | Sockets | `io::net` calls fail (WASI preview 1 has no sockets). |
 | Processes | Starting a program fails; `process::id` is not available. |
 | Terminal | Nothing is a terminal; raw mode fails. |
