@@ -189,6 +189,7 @@ on Windows, all in Coil (see [chapter 10](/docs/manual/tutorial/10-files-and-io#
 | `string` | `const char *` (NUL-terminated UTF-8; C must not keep the pointer) |
 | `int8` … `uint64` | the fixed-size integer types (an `int` in Coil: an argument is cut to the C type, a result widened back) |
 | `ptr` | `void *`; a `Vec<int>` or `Vec<float>` given to one is C's `int64_t *` or `double *`, its elements themselves |
+| `ptr<int32>`, `ptr<Point>`, `ptr<ptr<uint8>>`, … | `int32_t *`, `Point *`, `uint8_t **`, …: a C pointer to that type (see [Typed pointers](#typed-pointers)) |
 | `Vec<float32>` | `float *` (its elements themselves, see [Buffers](#buffers)) |
 | `Vec<int32>`, `Vec<uint16>`, … (any sized integer but `byte`) | `int32_t *`, `uint16_t *`, …: a packed C array, C's changes copied back |
 | `readonly Vec<uint32>`, … | `const uint32_t *`, nothing copied back |
@@ -571,7 +572,44 @@ fn main() {
 The struct can go by value, by pointer or in a `readonly Vec` too. A `mut`
 argument writes back its other fields and leaves the lent ones as they were.
 A struct with such fields cannot be a result, and a `Vec` of them must be
-`readonly`. A field that holds an address C gave you stays `ptr`.
+`readonly`. A field that holds an address C gave you is a `ptr`, or a
+`ptr<T>` when you know what it points at.
+
+## Typed pointers
+
+`ptr` is C's `void *`. When C hands you a pointer to something you know,
+write the type it points at: `ptr<T>`, where `T` is a sized integer, `int`,
+`float`, `float32`, `bool`, `byte`, an `extern struct`, `ptr` or another
+`ptr<T>`. A `ptr<T>` passes exactly as a `ptr` does; the difference is in
+Coil, where a `ptr<int32>` goes only where a `ptr<int32>` is expected, so a
+pointer cannot reach the wrong function by mistake.
+
+```c
+typedef struct Node { int32_t value; struct Node *next; } Node;
+Node *list_head(void);
+void list_free(void *p);
+```
+
+```coil ignore
+extern struct Node {
+    value: int32,
+    next: ptr<Node>,
+};
+
+extern "list" {
+    fn list_head() -> ptr<Node>;
+    fn list_free(ptr p);
+}
+
+fn main() {
+    let head = list_head();
+    list_free(head as ptr);
+}
+```
+
+A struct field can point at its own struct, as `next` does. `as` turns a
+`ptr<T>` into a `ptr` and a `ptr` into any `ptr<T>`; two typed pointers
+convert only through `ptr` (`p as ptr as ptr<uint8>`), as in C.
 
 ## C function pointers
 
