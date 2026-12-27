@@ -62,20 +62,6 @@ program: only the parts the program uses are linked, and a stripped hello
 world is about 200 KB on Linux. The first package for a target compiles the
 runtime, which takes a few seconds; later ones reuse it.
 
-`--runtime rust` links the runtime written in Rust instead, the one
-`coil FILE` runs on. It comes from `libcoil.a`, which every coil release ships
-beside `coil` (`COIL_RT_LIB` points at another). Programs behave the same on
-both. Where the Coil runtime cannot run a program, `coil package` stops with an
-error that names the flag.
-
-```sh
-coil package app.coil -o app                  # the runtime written in Coil
-coil package app.coil -o app --runtime rust   # the one written in Rust
-```
-
-In a spool project, `runtime = "rust"` under `[build]` in `coil.toml` does the
-same.
-
 ### Linking it yourself
 
 `--emit` stops before the link, so your own build can do it, with your own
@@ -87,8 +73,7 @@ coil package --emit lib app.coil -o libapp.a  # a static library
 ```
 
 Both hold everything the program needs, and `coil package` prints the `cc`
-line to link them. The runtime is inside, so each is the only Coil input
-(with `--runtime rust`, an object links with `libcoil.a` too):
+line to link them. The runtime is inside, so each is the only Coil input:
 
 ```sh
 cc libapp.a -o app -Wl,--gc-sections -ldl -lgcc_s -lutil -lrt -lpthread -lm -lc
@@ -149,10 +134,6 @@ library path (on Linux `LD_LIBRARY_PATH`, `/usr/lib`, …). Windows does not loo
 in `lib/`: put the DLL beside the executable or in a directory on `PATH`.
 Without the library the program does not start. The natives cache is not
 searched for a linked library.
-
-With `--runtime rust` on macOS and Windows, the program opens its shared
-libraries itself when it starts, through the `dload` gate, with their hash
-checked then.
 
 ### Linking C libraries statically
 
