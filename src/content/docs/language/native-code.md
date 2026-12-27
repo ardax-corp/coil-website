@@ -9,8 +9,9 @@ Coil compiles a program to MIR, its typed intermediate code, and
 [Cranelift](https://cranelift.dev) turns the MIR into machine code. There
 are two engines for that MIR: native code, which runs your programs, and
 the [wasm engine](#the-wasm-engine), which runs what is computed while
-compiling. Both run the same runtime, which is written in Coil. Output, panics (message, location and backtrace), exit status, tasks,
-generators, `defer` and `drop` behave the same on both.
+compiling. Both run the same runtime, which is written in Coil. Output,
+panics (message, location and backtrace), exit status, tasks, generators,
+`defer` and `drop` behave the same on both.
 
 | How you run it | What runs |
 |---|---|
@@ -45,9 +46,8 @@ coil run app.ccoil
 `coil package` links the program's machine code with the Coil runtime into
 one executable, so nothing is compiled when it starts. `--no-aot` needs no
 linker: it appends the program's machine code to the `coil-embed` runner,
-which is larger. If a function cannot be
-compiled to machine code, `coil package` stops with an error naming it and
-why, with or without `--no-aot`.
+which is larger. If a function cannot be compiled to machine code, `coil
+package` stops with an error naming it and why, with or without `--no-aot`.
 
 Linking needs a C compiler (`cc`; on Windows, a mingw-w64 toolchain). Where it
 cannot link, `coil package` stops with an error; `--no-aot` works there.
