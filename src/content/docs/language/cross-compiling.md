@@ -49,6 +49,10 @@ another CPU level (see [Native code](/docs/language/native-code)).
 `--target-cpu native` describes the machine you build on, so coil refuses it
 with another target.
 
+A platform not on this list, such as an in-house board or a device with a
+private SDK, can be described in a file: see
+[Platforms of your own](/docs/language/new-platforms).
+
 ## Code for one target {#code-for-one-target}
 
 When part of a program only makes sense on some systems, wrap it in
