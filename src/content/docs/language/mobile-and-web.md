@@ -47,7 +47,6 @@ own; a C host can `dlopen` it.
   exports at API 28; the device's own libraries are loaded. Only an
   executable (a test to run under `adb shell`) needs the NDK's clang:
   `CC=$NDK/toolchains/llvm/prebuilt/<host>/bin/aarch64-linux-android28-clang`.
-- `--runtime rust` is not built for Android.
 
 ### Output and panics
 
