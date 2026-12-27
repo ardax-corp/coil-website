@@ -29,7 +29,8 @@ spool build --target x86_64-pc-windows-gnu   # target/x86_64-pc-windows-gnu/app.
 | `aarch64-linux-android`, `x86_64-linux-android` | from any machine | `--emit shared`: the `.so` an Android app loads (API 28 and later); see [Android, iOS and the browser](/docs/language/mobile-and-web#android) |
 | `aarch64-apple-ios`, `aarch64-apple-ios-sim` | from any machine, no kit | `--emit lib`: a static library Xcode links into the app; see [iOS](/docs/language/mobile-and-web#ios) |
 | `wasm32-wasip1` | from any machine | one `.wasm` for wasmtime, Node or a WASI shim; C linked into it with `--link-static` |
-| `wasm32-unknown-emscripten` | from any machine, with emsdk | a page, its script and `.wasm` that run the program on a canvas; see [the browser](/docs/language/mobile-and-web#the-browser) |
+| `wasm32-wasip1-threads` | from any machine | the same for wasi-threads hosts (wasmtime with threads on): `thread::spawn` and auto-par on threads |
+| `wasm32-unknown-emscripten` | from any machine, with emsdk | a page, its script and `.wasm` that run the program on a canvas; see [the browser](/docs/language/mobile-and-web#the-browser); `--threads` for web workers |
 | `x86_64-unknown-linux-gnu`, `aarch64-unknown-linux-gnu` | on that Linux only | the host build, linked with `cc` against the system's glibc; from elsewhere, use the musl target |
 | `x86_64-pc-windows-msvc` | on Windows only | Microsoft's libraries cannot be shipped in a kit; from elsewhere, use `x86_64-pc-windows-gnu` |
 

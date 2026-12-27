@@ -143,6 +143,31 @@ draws a square with SDL's renderer that moves to where you click, and prints
 what you type. Each C function the program calls is linked; one an `extern`
 block declares and the program never calls is left out.
 
+### Threads in the browser
+
+`--threads` packages the program on a runner built with threads, so
+`thread::spawn` jobs and auto-par run on web workers:
+
+```sh
+coil package --root ~/coil-stdlib/src --target wasm32-unknown-emscripten \
+    --threads -o app.html app.coil
+```
+
+A browser gives a page the shared memory this needs only when it is served
+cross-origin isolated, with these two headers on the page:
+
+```text
+Cross-Origin-Opener-Policy: same-origin
+Cross-Origin-Embedder-Policy: require-corp
+```
+
+Without them the page prints the headers instead of starting the program.
+`main` stays on the page's thread, so `next_frame` and drawing work as
+before. Work split into many calls speeds up best: the browser compiles a
+function fully only from its next call on, so a thread that spends its whole
+run inside one long call runs it slower. C libraries cannot be linked into a
+program packaged with `--threads` yet.
+
 ### Calling the program from the page
 
 An `extern fn` is `Module._name` in the page's script, callable once the
@@ -180,8 +205,16 @@ room for it with the exported `coil_wasm_alloc(n)` and give it back with
 returns one. A struct result is written through a last `T *out` argument,
 as in C. A call after a panic returns 0.
 
+**Threads.** `wasm32-wasip1-threads` builds for hosts that run
+[wasi-threads](https://github.com/WebAssembly/wasi-threads), such as
+wasmtime with `-W threads=y -S threads=y`: `thread::spawn` jobs and auto-par
+run on threads of their own. The host may report one core, so set
+`COIL_MAX_WORKER_THREADS` for more auto-par workers. C libraries and
+`--runtime coil` are not available on this target yet.
+
 ## What none of them do yet
 
-- OS threads: WebAssembly runs `thread::spawn` jobs on its one thread when
-  something waits for them, and auto-par runs sequentially. Tasks work.
+- OS threads on `wasm32-wasip1` and on the browser build without
+  `--threads`: `thread::spawn` jobs run on the one thread when something
+  waits for them, and auto-par runs sequentially. Tasks work.
 - tvOS, watchOS and 32-bit Android.
