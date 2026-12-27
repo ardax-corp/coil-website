@@ -654,6 +654,36 @@ reading through a dangling or wrong one is undefined, so `read`, `write` and
 `--allow-dload`) or `--allow-memory`. Pointer fields take the target's
 size, 4 bytes on wasm32 and 8 on 64-bit targets, as C lays them out.
 
+### Out-parameters
+
+Many C functions return extra results through a pointer you pass in:
+`SDL_GetWindowSize(win, &w, &h)`, `frexp(x, &exp)`. `ffi::out()` gives you
+the cell to pass. Its type comes from where it goes, so write the pointer's
+type on the `let`:
+
+```c
+double frexp(double x, int *exp);
+```
+
+```coil ignore
+extern "c" {
+    fn frexp(float x, ptr<int32> exp) -> float;
+}
+
+fn exponent(float x) -> int {
+    let e: ptr<int32> = ffi::out();
+    let _ = frexp(x, e);
+    return e.read();
+}
+```
+
+The cell holds whatever the `ptr<T>` points at: a sized integer, `float`,
+`float32`, `bool`, a pointer or an `extern struct`. It starts at zero and
+lives like a C local whose address you take. It is freed when the function
+returns, so don't keep the pointer past that. A loop gets the same cell each
+time round, set back to zero. Without the type (`let e = ffi::out();`) it
+is error E0119. Like `read`, it needs the grant `extern` blocks take.
+
 ## C function pointers
 
 Some C APIs hand out the functions themselves: a loader returns a pointer

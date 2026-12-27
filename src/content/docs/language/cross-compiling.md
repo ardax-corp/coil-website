@@ -99,7 +99,26 @@ spool target remove aarch64-apple-darwin
 - `spool build --target TRIPLE` writes `target/<triple>/<name>` (with `.exe`
   for Windows). `[package] kind = "lib"` takes `--target` too; a `module`
   (`.ccoil`) runs on every target as it is.
+- An app for a platform that starts it itself is built as what that platform
+  takes: `lib<name>.so` for Android, `lib<name>.a` and its header for iOS, a
+  `.html` page for Emscripten ([Mobile and the web](/docs/language/mobile-and-web)).
+  `--target ./board.toml` builds a static library for a
+  [platform of your own](/docs/language/new-platforms).
 - `spool doctor` shows the targets in its Targets panel.
+
+`[targets.NAME]` in `coil.toml` gives a target a short name. `emit`
+(`exe`, `shared` or `lib`) chooses what an app is built as there:
+
+```toml
+[targets.android]
+target = "aarch64-linux-android"
+
+[targets.board]
+target = "./board.toml"
+emit = "lib"
+```
+
+`spool build --target android` then writes into `target/android/`.
 
 ### Native libraries
 
