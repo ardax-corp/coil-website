@@ -1,6 +1,6 @@
 ---
 title: "Native code: JIT and AOT"
-description: "How Coil runs programs as machine code: compiled when the program starts, or ahead of time with `coil package`. The MIR interpreter covers what has no machine code."
+description: "How Coil runs programs as machine code: compiled when the program starts, or ahead of time with `coil package`. A small WebAssembly engine runs what is computed while compiling."
 ---
 
 # Native code
@@ -8,8 +8,8 @@ description: "How Coil runs programs as machine code: compiled when the program 
 Coil compiles a program to MIR, its typed intermediate code, and
 [Cranelift](https://cranelift.dev) turns the MIR into machine code. There
 are two engines for that MIR: native code, which runs your programs, and
-the [MIR interpreter](#the-mir-interpreter), which runs what has no machine
-code. Output, panics (message, location and backtrace), exit status, tasks,
+the [wasm engine](#the-wasm-engine), which runs what is computed while
+compiling. Both run the same runtime, which is written in Coil. Output, panics (message, location and backtrace), exit status, tasks,
 generators, `defer` and `drop` behave the same on both.
 
 | How you run it | What runs |
@@ -17,8 +17,8 @@ generators, `defer` and `drop` behave the same on both.
 | `coil app.coil` | native code, compiled when the program starts |
 | `coil compile app.coil -o app.ccoil`, then `coil run app.ccoil` | native code, compiled from the archive when it starts |
 | `coil package app.coil -o app` | a native executable, compiled ahead of time |
-| `coil package --no-aot app.coil -o app` | the JIT runner with the program inside, compiled when it starts |
-| `coil --mir app.coil` | the MIR interpreter |
+| `coil package --no-aot app.coil -o app` | the `coil-embed` runner with the machine code inside |
+| `coil --engine wasm app.coil` | the wasm engine |
 
 ## JIT
 
@@ -43,15 +43,14 @@ coil run app.ccoil
 ## Native executables
 
 `coil package` links the program's machine code with the Coil runtime into
-one executable, so nothing is compiled when it starts. It is smaller and
-starts faster than the JIT runner, which `--no-aot` builds instead: the
-`coil-embed` runner with the program's MIR inside. If a function cannot be
+one executable, so nothing is compiled when it starts. `--no-aot` needs no
+linker: it appends the program's machine code to the `coil-embed` runner,
+which is larger. If a function cannot be
 compiled to machine code, `coil package` stops with an error naming it and
 why, with or without `--no-aot`.
 
 Linking needs a C compiler (`cc`; on Windows, a mingw-w64 toolchain). Where it
-cannot link, `coil package` stops with an error; `--no-aot` builds the JIT
-runner instead.
+cannot link, `coil package` stops with an error; `--no-aot` works there.
 `--target` builds for another operating system or CPU, linked with lld and
 no C compiler ([Cross-compiling](/docs/language/cross-compiling)).
 
@@ -169,18 +168,10 @@ coil package --root ~/coil-stdlib/src --target wasm32-wasip1 app.coil   # writes
 wasmtime --dir . app.wasm first-arg second-arg
 ```
 
-Your program's functions are compiled to WebAssembly code inside the module,
-next to the [MIR interpreter](#the-mir-interpreter), which runs the few
-functions the WebAssembly compiler does not take yet. That is several times
-faster than interpreting the whole program (`fib(35)` takes about 0.14s
-under Node instead of 2.6s), though still slower than a native executable.
-`--no-aot`, or `COIL_WASM_CODEGEN=0` while packaging, leaves the program to
-the interpreter alone. Output, panics, exit status and permissions work as
-they do natively (grants are fixed when you package, as for any packaged
-program). It needs `coil-embed.wasm`, the WebAssembly runner, in
-`targets/wasm32-wasip1/` beside `coil` (or `~/.coil/targets/wasm32-wasip1/`);
-releases publish it as `coil-embed-wasm32-wasip1.wasm`, and `--runner PATH`
-names another copy.
+The module is your program and the Coil runtime, compiled to WebAssembly. It
+needs no target kit, except to link C libraries. Output, panics, exit status
+and permissions work as they do natively (grants are fixed when you package,
+as for any packaged program).
 
 A program's `extern fn`s are exports of the module, which a host calls
 after `main` returns, and [the browser](/docs/language/mobile-and-web#the-browser)
@@ -197,30 +188,25 @@ What a WASI program cannot do:
 | Processes | Starting a program fails; `process::id` is not available. |
 | Terminal | Nothing is a terminal; raw mode fails. |
 
-## The MIR interpreter
+## The wasm engine {#the-wasm-engine}
 
-The interpreter runs MIR directly, with no machine code. It is much slower
-than native code. It runs:
+The compiler has an engine of its own for WebAssembly. It compiles code and
+the runtime to a WebAssembly module and interprets that, with no machine
+code, so it is much slower than native code. The module can only reach what
+`coil` gives it, which is what keeps compile-time code within its
+[limits](/docs/language/comptime#limits) and grants. It runs:
 
 - compile-time code and macros, while compiling. A `const` computed then is
   stored in the program and restored at start;
-- `coil debug`;
-- in WebAssembly builds, such as the [playground](/playground) and programs
-  packaged with [`--target wasm32-wasip1`](#webassembly), the functions their
-  compiled WebAssembly code does not cover, and every function under a WASI
-  host that cannot load compiled code;
 - `coil mutate`, which counts steps to stop a change that makes a test run
   forever;
-- `--cow-report`, on `coil <file.coil>` and `coil run`;
-- `--mir` on `coil <file.coil>` and `coil run`, and `coil test --engine mir`,
-  when you ask for it. A source file runs unoptimized unless you pass a
-  profile (`--release`, `--profile NAME`);
-- a program with a function native code refuses, which `coil <file.coil>` and
-  `coil run` warn about.
+- `--engine wasm` on `coil <file.coil>`, `coil run` and `coil test`, when you
+  ask for it. A source file runs unoptimized unless you pass a profile
+  (`--release`, `--profile NAME`).
 
-Functions that call the host (files, sockets, processes, FFI) call the same
-runtime code on both engines, so permissions, task switching and errors are
-the same.
+Both engines run the same runtime, so permissions, task switching and errors
+are the same. As in any WASI program, there are no sockets, signals or
+dynamic libraries on it, and threads take turns.
 
 ## When values are freed
 
@@ -240,5 +226,5 @@ COIL_NATIVE_STATS=1 coil app.coil   # counts on stderr
 COIL_NATIVE_STATS=2 coil app.coil   # plus each compiled function
 ```
 
-`coil test` runs a suite as native code. `coil test --engine mir` runs it on
-the interpreter, to check a library behaves the same on both.
+`coil test` runs a suite as native code. `coil test --engine wasm` runs it on
+the wasm engine, to check a library behaves the same on both.

@@ -128,7 +128,7 @@ coil targets --json       # the same as JSON, for scripts
 ```
 
 `-o` is written as given: name a Windows executable `.exe` yourself.
-`--emit obj|lib` and `--no-aot` (the target's JIT runner, from its kit) take
+`--emit obj|lib` and `--no-aot` (the target's runner, from its kit) take
 `--target` too. `--emit` needs no kit, since nothing is linked. An executable and
 `--no-aot` need the target's kit, and coil says where to get one when it is
 missing. Instead of a kit, `CC` can name a C compiler for the target

@@ -38,7 +38,7 @@ Expected output: `hello`
 
 ## How programs run
 
-Parse → typecheck → typed HIR (inlining, optimization passes) → MIR (every function) → native code with Cranelift, compiled when the program starts or ahead of time by `coil package`. Compile-time code, macros, `coil debug` and WebAssembly builds run the same MIR on an [interpreter](/docs/language/native-code#the-mir-interpreter). `coil <file.coil>` compiles in memory and keeps the result in the [build cache](/docs/language/cli#build-cache); `coil compile` writes a versioned `.ccoil` archive (packed `major.minor`) of the MIR and data, and `coil run` runs it. Full stage notes: [Internals — Pipeline](https://github.com/ardax-corp/coil-lang/blob/main/docs/internals/pipeline.md).
+Parse → typecheck → typed HIR (inlining, optimization passes) → MIR (every function) → native code with Cranelift, compiled when the program starts or ahead of time by `coil package`. Compile-time code and macros run the same MIR as WebAssembly, on [an engine inside the compiler](/docs/language/native-code#the-wasm-engine); `coil package --target wasm32-wasip1` writes such a module. `coil <file.coil>` compiles in memory and keeps the result in the [build cache](/docs/language/cli#build-cache); `coil compile` writes a versioned `.ccoil` archive (packed `major.minor`) of the MIR and data, and `coil run` runs it. Full stage notes: [Internals — Pipeline](https://github.com/ardax-corp/coil-lang/blob/main/docs/internals/pipeline.md).
 
 ## Language at a glance
 
@@ -121,10 +121,9 @@ coil/
 ├── parser/          # Pratt parser and AST
 ├── compiler/        # Typechecker, HIR and MIR optimizations, pipeline
 ├── coil-native/     # MIR to machine code with Cranelift (JIT and AOT)
-├── coil-mir-interp/ # MIR interpreter
-├── machine/         # Runtime: heap/GC, tasks, FFI (C calls through Cranelift stubs)
-├── coil-rt/         # Runtime library linked into native executables
-├── coil-simd/       # SIMD kernels (SSE2 / AVX2 / AVX-512 / NEON)
+├── coil-wasm/       # MIR to WebAssembly
+├── coil-wasm-interp/ # Runs that WebAssembly inside the compiler
+├── coil-runtime/    # Builds the runtime (written in Coil, compiler/src/prelude/rt.coil)
 ├── coil-*/          # CLI helpers: test, fmt, lsp, debug, dissect, verify, embed
 ├── examples/        # Runnable .coil demos (see manual/examples.md)
 │   └── projects/    # Showcase multi-file apps + co-located tests
@@ -139,7 +138,7 @@ coil/
 | *(no subcommand)* `<file.coil>` | Compile in memory → run as machine code (no `out.ccoil`) |
 | `compile <file.coil> [-o path]` | Compile entry file to a `.ccoil` archive |
 | `run <file.ccoil>` | Execute a compiled archive |
-| `package <file.coil> [-o path] [--check-native]` | Single native executable (`--no-aot`: the `coil-embed` JIT runner with the program inside) |
+| `package <file.coil> [-o path] [--check-native]` | Single native executable (`--no-aot`: the `coil-embed` runner with the compiled program inside) |
 | `test [path] [--fail-fast]` | Compile+run all `[path]/**/*.coil` (default `./tests`); continue after failures unless `--fail-fast` |
 | `lsp` | Start the Coil language server over stdin/stdout |
 

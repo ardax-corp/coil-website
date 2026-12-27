@@ -14,7 +14,7 @@ The **`coil.toml`** file at a project's root tells the compiler, through spool, 
 | Command | Role |
 |---------|------|
 | **`spool`** | Library dependency management (`install` / `add` / `update`): resolve git/path deps, write `coil.lock`, maintain a shared cache and project `.spool/deps` roots. Reads `coil.toml` / `coil.lock` and passes them to `coil` as flags. Coil userland (not a Rust subcommand of `coil`). |
-| **`coil package`** | Build an embedded **executable** (`.ccoil` + runner such as `coil-embed`). May embed a **native lock** (names, versions and hashes only — no `.so` bytes, no URLs). Putting the native libraries on the target machine is up to you; see [`[[ffi.native]]`](#ffi-native). |
+| **`coil package`** | Build a native **executable**. May embed a **native lock** (names, versions and hashes only — no `.so` bytes, no URLs). Putting the native libraries on the target machine is up to you; see [`[[ffi.native]]`](#ffi-native). |
 
 ---
 

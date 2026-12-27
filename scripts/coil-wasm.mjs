@@ -55,8 +55,8 @@ process.exitCode = await runCoil({
   files: walk(cwd),
   args: mapped,
   stdin,
-  // COIL_WASM_CODEGEN=0 interprets the program, as a host without the
-  // compiled-code loader does.
+  // COIL_WASM_CODEGEN=0 interprets the program, as `coil` does on a host
+  // that runs no modules for it.
   compiled: process.env.COIL_WASM_CODEGEN !== "0",
   onStdout: (s) => process.stdout.write(s),
   onStderr: (s) => process.stderr.write(s),

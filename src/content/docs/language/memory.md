@@ -487,9 +487,8 @@ The compiler warns where a write will copy:
 
 At run time, `coil FILE --cow-report` prints how many copies each source
 line made when the program exits, and hints at a `mut` borrow or a `Ref`
-for lines that copy over and over. That run is on the
-[MIR interpreter](/docs/language/native-code#the-mir-interpreter), so it is
-slower than a normal one.
+for lines that copy over and over. Counting makes that run slower than a
+normal one.
 
 ### Threads and tasks
 
@@ -643,8 +642,7 @@ These flags change the defaults, for measuring and debugging:
 | Flag | Effect |
 | --- | --- |
 | `--early-free on` / `off` | Compile the early frees, or not, whatever the `-O` level |
-| `--early-free check` | Compile the frees, but free nothing when the program runs; abort at a free that something else still owns |
-| `--cow-report` | At exit, print the copies copy-on-write made, per source line, for `coil FILE` (runs on the MIR interpreter) |
+| `--cow-report` | At exit, print the copies copy-on-write made, per source line, for `coil FILE` |
 
 `coil FILE`, `coil test`, `coil compile`, `coil package` and `coil dissect`
 take `--early-free`.
