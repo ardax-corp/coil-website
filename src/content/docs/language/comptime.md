@@ -20,8 +20,8 @@ program as if you had written it out: a value for a `const` or a
 | a macro, derive or attribute | while compiling, before typechecking | the code it returns |
 
 Compile-time code is ordinary Coil, run by the
-[MIR interpreter](/docs/language/native-code#the-mir-interpreter) on the same
-runtime as your program. It gets no files, network or environment unless the build grants them
+[wasm engine](/docs/language/native-code#the-wasm-engine) on the same runtime as
+your program. It gets no files, network or environment unless the build grants them
 ([IO](#io)).
 
 ## Computed consts

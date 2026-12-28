@@ -6,8 +6,9 @@ gen fn running_average() {
         if count > 0.0 {
             mean = total / count;
         }
-        let x = yield mean;
-        total += x;
-        count += 1.0;
+        if let Some(x) = yield mean {
+            total += x;
+            count += 1.0;
+        }
     }
 }

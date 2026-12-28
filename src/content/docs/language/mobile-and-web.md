@@ -100,8 +100,7 @@ python3 -m http.server   # then open http://localhost:8000/game.html
 
 `game.html` holds a `<canvas id="canvas">` and shows what the program
 prints below it; `game.js` loads `game.wasm`, and `node game.js` runs the
-same program under Node. Most of the program runs as WebAssembly compiled
-from it, and the rest on coil's interpreter inside the module.
+same program under Node.
 
 ### A loop that draws
 
@@ -144,8 +143,7 @@ block declares and the program never calls is left out.
 
 ### Threads in the browser
 
-`--threads` packages the program on a runner built with threads, so
-`thread::spawn` jobs and auto-par run on web workers:
+With `--threads`, `thread::spawn` jobs and auto-par run on web workers:
 
 ```sh
 coil package --root ~/coil-stdlib/src --target wasm32-unknown-emscripten \
@@ -164,8 +162,7 @@ Without them the page prints the headers instead of starting the program.
 `main` stays on the page's thread, so `next_frame` and drawing work as
 before. Work split into many calls speeds up best: the browser compiles a
 function fully only from its next call on, so a thread that spends its whole
-run inside one long call runs it slower. C libraries cannot be linked into a
-program packaged with `--threads` yet.
+run inside one long call runs it slower.
 
 ### Calling the program from the page
 
@@ -208,8 +205,7 @@ as in C. A call after a panic returns 0.
 [wasi-threads](https://github.com/WebAssembly/wasi-threads), such as
 wasmtime with `-W threads=y -S threads=y`: `thread::spawn` jobs and auto-par
 run on threads of their own. The host may report one core, so set
-`COIL_MAX_WORKER_THREADS` for more auto-par workers. C libraries and
-`--runtime coil` are not available on this target yet.
+`COIL_MAX_WORKER_THREADS` for more auto-par workers. C libraries are not available on this target yet.
 
 ## What none of them do yet
 
