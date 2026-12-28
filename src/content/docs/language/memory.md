@@ -476,14 +476,18 @@ allocated and the calls inline. The standard library's
 
 ### Seeing the copies
 
-The compiler warns where a write will copy:
+Changing a copy and then using it is what copies are for, and the compiler
+says nothing about it. It warns where the change is lost:
 
-- `E0141`: a write copies an object that a variable shares with another
-  name. The help suggests `let x = mut …` when the change was meant for
-  the original.
+- `E0141`: a write changes a copy that nothing uses afterwards, as in
+  `let b = a; b.x = 1; return a;`. The help suggests `let x = mut …` when
+  the change was meant for the original.
 - `E0142`: a method changes a temporary copy, as in `shelf.top().bump()`
   where `top` returns an element the shelf still holds, and the change is
   lost.
+
+`#[allow(E0141)]` on a block or a function
+[silences a warning](/docs/language/syntax#allow) there.
 
 At run time, `coil FILE --cow-report` prints how many copies each source
 line made when the program exits, and hints at a `mut` borrow or a `Ref`

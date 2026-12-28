@@ -223,6 +223,29 @@ extern "c" {
 }
 ```
 
+### `#[allow(…)]` {#allow}
+
+`#[allow(…)]` on a block, a function, a method, a class or an enum silences
+warnings in it, and keeps [`coil fmt --fix`](/docs/language/cli#idiomatic-rewrites)
+from rewriting it:
+
+| Name | Covers |
+|------|--------|
+| a code, `E0141` | that warning |
+| `warnings` | every warning |
+| a rule, `range_loop` | that rewrite |
+| `rewrites` | every rewrite |
+
+```coil ignore
+#[allow(E0136, rewrites)]
+{
+    send(message);
+    n = n + 1;
+}
+```
+
+Errors cannot be allowed, and an unknown name is an error.
+
 ### Traits and impl
 
 ```
