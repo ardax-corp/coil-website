@@ -24,7 +24,7 @@ subcommand they go after it: `coil compile --root ../coil-stdlib/src app.coil`.
 | `coil test [path...]` | Run every test under each `path`, a directory or a `.coil` file (default `./tests`) and the examples in `///` docs. `--engine native\|wasm` picks what runs them (`native` by default). See [Test harness](/docs/language/test-harness). |
 | `coil verify <file.coil>` | Prove `requires` / `ensures` [contracts](/docs/language/contracts) with an SMT solver. |
 | `coil mutate` | Mutation testing: which small edits to your code no test notices. Runs on the [wasm engine](/docs/language/native-code#the-wasm-engine), where a step budget stops an edit that makes a test run forever. |
-| `coil fmt [--check] <file\|dir>…` | Format sources in place; `--check` only reports. Keeps `//` and `///` comments. A legacy `.hy` file is written to its `.coil` name and the `.hy` removed. |
+| `coil fmt [--check] [--fix] <file\|dir>…` | Format sources in place; `--check` only reports. `--fix` also makes [idiomatic rewrites](#idiomatic-rewrites). Keeps `//` and `///` comments. A legacy `.hy` file is written to its `.coil` name and the `.hy` removed. |
 | `coil doc [path…]` | Generate documentation from `///` and `//!` comments: HTML (default), Markdown, man pages or JSON; `coil doc show <name>` and `coil doc search <words>` read docs in the terminal. See [Documentation](/docs/language/documentation). |
 | `coil lsp` | Start the language server on stdin/stdout, for editors. |
 | `coil debug <file.coil>` | Interactive debugger (`--dap` for IDEs, `-x script --batch` for scripts). |
@@ -49,6 +49,7 @@ subcommand they go after it: `coil compile --root ../coil-stdlib/src app.coil`.
 | `--auto-par on\|off` | Automatic fork-join of pure recursive calls and counted loops (`on` by default). `off` keeps a program sequential, for example for fair benchmark timing. |
 | `--engine native\|wasm` | With `coil <file.coil>` or `coil run`: `wasm` runs on the [wasm engine](/docs/language/native-code#the-wasm-engine) instead of native code. A source file runs as lowered, unoptimized, unless a profile is given. |
 | `--fold-calls on\|off` | Compute pure calls with constant arguments at compile time (`on` by default). |
+| `--deny-warnings` | Treat warnings as errors, for CI. Warnings in dependency packages stay warnings, and [`#[allow(…)]`](/docs/language/syntax#allow) silences one on purpose. Also on `coil test`. |
 | `--clone-budget N` | Most per-type clones of generic code one compile makes (4096 by default). Going past it stops the compile (error E0804). `0` makes no clones at all, so every call uses the generic's shared body, for testing those bodies. |
 | `--comptime-read PATH`, `--comptime-net HOST`, … | What [compile-time code](/docs/language/comptime) may touch. |
 | `--no-build-cache` | Compile even if the [build cache](#build-cache) holds the program. |
@@ -87,10 +88,53 @@ coil package --root ~/coil-stdlib/src app.coil -o app
 # Tests, formatting
 coil test --root ~/coil-stdlib/src tests
 coil fmt --check src tests
+coil fmt --fix src tests
 ```
 
 Test blocks (`test("…") { … }`) are left out of `coil compile` and
 `coil package` output; pass `--include-tests` to keep them.
+
+## Idiomatic rewrites {#idiomatic-rewrites}
+
+`coil fmt --fix` rewrites code that spells out what Coil has a construct
+for, then formats it. A rewrite keeps what the program does and never makes
+it slower. `coil fmt --fix --check` lists the rewrites, one
+`file:line:column` line each, and changes nothing.
+
+| Rule | From | To |
+|------|------|----|
+| `compound_assign` | `x = x + 1;` | `x += 1;` |
+| `coalesce` | `match o { Some(v) => v, None => 0 }` | `o ?? 0` (`r.unwrap_or(0)` for a `Result`) |
+| `question_mark` | `match r { Ok(v) => v, Err(e) => raise e }` | `r?` |
+| `if_let` | a `match` whose other arm is `{}` | `if let Some(v) = o { … }` |
+| `while_let` | `while true` around a `match` that breaks | `while let Some(v) = next() { … }` |
+| `needless_bool` | `if c { return true; } else { return false; }` | `return c;` |
+| `bool_comparison` | `if ready == true` | `if ready` |
+| `negated_equality` | `!(a == b)` | `a != b` |
+| `collapsible_if` | `if a { if b { … } }` | `if a && b { … }` |
+| `collapsible_else_if` | `else { if b { … } }` | `else if b { … }` |
+| `let_return` | `let x = f(); return x;` | `return f();` |
+| `range_loop` | a counting `while` | `for i in 0..n { … }` |
+| `iter_loop` | `for i in 0..xs.len()` that only reads `xs[i]` | `for x in xs { … }` |
+
+To keep code as you wrote it, put it in a block marked `#[allow(rewrites)]`,
+or name single rules. The attribute also goes on a function, a method, a
+class or an enum:
+
+```coil
+fn steps(int n) -> int {
+    let total = 0;
+    #[allow(rewrites)]
+    {
+        let i = 0;
+        while i < n {
+            total = total + i;
+            i = i + 1;
+        }
+    }
+    return total;
+}
+```
 
 ## Build cache {#build-cache}
 

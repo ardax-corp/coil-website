@@ -175,8 +175,8 @@ a 1, b 1
 
 Nothing is copied when you write `let b = a;`. Both names point at the
 same object until one of them changes it; only then does Coil copy it
-(*copy-on-write*). The compiler warns (`E0141`) at a write that will copy,
-so a copy never happens without you seeing it.
+(*copy-on-write*). When a change to such a copy is lost, because nothing uses
+the copy afterwards, the compiler warns (`E0141`).
 
 A function changes the variable you pass it: `bump(a)` raises `a.value`,
 as above. The same holds for vectors and maps.
