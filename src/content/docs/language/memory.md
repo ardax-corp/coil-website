@@ -508,8 +508,12 @@ the last line that used it.
 
 A class with a `fn drop()` runs it when its count reaches zero, or at the
 end of the scope that owns it, at most once per object; its memory goes
-right after. When the release has to happen at a known point, a
-[`defer`](/docs/language/syntax#defer) states it in the code. A `panic`
+right after. When one release frees several objects with a `drop` (a
+value's fields, the objects they hold, a vector's elements), the order in
+which their `drop`s run is not specified: it can differ between engines,
+targets and optimization levels. When the release has to happen at a known
+point, or in a known order, a [`defer`](/docs/language/syntax#defer)
+states it in the code. A `panic`
 inside a `drop` the runtime runs aborts the program at once, with the
 message and a non-zero exit status; the remaining defers and drops do not
 run. A call to `obj.drop()` you write yourself is an ordinary method call,
