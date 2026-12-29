@@ -172,12 +172,26 @@ the same MIR, so this helps a compile that the build cache skips too.
 
 An entry belongs to one program, one build of `coil` and one CPU. An entry that
 doesn't load is dropped with a warning, and the run compiles. `coil test`,
-`--engine wasm` and packaged programs don't use the cache.
+`--engine wasm` and packaged programs don't use the cache ([`coil package`
+has its own](#package-cache)).
 
 `--no-build-cache` skips it for one command, on `coil run` too. Deleting the
 directory is always safe. At most 256 programs are kept, and the least recently
 used are dropped first. What's stored runs as machine code, so only your user
 can read the directory.
+
+## Package cache {#package-cache}
+
+`coil package` keeps the code it compiled in `~/.cache/coil/package` (or
+`$XDG_CACHE_HOME/coil/package`). Packaging the same program again with the same
+flags only links it, so changing a linked library or the output path still
+takes effect. The same rules as for the [build cache](#build-cache) decide when
+a program counts as unchanged. A WebAssembly package with C linked into it,
+such as every Emscripten one, is not kept.
+
+`--no-build-cache` skips it for one command. Deleting the directory is always
+safe. At most 32 packages are kept, and the least recently used are dropped
+first.
 
 ## Toolkit binaries
 
