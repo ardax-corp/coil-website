@@ -73,6 +73,10 @@ function edgeCoil() {
   const tar = join(dir, "coil.tar.gz");
   run("curl", ["-fsSL", "-o", tar, `https://github.com/${ORG}/coil-lang/releases/download/edge/coil-${triple}.tar.gz`]);
   run("tar", ["-xzf", tar, "-C", dir]);
+  // `coil doc` runs coil-doc, which spool builds and releases.
+  const tools = join(dir, "tools.tar.gz");
+  run("curl", ["-fsSL", "-o", tools, `https://github.com/${ORG}/spool/releases/download/edge/coil-tools-${triple}.tar.gz`]);
+  run("tar", ["-xzf", tools, "-C", join(dir, `coil-${triple}`)]);
   return join(dir, `coil-${triple}`, "coil");
 }
 

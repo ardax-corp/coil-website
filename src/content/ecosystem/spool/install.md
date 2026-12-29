@@ -7,13 +7,14 @@ order: 0
 # Installing spool
 
 spool is one executable. It needs a coil toolchain at run time, and it can fetch
-it for you with `spool setup`. A full install puts two things on your
+it for you with `spool setup`. A full install puts three things on your
 machine:
 
 | What | Where | Comes from |
 |------|-------|------------|
 | `spool` | `~/.local/bin` (any directory on `PATH`) | a [spool release](https://github.com/ardax-corp/spool/releases) |
-| `coil` and its helpers (`coil-fmt`, `coil-test`, `coil-lsp`, `coil-debug`, `coil-dissect`, `coil-embed`) | `~/.coil/bin` | a [coil-lang release](https://github.com/ardax-corp/coil-lang/releases), via `spool setup` |
+| `coil` and its helpers (`coil-test`, `coil-debug`, `coil-dissect`, `coil-embed`) | `~/.coil/bin` | a [coil-lang release](https://github.com/ardax-corp/coil-lang/releases), via `spool setup` |
+| `coil-fmt`, `coil-doc` and `coil-lsp` (`coil fmt`, `coil doc`, `coil lsp`) | `~/.coil/bin` | the same [spool release](https://github.com/ardax-corp/spool/releases), via `spool setup` |
 
 There is no global standard library. Each project declares coil-stdlib as a
 dependency (`spool new` adds it), and spool fetches the version that project
@@ -268,17 +269,16 @@ spool run            # hello from hello
 
 ## Updating
 
-spool has **no self-update command**. Updating is three separate steps,
-depending on what you want newer:
-
 | To update | Run |
 |-----------|-----|
-| coil | `spool setup --channel edge` again |
-| spool itself | repeat [steps 1 and 2](#linux-and-macos): download the new archive and unpack it over the old one |
+| everything `spool setup` installed | `spool self-update` |
+| coil with `coil-fmt`, `coil-doc` and `coil-lsp` | `spool self-update --coil-only` |
+| `coil-fmt`, `coil-doc` and `coil-lsp` alone | `spool self-update --tools-only` |
+| spool itself | `spool self-update --spool-only` |
 | a project's dependencies, the stdlib included | `spool update` (or `spool update stdlib`) inside the project; see [Commands](/packages/spool/commands) |
 
-`spool setup` always downloads again, so re-running it moves you to the
-current `edge` snapshot (or to whichever tag you name). `spool outdated` shows which dependencies
+`spool self-update` stays on the channel `spool setup` used (`--channel`
+switches it) and downloads only what changed. `spool outdated` shows which dependencies
 have newer versions; it does not check spool or coil.
 
 ## Custom locations
