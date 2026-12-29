@@ -205,7 +205,8 @@ these; keep them in the same directory:
 | `coil-dissect` | `coil dissect` |
 | `coil-embed` | `coil package --no-aot` (the runner the program is embedded in) |
 
-The formatter, the documentation generator and the language server come from
+The formatter, the documentation generator, the language server and the
+contract prover come from
 [spool's releases](https://github.com/ardax-corp/spool/releases), so they can
 be newer than your `coil`. `spool setup` installs them and `spool self-update`
 updates them, with `coil` or alone with `--tools-only`. Without spool, unpack
@@ -216,6 +217,7 @@ updates them, with `coil` or alone with `--tools-only`. Without spool, unpack
 | `coil-fmt` | `coil fmt` |
 | `coil-doc` | `coil doc` |
 | `coil-lsp` | `coil lsp` |
+| `coil-verify` | `coil verify` |
 
 `coil` looks for them in its own directory, then in `$COIL_HOME/bin`
 (`~/.coil/bin`), then on `PATH`.

@@ -74,7 +74,7 @@ It downloads the coil toolkit for your platform from the
 refuses it unless it matches the release's `SHA256SUMS`, and unpacks it into
 `~/.coil/bin` with its helpers (`coil-test`, `coil-debug`, …) next to `coil`,
 along with the formatter, documentation generator and language server
-(`coil-fmt`, `coil-doc`, `coil-lsp`) and [wire](/docs/tools/wire), the build tool (`--no-wire` skips it).
+(`coil-fmt`, `coil-doc`, `coil-lsp`, `coil-verify`) and [wire](/docs/tools/wire), the build tool (`--no-wire` skips it).
 Run it again to update coil. There is no global standard library: each
 project declares it as a dependency, and `spool new` adds it (see
 [A project with spool](#a-project-with-spool)). Without `--channel`, spool uses the newest

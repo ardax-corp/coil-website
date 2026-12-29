@@ -14,7 +14,7 @@ machine:
 |------|-------|------------|
 | `spool` | `~/.local/bin` (any directory on `PATH`) | a [spool release](https://github.com/ardax-corp/spool/releases) |
 | `coil` and its helpers (`coil-test`, `coil-debug`, `coil-dissect`, `coil-embed`) | `~/.coil/bin` | a [coil-lang release](https://github.com/ardax-corp/coil-lang/releases), via `spool setup` |
-| `coil-fmt`, `coil-doc` and `coil-lsp` (`coil fmt`, `coil doc`, `coil lsp`) | `~/.coil/bin` | the same [spool release](https://github.com/ardax-corp/spool/releases), via `spool setup` |
+| `coil-fmt`, `coil-doc`, `coil-lsp` and `coil-verify` (`coil fmt`, `coil doc`, `coil lsp`, `coil verify`) | `~/.coil/bin` | the same [spool release](https://github.com/ardax-corp/spool/releases), via `spool setup` |
 
 There is no global standard library. Each project declares coil-stdlib as a
 dependency (`spool new` adds it), and spool fetches the version that project
@@ -272,8 +272,8 @@ spool run            # hello from hello
 | To update | Run |
 |-----------|-----|
 | everything `spool setup` installed | `spool self-update` |
-| coil with `coil-fmt`, `coil-doc` and `coil-lsp` | `spool self-update --coil-only` |
-| `coil-fmt`, `coil-doc` and `coil-lsp` alone | `spool self-update --tools-only` |
+| coil with `coil-fmt`, `coil-doc`, `coil-lsp` and `coil-verify` | `spool self-update --coil-only` |
+| `coil-fmt`, `coil-doc`, `coil-lsp` and `coil-verify` alone | `spool self-update --tools-only` |
 | spool itself | `spool self-update --spool-only` |
 | a project's dependencies, the stdlib included | `spool update` (or `spool update stdlib`) inside the project; see [Commands](/packages/spool/commands) |
 
