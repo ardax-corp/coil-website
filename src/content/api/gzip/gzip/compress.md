@@ -9,8 +9,8 @@ name: "compress"
 signature: "fn compress(Vec<byte> data) -> Result<Vec<byte>, GzipError>"
 import: "use gzip::{compress};"
 origin: "package"
-source: "https://github.com/ardax-corp/coil-gzip/blob/17b75a04e78ab627f2552b323ab84aaeeeea3944/src/gzip.coil#L353"
-order: 3
+source: "https://github.com/ardax-corp/coil-gzip/blob/55998e7411b53fdac61d6b9f316fb3cdb6cafc04/src/gzip.coil#L292"
+order: 2
 ---
 
 Wraps `data` in a single gzip member (RFC 1952). Same as [`Gzip::compress`](/packages/gzip/reference/gzip/Gzip/compress).
@@ -49,5 +49,4 @@ assert!((from_bytes(back).ok() ?? "") == "hello hello hello hello");
 - [`Gzip::compress`](/packages/gzip/reference/gzip/Gzip/compress)
 - [`deflate`](/packages/deflate/reference/deflate)
 - [`gzip::GzipError`](/packages/gzip/reference/gzip/GzipError)
-- [`crc32`](/packages/gzip/reference/gzip/crc32): IEEE CRC-32 of `data` (the gzip / zlib / PNG checksum, ISO 3309), as an unsigned 32-bit value in an `int`.
 - [`decompress`](/packages/gzip/reference/gzip/decompress): Decompresses one gzip member (RFC 1952) and checks its CRC32 and length.

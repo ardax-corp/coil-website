@@ -8,7 +8,7 @@ name: "concat"
 signature: "fn concat(Vec<Code> parts) -> Code"
 import: "use macro::{concat};"
 origin: "embedded"
-source: "https://github.com/ardax-corp/coil-lang/blob/6f150218c6802505fb60170fdb097b0ccde8f344/compiler/src/prelude/macro.coil#L71"
+source: "https://github.com/ardax-corp/coil-lang/blob/4e370ed3dd0e02bcb83aa7eb4642ca32b528a65f/compiler/src/prelude/macro.coil#L71"
 order: 16
 ---
 

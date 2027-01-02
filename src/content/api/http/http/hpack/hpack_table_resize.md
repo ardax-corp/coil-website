@@ -9,7 +9,7 @@ name: "hpack_table_resize"
 signature: "fn hpack_table_resize(HpackTable t, int cap)"
 import: "use http::hpack::{hpack_table_resize};"
 origin: "package"
-source: "https://github.com/ardax-corp/coil-http/blob/aa2ead6d2fd3e827f5346ed3a4f2d6b95f78db2a/src/http/hpack.coil#L907"
+source: "https://github.com/ardax-corp/coil-http/blob/2dbb84c2dfe010fe2fa88042353e2fdae135254a/src/http/hpack.coil#L907"
 order: 10
 ---
 

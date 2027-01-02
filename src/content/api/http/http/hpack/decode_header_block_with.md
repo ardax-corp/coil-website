@@ -9,7 +9,7 @@ name: "decode_header_block_with"
 signature: "fn decode_header_block_with(Vec<byte> raw, HpackTable t) -> Result<Headers, HttpError>"
 import: "use http::hpack::{decode_header_block_with};"
 origin: "package"
-source: "https://github.com/ardax-corp/coil-http/blob/aa2ead6d2fd3e827f5346ed3a4f2d6b95f78db2a/src/http/hpack.coil#L1038"
+source: "https://github.com/ardax-corp/coil-http/blob/2dbb84c2dfe010fe2fa88042353e2fdae135254a/src/http/hpack.coil#L1038"
 order: 13
 ---
 

@@ -8,7 +8,7 @@ name: "map_add"
 signature: "fn map_add(Vec<int> ix, int h) -> int"
 import: "use key_index::{map_add};"
 origin: "builtin"
-source: "https://github.com/ardax-corp/coil-lang/blob/6f150218c6802505fb60170fdb097b0ccde8f344/compiler/src/builtin_docs/key_index.coil#L93"
+source: "https://github.com/ardax-corp/coil-lang/blob/4e370ed3dd0e02bcb83aa7eb4642ca32b528a65f/compiler/src/builtin_docs/key_index.coil#L93"
 order: 15
 ---
 

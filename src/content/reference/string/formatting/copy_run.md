@@ -8,7 +8,7 @@ name: "copy_run"
 signature: "fn copy_run(string s, int from, int to, Vec<byte> out)"
 import: "use string::formatting::{copy_run};"
 origin: "embedded"
-source: "https://github.com/ardax-corp/coil-lang/blob/6f150218c6802505fb60170fdb097b0ccde8f344/compiler/src/prelude/string/formatting.coil#L87"
+source: "https://github.com/ardax-corp/coil-lang/blob/4e370ed3dd0e02bcb83aa7eb4642ca32b528a65f/compiler/src/prelude/string/formatting.coil#L87"
 order: 4
 ---
 

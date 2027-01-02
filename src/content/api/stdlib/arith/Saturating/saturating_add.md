@@ -10,7 +10,7 @@ parent: "Saturating"
 signature: "fn saturating_add(S a, S b) -> S"
 import: "use arith::{Saturating};"
 origin: "stdlib"
-source: "https://github.com/ardax-corp/coil-stdlib/blob/0181c4aae53defaa0413aa197f5f6ce87e059b40/src/arith.coil#L125"
+source: "https://github.com/ardax-corp/coil-stdlib/blob/579b776f5235e8fbca1209112ec25abc2758083b/src/arith.coil#L125"
 order: 0
 ---
 

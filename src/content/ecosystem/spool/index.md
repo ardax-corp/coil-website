@@ -1,7 +1,7 @@
 ---
 title: "spool"
 description: "Project and dependency manager for Coil: the high-level front end over the coil toolchain, shipped as one standalone executable."
-source: "https://github.com/ardax-corp/spool/blob/1e11f05507de0de1769e8c3d507830ff2715234b/README.md"
+source: "https://github.com/ardax-corp/spool/blob/3bfd591dcda9e238699e12032f84e3f65cdec351/README.md"
 ---
 # spool
 
@@ -13,7 +13,8 @@ executable.
 - **Dependencies**: git (semver tags or a pinned `rev`) and path deps, a
   `coil.lock`, transitive resolution, `add`/`remove`/`update`, `tree`, `outdated`
 - **Natives**: `download` fetches `[[ffi.native]]` shared libraries
-- **Tooling**: `doctor`, `cache`
+- **Tooling**: `doctor`, `cache`, and the sources of `coil fmt`,
+  `coil doc` and `coil lsp` ([`tools/`](https://github.com/ardax-corp/spool/tree/3bfd591dcda9e238699e12032f84e3f65cdec351/tools))
 
 coil does not read `[module].roots` from `coil.toml`, so module roots come
 from `--root` flags. spool builds those flags from the manifest, the linked
@@ -54,7 +55,13 @@ That is the whole install. `spool setup`:
   sha256 against the release's `SHA256SUMS` while it arrives (a release
   without one, or a mismatch, is refused);
 - unpacks the toolkit into `~/.coil/bin` (`coil` and its helpers,
-  `coil-fmt`, `coil-test`, `coil-lsp`, …), swapped in only once complete;
+  `coil-test`, `coil-debug`, …), swapped in only once complete;
+- installs the formatter, the documentation generator, the language server
+  and the contract prover (`coil-fmt`, `coil-doc`, `coil-lsp` and
+  `coil-verify`, which `coil fmt`, `coil doc`, `coil lsp` and `coil verify`
+  run) beside coil, from spool's own release on the same channel; they are
+  built from [`tools/`](https://github.com/ardax-corp/spool/tree/3bfd591dcda9e238699e12032f84e3f65cdec351/tools). A
+  failure only warns. `--tools-only` installs just these;
 - copies itself to `~/.coil/bin/spool` (`--bin-dir DIR` puts it elsewhere,
   `--coil-only` skips it);
 - installs [wire](https://github.com/ardax-corp/wire), the build tool, as
@@ -105,7 +112,8 @@ old `~/.coil/stdlib` is unused and can be deleted).
 **Updating.** `spool self-update` brings coil and spool to the newest build
 of the channel setup used (kept in `~/.coil/install.toml`; `--channel`
 switches it). It checks the release's `SHA256SUMS` first and downloads only
-what changed; `--coil-only` / `--spool-only` / `--wire-only` limit it,
+what changed; `--coil-only` (coil with `coil-fmt`,
+`coil-doc`, `coil-lsp` and `coil-verify`) / `--spool-only` / `--tools-only` / `--wire-only` limit it,
 `--no-wire` leaves wire alone, `--force` reinstalls. wire is updated with
 the rest once setup installed it.
 spool replaces its own executable in place.
@@ -162,12 +170,6 @@ git clone https://github.com/ardax-corp/spool.git && cd spool
 
 Without a coil release for your platform (or with `--from-source`), it
 builds coil from source, which needs `cargo` and pcre2 dev files.
-`spool build` makes an AOT executable, which needs coil's native runtime,
-`libcoil.a`. A release ships it beside coil (and inside it); a source build
-also builds it
-(`scripts/build_runtime.sh`, which wants `rustup component add rust-src`, and
-falls back to a plain build); `--install` copies it next to `~/.coil/bin/coil`.
-A coil without it still bootstraps spool as the JIT runner (`--no-aot`).
 
 `bootstrap.sh` does this:
 
@@ -241,16 +243,16 @@ way the library resolves them itself.
 | Command | What it does |
 |---|---|
 | `new <name> [--lib] [--no-git]` / `init` | scaffold `coil.toml`, `src/`, `tests/`, `.gitignore` (and `git init`) |
-| `build [-o PATH] [-O LEVEL] [--jit \| --native] [--target TRIPLE]` | `coil package` of `[entry].file` (default `src/main.coil`) into `target/<name>`: a native executable, or the JIT runner with `--jit` (see [Packaging mode](#packaging-mode)); the shared natives it pins go into the natives cache. `--target` builds for another OS or CPU into `target/<triple>/<name>` (see [Cross builds](#cross-builds)). A `lib` or `module` project builds for a host instead (see [Embedding](#embedding)) |
-| `run [-O LEVEL] [--jit \| --native] [-- ARGS]` | build, then exec `target/<name>` with ARGS and its exit code |
-| `check` | `coil compile` without packaging |
+| `build [-o PATH] [--release \| --profile NAME] [--jit \| --native] [--target TARGET]` | `coil package` of `[entry].file` (default `src/main.coil`) into `target/<name>`: a native executable, or the JIT runner with `--jit` (see [Packaging mode](#packaging-mode)); the shared natives it pins go into the natives cache. `--target` builds for another OS or CPU into `target/<triple>/<name>`, or for Android, iOS, the web or a target file of your own (see [Cross builds](#cross-builds)). A `lib` or `module` project builds for a host instead (see [Embedding](#embedding)). A build uses coil's release profile unless `--profile` picks another (see [Build profiles](#build-profiles)) |
+| `run [--release \| --profile NAME] [--jit \| --native] [-- ARGS]` | build, then exec `target/<name>` with ARGS and its exit code |
+| `check` | `coil compile` without packaging. `--deny-warnings` here, on `build` and on `run` treats warnings in the project's own code as errors (dependencies keep theirs) |
 | `clean [--all]` | remove `target/` (`--all`: also `.spool/`) |
-| `flags [--json] [--for build\|test\|run\|check] [--target TRIPLE]` | print the flags spool gives coil for this project (module roots, grants, and with `--for build` the `coil package` flags), for tools that run coil themselves; `--json` adds the project's root, name, kind, entry and the coil spool uses |
+| `flags [--json] [--for build\|test\|run\|check] [--target TARGET] [--release \| --profile NAME]` | print the flags spool gives coil for this project (module roots, grants, and with `--for build` the `coil package` flags), for tools that run coil themselves; `--json` adds the project's root, name, kind, entry and the coil spool uses; a profile adds `profile` and `profile_flags`, the profile as coil flags |
 | `wire [ARGS]` | run [wire](https://github.com/ardax-corp/wire), the build tool for `wire.toml` recipes (`$WIRE`, else `wire` on `PATH`, else `~/.coil/bin/wire`), with `SPOOL` set to this spool |
 | `test [PATH] [FLAGS]` | `coil test` (default `./tests`): `--coverage`, `--seed N`, `-j N`, `--fail-fast`, … |
 | `coverage [PATH] [FLAGS]` | `test --coverage`: per-file coverage table and `target/coverage/lcov.info` (`--coverage-out F`, `--coverage-per-test F`) |
 | `infect [PATH] [FLAGS]` | mutation testing (`coil mutate`): `--files GLOB`, `--operators`, `--min-score P`, `--json`, … |
-| `fmt [--check] [PATHS]` | `coil fmt` (default `src tests`) |
+| `fmt [--check] [--fix] [PATHS]` | `coil fmt` (default `src tests`); `--fix` also rewrites longhand code into idiomatic Coil |
 | `debug [FILE] [FLAGS]` | `coil debug` on `[entry].file` (`--dap` for an IDE adapter) |
 | `dissect [FILE] [FLAGS]` | `coil dissect` of `[entry].file` (`--fn`, `--hir`, `--ast`, …) |
 | `doc [show NAME \| search WORDS] [FLAGS]` | `coil doc`: HTML (or `-f markdown\|man\|json`) from `///` comments into `target/doc`, with the builtins, the stdlib and every linked package documented beside the project so its docs link into them (`--no-builtins`, `--no-deps`); `show` / `search` read the same libraries in the terminal. `[doc]` in `coil.toml` sets the defaults (see below); a `coil-doc.toml` in the project root takes over and spool only forwards the flags |
@@ -267,7 +269,7 @@ way the library resolves them itself.
 | `allow-include <name>` | allow a dependency's include-hook |
 | `allow-comptime <name>` | let a dependency's compile-time code use its own `[comptime]` grants |
 | `target add\|list\|remove TRIPLE...` | install, list or delete the link kits cross builds need (see [Cross builds](#cross-builds)) |
-| `doctor [--plain\|--json] [--online]` | check coil, its native runtime (`libcoil.a`), `cc`, git, sh, downloads, the install, cross-build targets (lld, installed kits), your shell (`PATH`, completions), stdlib and project roots |
+| `doctor [--plain\|--json] [--online]` | check coil, `cc`, git, sh, downloads, the install, cross-build targets (lld, installed kits), your shell (`PATH`, completions), stdlib and project roots |
 | `setup [--channel C] [--path] [--completions] [--shell S]` | install coil (and spool itself) into `~/.coil/bin`; put it on `PATH` and load tab completion in your shell |
 | `completions SHELL` | print spool's tab-completion script (bash, zsh, fish, powershell, elvish, nushell, clink) |
 | `self-update [--coil-only\|--spool-only]` | update coil and spool to the newest build of their channel |
@@ -344,6 +346,34 @@ That needs a coil whose `coil lsp` accepts `--root` (ardax-corp/coil-lang#589)
 and `--workspace`; with an older one spool passes what it accepts.
 
 `add` and `remove` restore `coil.toml` and `coil.lock` if the install fails.
+
+### Build profiles
+
+coil builds with a profile: `dev` (the default for `coil run` and `coil
+test`: every optimization, every contract checked, full debug info),
+`release` (only `requires` checked, function names and lines for
+backtraces; the default for `coil package`, so for `spool build` and
+`spool run`) and `size` (release with smaller code). `--release` and
+`--profile NAME` pick one on `build`, `run`, `flags` and the commands that
+forward to coil (`test`, `check`, ...).
+
+A `[profile.NAME]` table in `coil.toml` makes another profile from one of
+those, or changes one of them. coil never reads `coil.toml`, so spool turns
+the table into coil flags:
+
+```toml
+[profile.bench]
+inherits = "release"   # dev, release, size or another [profile.NAME]
+contracts = "all"      # all, requires or off (coil's --contracts)
+debug = 2              # 0, 1 or 2 (coil's -g)
+```
+
+`spool build --profile bench` runs `coil package --profile release
+--contracts all -g 2`. A profile that is not built in needs `inherits`; a
+chain of them ends at a built-in one, and the nearest table that sets a key
+wins. A profile picks its optimizations only by what it inherits: there is
+no optimization level to set. `spool doctor` lists the profile each command
+uses and the project's own profiles as the flags they expand to.
 
 ### Memory strategy
 
@@ -617,10 +647,7 @@ coil's `expected library at <checkout>/native/libtls.so`.
 
 `[build] mode = "native"` or `"jit"` in `coil.toml` sets the project's mode;
 `--native` or `--jit` on `spool build` / `spool run` overrides it for one
-build. `[build] runtime = "rust"` links a native build or a `lib` with coil's
-runtime library in Rust (`libcoil.a`, beside `coil`) instead of the runtime
-written in Coil. `spool doctor` reports whether that library and `cc` are
-there.
+build. `spool doctor` reports whether `cc` is there.
 
 ### Static natives
 
@@ -690,9 +717,9 @@ The cross targets are `x86_64-unknown-linux-musl` and
 `aarch64-unknown-linux-musl` (fully static, any distro),
 `x86_64-pc-windows-gnu`, `aarch64-apple-darwin` and `x86_64-apple-darwin`
 (ad-hoc signed), plus `wasm32-wasip1` (`target/wasm32-wasip1/<name>.wasm`,
-coil's interpreter with the program inside, for wasmtime or Node; no native
-libraries); `spool target list --available` shows which of them the
-release has kits for. glibc Linux and `windows-msvc` build only on their own
+the program compiled to WebAssembly with coil's runtime, for wasmtime or Node;
+only a program that links C libraries needs the kit); `spool target list
+--available` shows which of them the release has kits for. glibc Linux and `windows-msvc` build only on their own
 machines. `--target host` (or the host's own triple) is a normal build.
 
 - `spool target add TRIPLE...` downloads `coil-target-<triple>.tar.gz` from
@@ -721,6 +748,39 @@ machines. `--target host` (or the host's own triple) is a normal build.
 - `[package] kind = "lib"` takes `--target` too (`target/<triple>/lib<name>.a`);
   a `module` (`.ccoil`) runs on any target and takes none. `spool run` runs on
   this machine only.
+
+#### Phones, the web and platforms of your own
+
+An app for a platform that starts it itself is built as what that platform
+takes:
+
+| `--target` | Writes | Then |
+|---|---|---|
+| `aarch64-linux-android`, `x86_64-linux-android` | `target/<triple>/lib<name>.so` | the app's `jniLibs/<abi>/`; needs `spool target add` |
+| `aarch64-apple-ios`, `aarch64-apple-ios-sim` | `target/<triple>/lib<name>.a` and `<name>.h` | the Xcode project; no kit |
+| `wasm32-unknown-emscripten` | `target/<triple>/<name>.html`, `.js`, `.wasm` | a web server; needs emcc |
+| `./board.toml` (a target file) | `target/<file's name>/lib<name>.a`, `<name>.h`, `coil_platform.h` | the platform's own linker |
+
+A target file describes a platform coil has no target for; a target file
+kept in a kit directory as `<name>/target.toml` is found by `--target NAME`
+too. A program with no `main`, whose entry is an `extern fn` the platform
+calls (`android_main`, `SDL_main`), starts the runtime on that first call.
+
+`[targets.NAME]` in `coil.toml` gives a target a short name and, with
+`emit`, chooses what an app is built as (`exe`, `shared` or `lib`):
+
+```toml
+[targets.android]
+target = "aarch64-linux-android"
+
+[targets.board]
+target = "./board.toml"     # relative to the project
+emit = "lib"
+```
+
+`spool build --target android` then writes into `target/android/`.
+`spool flags --target NAME` shows the `coil package` flags, and `--json`
+adds `emit`.
 
 ## Embedding
 

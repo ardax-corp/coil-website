@@ -8,7 +8,7 @@ name: "pack16"
 signature: "fn pack16((int, int, int, int, int, int, int, int) lanes) -> I16x8"
 import: "use simd::{pack16};"
 origin: "embedded"
-source: "https://github.com/ardax-corp/coil-lang/blob/6f150218c6802505fb60170fdb097b0ccde8f344/compiler/src/prelude/simd.coil#L1072"
+source: "https://github.com/ardax-corp/coil-lang/blob/4e370ed3dd0e02bcb83aa7eb4642ca32b528a65f/compiler/src/prelude/simd.coil#L1072"
 order: 65
 ---
 

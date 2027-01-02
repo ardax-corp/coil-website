@@ -9,7 +9,7 @@ name: "redirect_request"
 signature: "fn redirect_request( Request req, Url u, int status, string location, ) -> Result<Option<Request>, HttpError>"
 import: "use http::redirect::{redirect_request};"
 origin: "package"
-source: "https://github.com/ardax-corp/coil-http/blob/aa2ead6d2fd3e827f5346ed3a4f2d6b95f78db2a/src/http/redirect.coil#L94"
+source: "https://github.com/ardax-corp/coil-http/blob/2dbb84c2dfe010fe2fa88042353e2fdae135254a/src/http/redirect.coil#L94"
 order: 3
 ---
 

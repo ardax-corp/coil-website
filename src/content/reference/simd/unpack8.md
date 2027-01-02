@@ -8,7 +8,7 @@ name: "unpack8"
 signature: "fn unpack8( I8x16 value, ) -> (int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int)"
 import: "use simd::{unpack8};"
 origin: "embedded"
-source: "https://github.com/ardax-corp/coil-lang/blob/6f150218c6802505fb60170fdb097b0ccde8f344/compiler/src/prelude/simd.coil#L513"
+source: "https://github.com/ardax-corp/coil-lang/blob/4e370ed3dd0e02bcb83aa7eb4642ca32b528a65f/compiler/src/prelude/simd.coil#L513"
 order: 52
 ---
 

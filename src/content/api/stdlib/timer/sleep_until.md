@@ -9,7 +9,7 @@ name: "sleep_until"
 signature: "fn sleep_until(int deadline)"
 import: "use timer::{sleep_until};"
 origin: "stdlib"
-source: "https://github.com/ardax-corp/coil-stdlib/blob/0181c4aae53defaa0413aa197f5f6ce87e059b40/src/timer.coil#L22"
+source: "https://github.com/ardax-corp/coil-stdlib/blob/579b776f5235e8fbca1209112ec25abc2758083b/src/timer.coil#L22"
 order: 1
 ---
 

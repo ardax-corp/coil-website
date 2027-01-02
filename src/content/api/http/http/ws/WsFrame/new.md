@@ -10,7 +10,7 @@ parent: "WsFrame"
 signature: "pub static fn new(int fin, int opcode, int masked, Vec<byte> payload) -> WsFrame"
 import: "use http::ws::{WsFrame};"
 origin: "package"
-source: "https://github.com/ardax-corp/coil-http/blob/aa2ead6d2fd3e827f5346ed3a4f2d6b95f78db2a/src/http/ws.coil#L65"
+source: "https://github.com/ardax-corp/coil-http/blob/2dbb84c2dfe010fe2fa88042353e2fdae135254a/src/http/ws.coil#L65"
 order: 0
 ---
 

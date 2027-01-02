@@ -1,7 +1,7 @@
 ---
 title: "IO adapters (io::buffered, io::sync, io::file, net)"
 description: "Non-blocking streams are the compiler virtual module io. This package adds blocking loops and whole-file helpers on top."
-source: "https://github.com/ardax-corp/coil-stdlib/blob/0181c4aae53defaa0413aa197f5f6ce87e059b40/docs/io.md"
+source: "https://github.com/ardax-corp/coil-stdlib/blob/579b776f5235e8fbca1209112ec25abc2758083b/docs/io.md"
 ---
 # IO adapters (`io::buffered`, `io::sync`, `io::file`, `net`)
 

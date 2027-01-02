@@ -8,7 +8,7 @@ name: "unpack32"
 signature: "fn unpack32(I32x4 value) -> (int, int, int, int)"
 import: "use simd::{unpack32};"
 origin: "embedded"
-source: "https://github.com/ardax-corp/coil-lang/blob/6f150218c6802505fb60170fdb097b0ccde8f344/compiler/src/prelude/simd.coil#L1423"
+source: "https://github.com/ardax-corp/coil-lang/blob/4e370ed3dd0e02bcb83aa7eb4642ca32b528a65f/compiler/src/prelude/simd.coil#L1423"
 order: 80
 ---
 

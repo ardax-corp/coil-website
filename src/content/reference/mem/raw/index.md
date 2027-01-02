@@ -35,4 +35,5 @@ use mem::raw::{load8, load16};
 | [`copy`](/docs/reference/mem/raw/copy) | Copy `n` bytes from `src` to `dst`. |
 | [`heap`](/docs/reference/mem/raw/heap) | The address of the heap running the call, `0` where none runs Coil code. |
 | [`shares`](/docs/reference/mem/raw/shares) | Whether an object of one heap may be named from another's: the program starts threads. |
+| [`cyclic`](/docs/reference/mem/raw/cyclic) | Whether the program has a type whose objects can close a reference cycle: a hook that takes an owner off an object that lives on then marks it for the cycle collector. |
 | [`layout`](/docs/reference/mem/raw/layout) | The running runtime's value of layout entry `which` (`common::memory_layout`'s indices: an object header's and a heap's byte offsets, their flags), `-1` for no entry. |

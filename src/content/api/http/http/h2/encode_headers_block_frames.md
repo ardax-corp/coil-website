@@ -9,7 +9,7 @@ name: "encode_headers_block_frames"
 signature: "fn encode_headers_block_frames(int stream_id, Vec<byte> block, int end_stream, int max_payload) -> Vec<byte>"
 import: "use http::h2::{encode_headers_block_frames};"
 origin: "package"
-source: "https://github.com/ardax-corp/coil-http/blob/aa2ead6d2fd3e827f5346ed3a4f2d6b95f78db2a/src/http/h2.coil#L526"
+source: "https://github.com/ardax-corp/coil-http/blob/2dbb84c2dfe010fe2fa88042353e2fdae135254a/src/http/h2.coil#L526"
 order: 53
 ---
 

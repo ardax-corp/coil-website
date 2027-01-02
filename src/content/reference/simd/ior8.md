@@ -8,7 +8,7 @@ name: "ior8"
 signature: "fn ior8(I64x8 a, I64x8 b) -> I64x8"
 import: "use simd::{ior8};"
 origin: "embedded"
-source: "https://github.com/ardax-corp/coil-lang/blob/6f150218c6802505fb60170fdb097b0ccde8f344/compiler/src/prelude/simd.coil#L370"
+source: "https://github.com/ardax-corp/coil-lang/blob/4e370ed3dd0e02bcb83aa7eb4642ca32b528a65f/compiler/src/prelude/simd.coil#L370"
 order: 39
 ---
 

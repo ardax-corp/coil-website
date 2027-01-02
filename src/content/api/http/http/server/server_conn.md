@@ -9,7 +9,7 @@ name: "server_conn"
 signature: "fn server_conn(Server srv, Stream conn, int timeout_ms, string alpn) -> Result<Conn, HttpError>"
 import: "use http::server::{server_conn};"
 origin: "package"
-source: "https://github.com/ardax-corp/coil-http/blob/aa2ead6d2fd3e827f5346ed3a4f2d6b95f78db2a/src/http/server.coil#L219"
+source: "https://github.com/ardax-corp/coil-http/blob/2dbb84c2dfe010fe2fa88042353e2fdae135254a/src/http/server.coil#L219"
 order: 2
 ---
 

@@ -9,7 +9,7 @@ parent: "Write"
 signature: "fn write(S s, readonly Vec<byte> buf) -> Result<int, IoError>"
 import: "use stream_io::{Write};"
 origin: "embedded"
-source: "https://github.com/ardax-corp/coil-lang/blob/6f150218c6802505fb60170fdb097b0ccde8f344/compiler/src/prelude/stream_io.coil#L26"
+source: "https://github.com/ardax-corp/coil-lang/blob/4e370ed3dd0e02bcb83aa7eb4642ca32b528a65f/compiler/src/prelude/stream_io.coil#L26"
 order: 0
 ---
 

@@ -9,7 +9,7 @@ parent: "Option"
 signature: "pub fn unwrap_or_else(fn() -> T f) -> T"
 origin: "builtin"
 auto: true
-source: "https://github.com/ardax-corp/coil-lang/blob/6f150218c6802505fb60170fdb097b0ccde8f344/compiler/src/prelude/core.coil#L83"
+source: "https://github.com/ardax-corp/coil-lang/blob/4e370ed3dd0e02bcb83aa7eb4642ca32b528a65f/compiler/src/prelude/core.coil#L83"
 order: 3
 ---
 

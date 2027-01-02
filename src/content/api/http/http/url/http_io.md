@@ -9,7 +9,7 @@ name: "http_io"
 signature: "fn http_io(IoError e) -> HttpError"
 import: "use http::url::{http_io};"
 origin: "package"
-source: "https://github.com/ardax-corp/coil-http/blob/aa2ead6d2fd3e827f5346ed3a4f2d6b95f78db2a/src/http/url.coil#L338"
+source: "https://github.com/ardax-corp/coil-http/blob/2dbb84c2dfe010fe2fa88042353e2fdae135254a/src/http/url.coil#L338"
 order: 3
 ---
 

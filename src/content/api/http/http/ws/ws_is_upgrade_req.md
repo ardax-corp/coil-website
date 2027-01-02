@@ -9,7 +9,7 @@ name: "ws_is_upgrade_req"
 signature: "fn ws_is_upgrade_req(IncomingRequest req) -> int"
 import: "use http::ws::{ws_is_upgrade_req};"
 origin: "package"
-source: "https://github.com/ardax-corp/coil-http/blob/aa2ead6d2fd3e827f5346ed3a4f2d6b95f78db2a/src/http/ws.coil#L441"
+source: "https://github.com/ardax-corp/coil-http/blob/2dbb84c2dfe010fe2fa88042353e2fdae135254a/src/http/ws.coil#L441"
 order: 12
 ---
 

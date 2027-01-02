@@ -9,7 +9,7 @@ name: "read_line"
 signature: "fn read_line<R: Read>(R r) -> Result<Option<string>, IoError>"
 import: "use io::sync::{read_line};"
 origin: "stdlib"
-source: "https://github.com/ardax-corp/coil-stdlib/blob/0181c4aae53defaa0413aa197f5f6ce87e059b40/src/io/sync.coil#L300"
+source: "https://github.com/ardax-corp/coil-stdlib/blob/579b776f5235e8fbca1209112ec25abc2758083b/src/io/sync.coil#L300"
 order: 10
 ---
 

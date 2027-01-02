@@ -10,7 +10,7 @@ signature: "fn trunc(float x) -> float"
 signatures: ["fn trunc(float x) -> float","fn trunc(float32 x) -> float32"]
 import: "use num::{trunc};"
 origin: "stdlib"
-source: "https://github.com/ardax-corp/coil-stdlib/blob/0181c4aae53defaa0413aa197f5f6ce87e059b40/src/num.coil#L193"
+source: "https://github.com/ardax-corp/coil-stdlib/blob/579b776f5235e8fbca1209112ec25abc2758083b/src/num.coil#L193"
 order: 11
 ---
 

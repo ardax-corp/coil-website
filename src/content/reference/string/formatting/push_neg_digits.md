@@ -8,7 +8,7 @@ name: "push_neg_digits"
 signature: "fn push_neg_digits(Vec<byte> out, int v)"
 import: "use string::formatting::{push_neg_digits};"
 origin: "embedded"
-source: "https://github.com/ardax-corp/coil-lang/blob/6f150218c6802505fb60170fdb097b0ccde8f344/compiler/src/prelude/string/formatting.coil#L102"
+source: "https://github.com/ardax-corp/coil-lang/blob/4e370ed3dd0e02bcb83aa7eb4642ca32b528a65f/compiler/src/prelude/string/formatting.coil#L102"
 order: 6
 ---
 

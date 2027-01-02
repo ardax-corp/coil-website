@@ -8,7 +8,7 @@ name: "isub4"
 signature: "fn isub4(I64x4 a, I64x4 b) -> I64x4"
 import: "use simd::{isub4};"
 origin: "embedded"
-source: "https://github.com/ardax-corp/coil-lang/blob/6f150218c6802505fb60170fdb097b0ccde8f344/compiler/src/prelude/simd.coil#L281"
+source: "https://github.com/ardax-corp/coil-lang/blob/4e370ed3dd0e02bcb83aa7eb4642ca32b528a65f/compiler/src/prelude/simd.coil#L281"
 order: 30
 ---
 

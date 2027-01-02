@@ -1,13 +1,13 @@
 ---
 title: "coil-gzip"
-description: "Userland RFC 1952 gzip for coil. Package name is gzip, so use gzip::{compress, decompress, crc32, Gzip, GzipError} resolves here."
-source: "https://github.com/ardax-corp/coil-gzip/blob/17b75a04e78ab627f2552b323ab84aaeeeea3944/README.md"
+description: "Userland RFC 1952 gzip for coil. Package name is gzip, so use gzip::{compress, decompress, Gzip, GzipError} resolves here."
+source: "https://github.com/ardax-corp/coil-gzip/blob/55998e7411b53fdac61d6b9f316fb3cdb6cafc04/README.md"
 ---
 # coil-gzip
 
-Userland RFC 1952 gzip for [coil](https://github.com/ardax-corp/coil-lang). Package name is `gzip`, so `use gzip::{compress, decompress, crc32, Gzip, GzipError}` resolves here.
+Userland RFC 1952 gzip for [coil](https://github.com/ardax-corp/coil-lang). Package name is `gzip`, so `use gzip::{compress, decompress, Gzip, GzipError}` resolves here.
 
-Pure Coil: no native library, no ZIP, and no `[ffi] allow`. A gzip member is a 10-byte header (plus optional extra/name/comment/hcrc on decode), a **raw DEFLATE** body from [`coil-deflate`](https://github.com/ardax-corp/coil-deflate), then CRC32 and ISIZE.
+Pure Coil: no native library, no ZIP, and no `[ffi] allow`. A gzip member is a 10-byte header (plus optional extra/name/comment/hcrc on decode), a **raw DEFLATE** body from [`coil-deflate`](https://github.com/ardax-corp/coil-deflate), then CRC32 and ISIZE. The checksum is `hash::Crc32` of [coil-stdlib](https://github.com/ardax-corp/coil-stdlib), so a program that uses this package needs the stdlib too.
 
 ## Example
 
@@ -38,14 +38,13 @@ Run it with `coil --root ../coil-gzip/src --root ../coil-deflate/src --root ../c
 | `compress` | RFC 1952 member (`Vec<byte>` → `Vec<byte>`) |
 | `decompress` | RFC 1952 inflate + CRC32/ISIZE check |
 | `Gzip::compress` / `Gzip::decompress` | Same, as static methods |
-| `crc32` | IEEE CRC-32 of a byte vector |
 | `GzipError` | Failure type (`Invalid { message }`) |
 
 ## Layout
 
 | Path | Role |
 |------|------|
-| `src/gzip.coil` | The `gzip` module: `compress` / `decompress`, `Gzip`, `GzipError`, `crc32`, member header and trailer handling |
+| `src/gzip.coil` | The `gzip` module: `compress` / `decompress`, `Gzip`, `GzipError`, member header and trailer handling |
 | `tests/` | Round-trip, known-vector and error-case tests (`coil test`) |
 | `coil.toml` | spool manifest (`[package] name = "gzip"`, depends on `deflate`); coil does not read it |
 
@@ -55,8 +54,8 @@ Run it with `coil --root ../coil-gzip/src --root ../coil-deflate/src --root ../c
 spool add gzip --git https://github.com/ardax-corp/coil-gzip.git --rev <commit SHA>
 ```
 
-No tags yet, so pin a commit. spool also fetches the `deflate` dependency. Without spool, clone this repo and [coil-deflate](https://github.com/ardax-corp/coil-deflate) next to your project and pass `--root ../coil-gzip/src --root ../coil-deflate/src` to `coil`. See [docs/consume.md](/packages/gzip/consume).
+No tags yet, so pin a commit. spool also fetches the `deflate` dependency. Without spool, clone this repo and [coil-deflate](https://github.com/ardax-corp/coil-deflate) next to your project and pass `--root ../coil-gzip/src --root ../coil-deflate/src --root ../coil-stdlib/src` to `coil`. See [docs/consume.md](/packages/gzip/consume).
 
 ## License
 
-MIT. See [LICENSE](https://github.com/ardax-corp/coil-gzip/tree/17b75a04e78ab627f2552b323ab84aaeeeea3944/LICENSE).
+MIT. See [LICENSE](https://github.com/ardax-corp/coil-gzip/tree/55998e7411b53fdac61d6b9f316fb3cdb6cafc04/LICENSE).
