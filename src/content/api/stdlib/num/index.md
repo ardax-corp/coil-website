@@ -8,7 +8,7 @@ kind: "module"
 name: "num"
 origin: "stdlib"
 auto: false
-order: 24
+order: 25
 ---
 
 Float functions such as [`sqrt`](/docs/reference/prelude/num/sqrt) and `sin` are in [`math`](/packages/stdlib/reference/math); this module adds the rest. Powers are the `**` operator.

@@ -9,7 +9,7 @@ name: "repeat"
 signature: "fn repeat(Vec<byte> src, int n) -> Vec<byte>"
 import: "use bytes::{repeat};"
 origin: "stdlib"
-source: "https://github.com/ardax-corp/coil-stdlib/blob/0181c4aae53defaa0413aa197f5f6ce87e059b40/src/bytes.coil#L364"
+source: "https://github.com/ardax-corp/coil-stdlib/blob/579b776f5235e8fbca1209112ec25abc2758083b/src/bytes.coil#L364"
 order: 15
 ---
 

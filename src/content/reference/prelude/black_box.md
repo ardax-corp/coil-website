@@ -8,13 +8,13 @@ name: "black_box"
 signature: "fn black_box<T>(T x) -> T"
 origin: "builtin"
 auto: true
-source: "https://github.com/ardax-corp/coil-lang/blob/6f150218c6802505fb60170fdb097b0ccde8f344/compiler/src/builtin_docs/prelude.coil#L448"
+source: "https://github.com/ardax-corp/coil-lang/blob/4e370ed3dd0e02bcb83aa7eb4642ca32b528a65f/compiler/src/builtin_docs/prelude.coil#L448"
 order: 8
 ---
 
 Returns `x` unchanged, through a call the optimizer cannot see into.
 
-Use it in benchmarks: in every build profile a pure function called with
+Use it in benchmarks: at `-O2` and above a pure function called with
 constant arguments is computed while compiling, so `fib(30)` would time
 nothing. `fib(black_box(30))` runs the call. A function that calls
 `black_box` counts as reading host state, so it is never computed at

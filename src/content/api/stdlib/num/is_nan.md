@@ -10,7 +10,7 @@ signature: "fn is_nan(float x) -> bool"
 signatures: ["fn is_nan(float x) -> bool","fn is_nan(float32 x) -> bool"]
 import: "use num::{is_nan};"
 origin: "stdlib"
-source: "https://github.com/ardax-corp/coil-stdlib/blob/0181c4aae53defaa0413aa197f5f6ce87e059b40/src/num.coil#L206"
+source: "https://github.com/ardax-corp/coil-stdlib/blob/579b776f5235e8fbca1209112ec25abc2758083b/src/num.coil#L206"
 order: 13
 ---
 

@@ -1,7 +1,7 @@
 ---
 title: "Module catalog"
 description: "use path:: is banned (E0124). List names explicitly."
-source: "https://github.com/ardax-corp/coil-stdlib/blob/0181c4aae53defaa0413aa197f5f6ce87e059b40/docs/modules.md"
+source: "https://github.com/ardax-corp/coil-stdlib/blob/579b776f5235e8fbca1209112ec25abc2758083b/docs/modules.md"
 ---
 # Module catalog
 
@@ -35,6 +35,7 @@ package (`use json::{Json, JsonValue, JsonError};`). There is no in-tree
 | `bytes` | `use bytes::{slice, concat, to_hex, …};` | `Vec<byte>` helpers; `Bytes` wrapper; hex encode/decode |
 | `text` | `use text::{Searchable, Text, Joined, from_codepoints};` | String helpers via UTF-8 bytes (virtual `string` owns `format` / `to_bytes`). `Text` gives `string` plain-value methods: `s.trim()` / `trim_start` / `trim_end` / `to_lower` / `to_upper` (Latin, Greek, Cyrillic and Armenian as well as ASCII) / `chars` / `codepoints` / `char_len` / `char_at(i)` / `lines` / `repeat(n)` / `pad_left(width, fill)` / `pad_right` (an empty `fill` returns `s`), plus `s.slice(a, b)` / `split_at(i)`, which return `Err("utf8")` for an offset inside a character, and `s.rfind(needle)` (`Option<Span>` of the last match). `Joined` gives `Vec<string>` `parts.join(sep)`. `Searchable` gives `string` (and any `Show` type with an empty `impl`) pattern methods: `"foobar".contains(p)`, `starts_with` / `ends_with` / `find` / `find_all` / `split` / `split_once` / `replace_first` / `replace_all`, where `p` is a `string` or any `Pattern` (coil-regex's `Regex`) |
 | `encoding` | `use encoding::{encode, decode};` | Standard Base64 encode/decode |
+| `hash` | `use hash::{Sha256, Sha1, Crc32};` | Plain hashes and checksums over data as it arrives: `Sha256::of(data).hex()` / `.digest()`, `Sha256::of_file(path)`, or `new()` with `update` / `update_range(data, start, end)` / `update_from(stream)`; `Sha1` (for protocols that ask for it) the same, `Crc32::of(data).value()` (gzip, zip, PNG). Not constant-time: keyed hashes are [coil-crypto](https://github.com/ardax-corp/coil-crypto) |
 | `fmt` | `use fmt::{Buf, pad_left, …};` | Incremental string builder (`Buf`) and padding helpers |
 | `collections` | `use collections::{sort, sort_by, reverse, …};` | Stable mergesort / `sort_by` (`T -> K` with `K: Ord`) / `reverse` / `collect_ints`; strings sort by UTF-8 bytes |
 | `collections::vec` | `use collections::vec::{VecOps, VecEq, VecOrd, VecSum};` | `Vec<T>` methods: `VecOps` (any `T`): `map` / `filter` / `fold` / `enumerate` / `zip` / `any` / `all` / `count` / `take` / `skip` / `first` / `last` / `concat` / `chunks` / `windows` / `partition`; `VecEq` (`T: Eq`): `contains` / `index_of` / `dedup`; `VecOrd` (`T: Ord`): `min` / `max` / `binary_search`; `VecSum`: `sum` on `Vec<int>` / `Vec<float>` |

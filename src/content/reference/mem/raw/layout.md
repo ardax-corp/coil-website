@@ -8,8 +8,8 @@ name: "layout"
 signature: "fn layout(int which) -> int"
 import: "use mem::raw::{layout};"
 origin: "builtin"
-source: "https://github.com/ardax-corp/coil-lang/blob/6f150218c6802505fb60170fdb097b0ccde8f344/compiler/src/builtin_docs/mem/raw.coil#L83"
-order: 13
+source: "https://github.com/ardax-corp/coil-lang/blob/4e370ed3dd0e02bcb83aa7eb4642ca32b528a65f/compiler/src/builtin_docs/mem/raw.coil#L89"
+order: 14
 ---
 
 The running runtime's value of layout entry `which` (`common::memory_layout`'s indices: an object header's and a heap's byte offsets, their flags), `-1` for no entry. A strategy's hooks read the layout through it, so code one build compiled reads the layout of the build that runs it; native code makes it a constant.

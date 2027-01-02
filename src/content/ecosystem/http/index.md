@@ -1,7 +1,7 @@
 ---
 title: "coil-http"
 description: "HTTP/1.1 and HTTP/2 client and server, plus WebSocket, for Coil. Extracted from coil-stdlib with a class-oriented API, connection pooling, and an extensible server handler trait."
-source: "https://github.com/ardax-corp/coil-http/blob/aa2ead6d2fd3e827f5346ed3a4f2d6b95f78db2a/README.md"
+source: "https://github.com/ardax-corp/coil-http/blob/2dbb84c2dfe010fe2fa88042353e2fdae135254a/README.md"
 ---
 # coil-http
 
@@ -105,11 +105,10 @@ coil test --root ../coil-stdlib/src --root .spool/deps/tls/src \
 | `http::h2` | HTTP/2 frames, connection preface, ALPN helpers |
 | `http::h2_session` | `H2Session` (in-memory HTTP/2 connection state), one-shot `h2_request` / `h2_connect` |
 | `http::hpack` | HPACK header compression (RFC 7541) |
-| `http::sha1` | SHA-1, for the WebSocket handshake only |
 | `http::h3` | HTTP/3 placeholder (returns `NotSupported`) |
 
 Every public item has `///` docs with examples. See [docs/](/packages/http/guide) for topic guides and [docs/limitations.md](/packages/http/limitations) for what v1 does not do.
 
 ## License
 
-MIT — see [LICENSE](https://github.com/ardax-corp/coil-http/tree/aa2ead6d2fd3e827f5346ed3a4f2d6b95f78db2a/LICENSE).
+MIT — see [LICENSE](https://github.com/ardax-corp/coil-http/tree/2dbb84c2dfe010fe2fa88042353e2fdae135254a/LICENSE).

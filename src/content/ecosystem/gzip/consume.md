@@ -1,13 +1,13 @@
 ---
 title: "Consuming coil-gzip"
-description: "This package is gzip. use gzip::{compress, decompress, crc32, Gzip, GzipError} resolves from src/gzip.coil. The repo is https://github.com/ardax-corp/coil-gzip.git. There is no…"
-source: "https://github.com/ardax-corp/coil-gzip/blob/17b75a04e78ab627f2552b323ab84aaeeeea3944/docs/consume.md"
+description: "This package is gzip. use gzip::{compress, decompress, Gzip, GzipError} resolves from src/gzip.coil. The repo is https://github.com/ardax-corp/coil-gzip.git. There is no…"
+source: "https://github.com/ardax-corp/coil-gzip/blob/55998e7411b53fdac61d6b9f316fb3cdb6cafc04/docs/consume.md"
 ---
 # Consuming coil-gzip
 
-This package is `gzip`. `use gzip::{compress, decompress, crc32, Gzip, GzipError}` resolves from `src/gzip.coil`. The repo is `https://github.com/ardax-corp/coil-gzip.git`. There is no native/FFI dep.
+This package is `gzip`. `use gzip::{compress, decompress, Gzip, GzipError}` resolves from `src/gzip.coil`. The repo is `https://github.com/ardax-corp/coil-gzip.git`. There is no native/FFI dep.
 
-Raw DEFLATE comes from [`coil-deflate`](https://github.com/ardax-corp/coil-deflate) (`https://github.com/ardax-corp/coil-deflate.git`), package `deflate`.
+Raw DEFLATE comes from [`coil-deflate`](https://github.com/ardax-corp/coil-deflate) (`https://github.com/ardax-corp/coil-deflate.git`), package `deflate`. The CRC-32 of the trailer comes from `hash` in [`coil-stdlib`](https://github.com/ardax-corp/coil-stdlib), which your project declares as its own dependency.
 
 The Coil compiler does **not** read `coil.toml` or `coil.lock`. Module search is `--root` (repeatable) plus default `src`. It does not follow path or git deps.
 
@@ -23,11 +23,12 @@ This repo has no tags, so pin a commit with `--rev`. spool records the dep, writ
 
 ## Without spool
 
-Clone both repos next to your project and pass a root for each:
+Clone them next to your project and pass a root for each:
 
 ```bash
 git clone https://github.com/ardax-corp/coil-gzip.git ../coil-gzip
 git clone https://github.com/ardax-corp/coil-deflate.git ../coil-deflate
+git clone https://github.com/ardax-corp/coil-stdlib.git ../coil-stdlib
 coil --root ../coil-gzip/src --root ../coil-deflate/src --root ../coil-stdlib/src main.coil
 ```
 
@@ -41,7 +42,7 @@ coil reads no `coil.toml`; spool turns its dependencies into these `--root`s.
 
 ## Call compress / decompress
 
-Signatures are in [`src/gzip.coil`](https://github.com/ardax-corp/coil-gzip/blob/17b75a04e78ab627f2552b323ab84aaeeeea3944/src/gzip.coil). Call patterns are in [`tests/roundtrip.coil`](https://github.com/ardax-corp/coil-gzip/blob/17b75a04e78ab627f2552b323ab84aaeeeea3944/tests/roundtrip.coil) and [`tests/vectors.coil`](https://github.com/ardax-corp/coil-gzip/blob/17b75a04e78ab627f2552b323ab84aaeeeea3944/tests/vectors.coil).
+Signatures are in [`src/gzip.coil`](https://github.com/ardax-corp/coil-gzip/blob/55998e7411b53fdac61d6b9f316fb3cdb6cafc04/src/gzip.coil). Call patterns are in [`tests/roundtrip.coil`](https://github.com/ardax-corp/coil-gzip/blob/55998e7411b53fdac61d6b9f316fb3cdb6cafc04/tests/roundtrip.coil) and [`tests/vectors.coil`](https://github.com/ardax-corp/coil-gzip/blob/55998e7411b53fdac61d6b9f316fb3cdb6cafc04/tests/vectors.coil).
 
 ```coil
 use string::{to_bytes};

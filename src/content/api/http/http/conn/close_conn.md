@@ -9,7 +9,7 @@ name: "close_conn"
 signature: "fn close_conn(HttpConn c)"
 import: "use http::conn::{close_conn};"
 origin: "package"
-source: "https://github.com/ardax-corp/coil-http/blob/aa2ead6d2fd3e827f5346ed3a4f2d6b95f78db2a/src/http/conn.coil#L109"
+source: "https://github.com/ardax-corp/coil-http/blob/2dbb84c2dfe010fe2fa88042353e2fdae135254a/src/http/conn.coil#L109"
 order: 2
 ---
 

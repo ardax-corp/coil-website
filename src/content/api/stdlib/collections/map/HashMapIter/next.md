@@ -10,7 +10,7 @@ parent: "HashMapIter"
 signature: "pub fn next() -> Option<Pair<K, V>>"
 import: "use collections::map::{HashMapIter};"
 origin: "stdlib"
-source: "https://github.com/ardax-corp/coil-stdlib/blob/0181c4aae53defaa0413aa197f5f6ce87e059b40/src/collections/map.coil#L646"
+source: "https://github.com/ardax-corp/coil-stdlib/blob/579b776f5235e8fbca1209112ec25abc2758083b/src/collections/map.coil#L646"
 order: 0
 ---
 

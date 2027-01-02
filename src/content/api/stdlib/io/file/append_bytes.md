@@ -9,7 +9,7 @@ name: "append_bytes"
 signature: "fn append_bytes(string path, Vec<byte> buf) -> Result<int, IoError>"
 import: "use io::file::{append_bytes};"
 origin: "stdlib"
-source: "https://github.com/ardax-corp/coil-stdlib/blob/0181c4aae53defaa0413aa197f5f6ce87e059b40/src/io/file.coil#L97"
+source: "https://github.com/ardax-corp/coil-stdlib/blob/579b776f5235e8fbca1209112ec25abc2758083b/src/io/file.coil#L97"
 order: 4
 ---
 

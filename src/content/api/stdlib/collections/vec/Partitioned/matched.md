@@ -10,7 +10,7 @@ parent: "Partitioned"
 signature: "pub fn matched() -> Vec<T>"
 import: "use collections::vec::{Partitioned};"
 origin: "stdlib"
-source: "https://github.com/ardax-corp/coil-stdlib/blob/0181c4aae53defaa0413aa197f5f6ce87e059b40/src/collections/vec.coil#L17"
+source: "https://github.com/ardax-corp/coil-stdlib/blob/579b776f5235e8fbca1209112ec25abc2758083b/src/collections/vec.coil#L17"
 order: 0
 ---
 

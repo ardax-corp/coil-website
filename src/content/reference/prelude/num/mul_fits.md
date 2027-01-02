@@ -8,7 +8,7 @@ name: "mul_fits"
 signature: "fn mul_fits(int a, int b) -> bool"
 origin: "builtin"
 auto: true
-source: "https://github.com/ardax-corp/coil-lang/blob/6f150218c6802505fb60170fdb097b0ccde8f344/compiler/src/builtin_docs/prelude/num.coil#L33"
+source: "https://github.com/ardax-corp/coil-lang/blob/4e370ed3dd0e02bcb83aa7eb4642ca32b528a65f/compiler/src/builtin_docs/prelude/num.coil#L33"
 order: 5
 ---
 

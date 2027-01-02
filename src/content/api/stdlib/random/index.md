@@ -8,7 +8,7 @@ kind: "module"
 name: "random"
 origin: "stdlib"
 auto: false
-order: 26
+order: 27
 ---
 
 Not for secrets: use `crypto::random_bytes` from [coil-crypto](/packages/crypto) for keys and tokens.

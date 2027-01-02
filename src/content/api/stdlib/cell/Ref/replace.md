@@ -10,7 +10,7 @@ parent: "Ref"
 signature: "pub fn replace(T value) -> T"
 import: "use cell::{Ref};"
 origin: "stdlib"
-source: "https://github.com/ardax-corp/coil-stdlib/blob/0181c4aae53defaa0413aa197f5f6ce87e059b40/src/cell.coil#L45"
+source: "https://github.com/ardax-corp/coil-stdlib/blob/579b776f5235e8fbca1209112ec25abc2758083b/src/cell.coil#L45"
 order: 3
 ---
 

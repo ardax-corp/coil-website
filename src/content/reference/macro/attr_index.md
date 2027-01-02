@@ -8,7 +8,7 @@ name: "attr_index"
 signature: "fn attr_index(Vec<Attr> attrs, string name) -> int"
 import: "use macro::{attr_index};"
 origin: "embedded"
-source: "https://github.com/ardax-corp/coil-lang/blob/6f150218c6802505fb60170fdb097b0ccde8f344/compiler/src/prelude/macro.coil#L300"
+source: "https://github.com/ardax-corp/coil-lang/blob/4e370ed3dd0e02bcb83aa7eb4642ca32b528a65f/compiler/src/prelude/macro.coil#L300"
 order: 19
 ---
 

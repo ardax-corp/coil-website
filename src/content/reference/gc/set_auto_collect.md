@@ -8,7 +8,7 @@ name: "set_auto_collect"
 signature: "fn set_auto_collect(bool on) -> bool"
 import: "use gc::{set_auto_collect};"
 origin: "builtin"
-source: "https://github.com/ardax-corp/coil-lang/blob/6f150218c6802505fb60170fdb097b0ccde8f344/compiler/src/builtin_docs/gc.coil#L201"
+source: "https://github.com/ardax-corp/coil-lang/blob/4e370ed3dd0e02bcb83aa7eb4642ca32b528a65f/compiler/src/builtin_docs/gc.coil#L201"
 order: 9
 ---
 

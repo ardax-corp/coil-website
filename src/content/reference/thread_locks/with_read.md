@@ -8,7 +8,7 @@ name: "with_read"
 signature: "fn with_read<T, R>(RwLock<T> lock, T -> R f) -> Result<R, LockError>"
 import: "use thread_locks::{with_read};"
 origin: "embedded"
-source: "https://github.com/ardax-corp/coil-lang/blob/6f150218c6802505fb60170fdb097b0ccde8f344/compiler/src/prelude/thread_locks.coil#L221"
+source: "https://github.com/ardax-corp/coil-lang/blob/4e370ed3dd0e02bcb83aa7eb4642ca32b528a65f/compiler/src/prelude/thread_locks.coil#L221"
 order: 6
 ---
 

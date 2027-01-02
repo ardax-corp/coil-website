@@ -10,7 +10,7 @@ signature: "fn tanh(float x) -> float"
 signatures: ["fn tanh(float x) -> float","fn tanh(float32 x) -> float32"]
 import: "use math::{tanh};"
 origin: "stdlib"
-source: "https://github.com/ardax-corp/coil-stdlib/blob/0181c4aae53defaa0413aa197f5f6ce87e059b40/src/math.coil#L1857"
+source: "https://github.com/ardax-corp/coil-stdlib/blob/579b776f5235e8fbca1209112ec25abc2758083b/src/math.coil#L1857"
 order: 17
 ---
 

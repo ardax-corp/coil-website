@@ -8,7 +8,7 @@ name: "set_var"
 signature: "fn set_var(string name, string value) -> Result<unit, EnvError>"
 import: "use env::{set_var};"
 origin: "builtin"
-source: "https://github.com/ardax-corp/coil-lang/blob/6f150218c6802505fb60170fdb097b0ccde8f344/compiler/src/builtin_docs/env.coil#L80"
+source: "https://github.com/ardax-corp/coil-lang/blob/4e370ed3dd0e02bcb83aa7eb4642ca32b528a65f/compiler/src/builtin_docs/env.coil#L80"
 order: 3
 ---
 

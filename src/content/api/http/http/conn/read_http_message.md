@@ -9,7 +9,7 @@ name: "read_http_message"
 signature: "fn read_http_message(HttpConn c) -> Result<Vec<byte>, HttpError>"
 import: "use http::conn::{read_http_message};"
 origin: "package"
-source: "https://github.com/ardax-corp/coil-http/blob/aa2ead6d2fd3e827f5346ed3a4f2d6b95f78db2a/src/http/conn.coil#L388"
+source: "https://github.com/ardax-corp/coil-http/blob/2dbb84c2dfe010fe2fa88042353e2fdae135254a/src/http/conn.coil#L388"
 order: 4
 ---
 

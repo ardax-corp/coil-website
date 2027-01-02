@@ -10,7 +10,7 @@ signature: "fn atan2(float y, float x) -> float"
 signatures: ["fn atan2(float y, float x) -> float","fn atan2(float32 y, float32 x) -> float32"]
 import: "use math::{atan2};"
 origin: "stdlib"
-source: "https://github.com/ardax-corp/coil-stdlib/blob/0181c4aae53defaa0413aa197f5f6ce87e059b40/src/math.coil#L1632"
+source: "https://github.com/ardax-corp/coil-stdlib/blob/579b776f5235e8fbca1209112ec25abc2758083b/src/math.coil#L1632"
 order: 12
 ---
 

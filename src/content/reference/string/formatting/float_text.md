@@ -8,7 +8,7 @@ name: "float_text"
 signature: "fn float_text(float v) -> string"
 import: "use string::formatting::{float_text};"
 origin: "embedded"
-source: "https://github.com/ardax-corp/coil-lang/blob/6f150218c6802505fb60170fdb097b0ccde8f344/compiler/src/prelude/string/formatting.coil#L192"
+source: "https://github.com/ardax-corp/coil-lang/blob/4e370ed3dd0e02bcb83aa7eb4642ca32b528a65f/compiler/src/prelude/string/formatting.coil#L192"
 order: 11
 ---
 

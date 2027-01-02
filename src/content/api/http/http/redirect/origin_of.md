@@ -9,7 +9,7 @@ name: "origin_of"
 signature: "fn origin_of(Url u) -> string"
 import: "use http::redirect::{origin_of};"
 origin: "package"
-source: "https://github.com/ardax-corp/coil-http/blob/aa2ead6d2fd3e827f5346ed3a4f2d6b95f78db2a/src/http/redirect.coil#L31"
+source: "https://github.com/ardax-corp/coil-http/blob/2dbb84c2dfe010fe2fa88042353e2fdae135254a/src/http/redirect.coil#L31"
 order: 1
 ---
 

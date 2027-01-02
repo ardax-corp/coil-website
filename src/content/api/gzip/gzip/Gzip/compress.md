@@ -10,7 +10,7 @@ parent: "Gzip"
 signature: "pub static fn compress(Vec<byte> data) -> Result<Vec<byte>, GzipError>"
 import: "use gzip::{Gzip};"
 origin: "package"
-source: "https://github.com/ardax-corp/coil-gzip/blob/17b75a04e78ab627f2552b323ab84aaeeeea3944/src/gzip.coil#L259"
+source: "https://github.com/ardax-corp/coil-gzip/blob/55998e7411b53fdac61d6b9f316fb3cdb6cafc04/src/gzip.coil#L198"
 order: 0
 ---
 

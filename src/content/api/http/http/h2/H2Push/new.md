@@ -10,7 +10,7 @@ parent: "H2Push"
 signature: "pub static fn new(int promised_id, Vec<byte> block) -> H2Push"
 import: "use http::h2::{H2Push};"
 origin: "package"
-source: "https://github.com/ardax-corp/coil-http/blob/aa2ead6d2fd3e827f5346ed3a4f2d6b95f78db2a/src/http/h2.coil#L578"
+source: "https://github.com/ardax-corp/coil-http/blob/2dbb84c2dfe010fe2fa88042353e2fdae135254a/src/http/h2.coil#L578"
 order: 0
 ---
 

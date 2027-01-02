@@ -9,7 +9,7 @@ name: "h2_connect_tls"
 signature: "fn h2_connect_tls(string url, bool verify, string ca_pem) -> Result<Response, HttpError>"
 import: "use http::h2_session::{h2_connect_tls};"
 origin: "package"
-source: "https://github.com/ardax-corp/coil-http/blob/aa2ead6d2fd3e827f5346ed3a4f2d6b95f78db2a/src/http/h2_session.coil#L1753"
+source: "https://github.com/ardax-corp/coil-http/blob/2dbb84c2dfe010fe2fa88042353e2fdae135254a/src/http/h2_session.coil#L1753"
 order: 4
 ---
 
